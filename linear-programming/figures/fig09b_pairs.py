@@ -3,19 +3,20 @@
 from fractions import Fraction as Q
 from pathlib import Path
 
-from illuminate.draw import (PLAN, PRICE, SURFACE, TEXT, TEXT_DIM, WARN,
-                             animate, figure, margin_note, style)
+from illuminate.draw import (HAIRLINE, PLAN, PRICE, TEXT, TEXT_DIM,
+                             animate, figure, style)
 from linprog import mill
 
 try:
-    from .fig09a_shadow import SHADOW_POLYGON, SHADOW_ROWS
+    from .fig09a_shadow import (SHADOW_POLYGON, SHADOW_ROWS, TRACKED_POINT,
+                                V_FIXED, fibre_bounds, mark_tracked_point)
     from .scene import Stages
 except ImportError:
-    from fig09a_shadow import SHADOW_POLYGON, SHADOW_ROWS
+    from fig09a_shadow import (SHADOW_POLYGON, SHADOW_ROWS, TRACKED_POINT,
+                               V_FIXED, fibre_bounds, mark_tracked_point)
     from scene import Stages
 
 OUT = Path(__file__).resolve().parents[1] / "chapters/09-shadows"
-V_FIXED = Q(78)
 VALUE = tuple(mill.MILL.c)
 
 
@@ -54,16 +55,12 @@ END_F = HOLD_VALUES[-1] + 1
 
 STAGES = Stages((20, 0), (0, 12), (12, 0), (0, 12), (16, 0),
                 (0, 12), (4, 0), (0, 12), (4, 8))
+HANDOFF = Stages((0, 28), (18, 0))
 
 
 def pair_marker_anchors(f):
-    f = _fraction(f)
-    lower_value = (V_FIXED - VALUE[1] * f) / VALUE[0]
-    upper_lathe = (mill.MILL.b[0] - mill.MILL.A[0][1] * f) / \
-        mill.MILL.A[0][0]
-    upper_press = (mill.MILL.b[1] - mill.MILL.A[1][1] * f) / \
-        mill.MILL.A[1][0]
-    return Q(0), lower_value, upper_lathe, upper_press
+    lathe, press, zero, value = fibre_bounds(shadow_point_anchor(f))
+    return zero, value, lathe, press
 
 
 def bounds_for_f(f):
@@ -101,9 +98,18 @@ def f_at(frame):
     return _interpolated_f(min(frame, STAGES.total - 1))
 
 
+def displayed_f(frame):
+    if frame >= HANDOFF.total:
+        return f_at(frame - HANDOFF.total)
+    stage, progress = HANDOFF(frame)
+    return TRACKED_POINT[0] * (1 - Q(str(progress))) if stage else TRACKED_POINT[0]
+
+
 def _fmt(value):
     value = _fraction(value)
-    return str(value.numerator) if value.denominator == 1 else f"{float(value):.1f}"
+    if value.denominator <= 12:
+        return str(value)
+    return f"{float(value):.1f}"
 
 
 def _is_in_shadow(point):
@@ -114,119 +120,107 @@ def _is_in_shadow(point):
     )
 
 
-def _draw_bounds(ax, f, lower, upper):
-    ax.clear()
-    style(ax, xlabel="possible 3-ply batches t", grid=False)
-    ax.set_xlim(-5, 33)
-    ax.set_ylim(-0.92, 0.9)
-    ax.set_yticks([])
-    ax.set_xticks(range(-5, 34, 5))
-    ax.spines["left"].set_visible(False)
-    ax.hlines(0, -5, 33, color=TEXT_DIM, linewidth=1.05, zorder=1)
+def pair_comparisons(f):
+    bounds = pair_marker_anchors(f)
+    return tuple(tuple((lower, upper) for upper in bounds[2:]) for lower in bounds[:2])
 
-    marker_anchors = pair_marker_anchors(f)
-    lanes = (0.53, 0.28, -0.28, -0.53)
-    labels = (
-        f"lower: t ≥ 0 = {_fmt(marker_anchors[0])}",
-        f"lower: value = {_fmt(marker_anchors[1])}",
-        f"upper: lathe = {_fmt(marker_anchors[2])}",
-        f"upper: press = {_fmt(marker_anchors[3])}",
-    )
-    for anchor, lane, label in zip(marker_anchors, lanes, labels):
-        ax.vlines(anchor, 0, lane, color=TEXT_DIM, linewidth=0.75,
-                  linestyle=(0, (2, 2)), zorder=2)
-        ax.plot([anchor], [lane], "o", color=TEXT, markersize=4.3,
-                markeredgecolor=SURFACE, markeredgewidth=0.75, zorder=5)
-        ax.text(anchor, lane + (0.07 if lane > 0 else -0.07), label,
-                color=TEXT_DIM, fontsize=6.6,
-                ha="center", va="bottom" if lane > 0 else "top",
-                bbox=dict(boxstyle="square,pad=0.12", facecolor=SURFACE,
-                          edgecolor="none"), zorder=7)
+
+def _draw_pairs(ax, comparisons):
+    ax.set(xlim=(0, 1), ylim=(0, 1))
+    ax.axis("off")
+    for i, label in enumerate(("Lathe upper", "Press upper")):
+        ax.text(0.49 + i * 0.35, 0.86, label, ha="center", color=TEXT_DIM, fontsize=9.5)
+    for i, label in enumerate(("Zero lower", "Value lower")):
+        ax.text(0.02, 0.62 - i * 0.31, label, va="center", color=TEXT_DIM, fontsize=9.5)
+
+    binding = (max(row[0][0] for row in comparisons),
+               min(upper for _, upper in comparisons[0]))
+    for i, row in enumerate(comparisons):
+        for j, (lower, upper) in enumerate(row):
+            passed = lower <= upper
+            color = PRICE if not passed else PLAN
+            lhs, rhs = _fmt(lower), _fmt(upper)
+            if lhs == rhs and lower != upper:
+                lhs, rhs = f"{float(lower):.3f}", f"{float(upper):.3f}"
+            symbol = "≤" if passed else ">"
+            ax.text(0.49 + j * 0.35, 0.62 - i * 0.31,
+                    f"{lhs} {symbol if lhs != rhs or lower == upper else 'vs'} {rhs}\n"
+                    + ("fits" if passed else "fails"),
+                    ha="center", va="center", color=color, fontsize=10,
+                    weight="semibold" if (lower, upper) == binding else "normal")
+    for y in (0.77, 0.47, 0.16):
+        ax.axhline(y, color=HAIRLINE, lw=0.6)
+
+
+def _draw_bounds(ax, lower, upper):
+    style(ax, xlabel="possible 3-ply batches t", grid=False)
+    ax.set(xlim=(-5, 33), ylim=(-0.4, 0.4), yticks=[], xticks=range(-5, 34, 5))
+    ax.spines["left"].set_visible(False)
+    ax.spines["bottom"].set_position("zero")
 
     if lower <= upper:
-        if lower == upper:
-            ax.plot([lower], [-0.79], "o", color=PLAN, markersize=7,
-                    markeredgecolor=SURFACE, markeredgewidth=1.0, zorder=8)
-        else:
-            ax.plot([lower, upper], [-0.79, -0.79], color=PLAN,
-                    linewidth=5.0, solid_capstyle="round", zorder=7)
-        ax.text((lower + upper) / 2, -0.86,
-                f"feasible t: [{_fmt(lower)}, {_fmt(upper)}]",
-                color=PLAN, fontsize=7.2, ha="center", va="top",
-                bbox=dict(boxstyle="square,pad=0.1", facecolor=SURFACE,
-                          edgecolor="none"), zorder=9)
+        ax.plot((lower, upper), (0, 0), "o-", color=PLAN,
+                lw=4, ms=6, solid_capstyle="round", zorder=4)
     else:
-        ax.plot([(lower + upper) / 2], [-0.79], marker="x",
-                color=WARN, markersize=8, markeredgewidth=1.8, zorder=8)
-        ax.text((lower + upper) / 2, -0.86, "no t fits",
-                color=WARN, fontsize=7.2, ha="center", va="top",
-                bbox=dict(boxstyle="square,pad=0.1", facecolor=SURFACE,
-                          edgecolor="none"), zorder=9)
+        ax.plot((upper, lower), (0, 0), "|--", color=PRICE, lw=1.5, ms=9, zorder=4)
 
 
 def _draw_shadow(ax, point, feasible):
-    ax.clear()
     style(ax, xlabel="5-ply batches f", ylabel="value v")
-    ax.set_xlim(-2, 19)
-    ax.set_ylim(-3, 100)
-    ax.set_xticks((0, 4, 8, 12, 16))
-    ax.set_yticks((0, 20, 40, 60, 80, 100))
-    polygon = [(float(f), float(v)) for f, v in SHADOW_POLYGON]
-    ax.fill([p[0] for p in polygon], [p[1] for p in polygon],
-            color=PRICE, alpha=0.15, zorder=1)
-    closed = polygon + [polygon[0]]
-    ax.plot([p[0] for p in closed], [p[1] for p in closed],
-            color=PRICE, linewidth=1.3, zorder=3)
-    ax.plot([0, 18], [float(V_FIXED), float(V_FIXED)],
-            color=TEXT_DIM, linewidth=1.1, linestyle=(0, (4, 3)), zorder=4)
-    color = PLAN if feasible else WARN
-    ax.plot([float(point[0])], [float(point[1])], "o", color=color,
-            markeredgecolor=SURFACE, markeredgewidth=1.3,
-            markersize=9, zorder=8)
-    label_offset = ((8, -18) if point[0] < 2 else
-                    (-8, 9) if point[0] > 14 else (8, 9))
-    ax.annotate(
-        f"({ _fmt(point[0])}, {_fmt(point[1])})",
-        xy=tuple(map(float, point)), xytext=label_offset,
-        textcoords="offset points", color=color, fontsize=7.3,
-        ha="right" if label_offset[0] < 0 else "left",
-        bbox=dict(boxstyle="square,pad=0.13", facecolor=SURFACE,
-                  edgecolor=color, linewidth=0.45),
-        zorder=9,
-    )
-    ax.text(1.5, float(V_FIXED) + 1, f"v = {V_FIXED}",
-            color=TEXT_DIM, fontsize=7.5, ha="left", va="bottom",
-            bbox=dict(boxstyle="square,pad=0.12", facecolor=SURFACE,
-                      edgecolor="none"), zorder=7)
+    ax.set(xlim=(-2, 20), ylim=(-3, 100), xticks=(0, 4, 8, 12, 16),
+           yticks=(0, 20, 40, 60, 80, 100))
+    closed = (*SHADOW_POLYGON, SHADOW_POLYGON[0])
+    ax.fill(*zip(*closed), facecolor=PRICE, alpha=0.15, edgecolor="none", zorder=1)
+    ax.plot(*zip(*closed), color=PRICE, lw=1.3, zorder=3)
+    ax.axhline(V_FIXED, color=TEXT_DIM, lw=1, ls=(0, (4, 3)), zorder=4)
+    mark_tracked_point(ax, point, PLAN if feasible else PRICE)
 
 
 def pairs_gif():
-    fig, blank = figure(9.4, 5.7)
+    fig, blank = figure(11.6, 6.2)
     fig.delaxes(blank)
-    left = fig.add_axes((0.08, 0.22, 0.41, 0.60))
-    right = fig.add_axes((0.56, 0.20, 0.39, 0.64))
-    fig.text(0.07, 0.94, "A point is in the shadow when t can fit",
-             fontsize=11, color=TEXT, fontweight="semibold", ha="left")
-    fig.text(0.07, 0.89, "at v = 78, compare the largest lower bound with the smallest upper bound",
-             fontsize=8.7, color=TEXT_DIM, ha="left")
-    note = margin_note(fig, y=0.05, size=8.5)
+    pairs = fig.add_axes((0.065, 0.39, 0.42, 0.36))
+    interval = fig.add_axes((0.07, 0.21, 0.40, 0.13))
+    shadow = fig.add_axes((0.58, 0.21, 0.36, 0.54))
+    fig.text(0.065, 0.94, "Every lower bound must fit under every upper bound",
+             fontsize=14, color=TEXT, weight="semibold")
+    subtitle = fig.text(0.065, 0.88, "", fontsize=10, color=TEXT_DIM)
+    fig.text(0.065, 0.77, "Compare each lower ≤ upper", fontsize=11, color=TEXT)
+    fig.text(0.58, 0.77, "Slice through the shadow", fontsize=11, color=TEXT)
+    fig.text(0.07, 0.42, "Bold: largest lower against smallest upper",
+             fontsize=9, color=TEXT_DIM)
+    interval_note = fig.text(0.065, 0.065, "", fontsize=10, weight="semibold")
+    point_note = fig.text(0.58, 0.065, "", fontsize=10, weight="semibold")
 
     def update(i):
-        i = min(i, STAGES.total - 1)
-        f = f_at(i)
+        f = displayed_f(i)
         point = shadow_point_anchor(f)
         lower, upper = bounds_for_f(f)
         feasible = lower <= upper
         assert feasible == _is_in_shadow(point)
-        _draw_bounds(left, f, lower, upper)
-        _draw_shadow(right, point, feasible)
-        status = (f"t interval [{_fmt(lower)}, {_fmt(upper)}]"
-                  if feasible else f"no t: {_fmt(lower)} > {_fmt(upper)}")
-        note.set_text(f"f = {_fmt(f)}   {status}")
-        return [note]
+        for ax in (pairs, interval, shadow):
+            ax.clear()
+        _draw_pairs(pairs, pair_comparisons(f))
+        _draw_bounds(interval, lower, upper)
+        _draw_shadow(shadow, point, feasible)
+        subtitle.set_text(
+            "Start at the same blue point. Which t values cast it?"
+            if i < HANDOFF.spec[0][1] else
+            f"Keep v = {V_FIXED} fixed. Slide f and compare all four pairs."
+        )
+        interval_note.set_text(
+            f"t interval: [{_fmt(lower)}, {_fmt(upper)}]"
+            if feasible else "No t fits: at least one pair fails."
+        )
+        point_note.set_text(
+            f"(f, v) = ({_fmt(f)}, {V_FIXED})  ·  " + ("in shadow" if feasible else "outside")
+        )
+        for note in (interval_note, point_note):
+            note.set_color(PLAN if feasible else PRICE)
+        return []
 
-    animate(fig, update, STAGES.total, OUT / "pairs.gif", fps=12, hold=3.0,
-            preserve_colors=(WARN,))
+    animate(fig, update, HANDOFF.total + STAGES.total, OUT / "pairs.gif",
+            fps=12, hold=3.0, preserve_colors=(PLAN, PRICE))
 
 
 if __name__ == "__main__":
