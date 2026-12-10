@@ -4,10 +4,11 @@ from fractions import Fraction as Q
 from math import atan2
 from pathlib import Path
 
+from mpl_toolkits.mplot3d import proj3d
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 from illuminate.draw import (HAIRLINE, PLAN, PRICE, SURFACE, TEXT, TEXT_DIM,
-                             animate, figure, margin_note, style)
+                             animate, figure, style)
 from linprog import mill
 from linprog.elimination import Row, project
 from linprog.lp import LP, vertices
@@ -18,7 +19,7 @@ except ImportError:
     from scene import Stages
 
 OUT = Path(__file__).resolve().parents[1] / "chapters/09-shadows"
-TITLE = "A roof casts a shadow"
+TITLE = "A whole fibre casts one point"
 VALUE = tuple(mill.MILL.c)
 WALL_T = max(point[0] for point in vertices(mill.MILL)) + Q(3)
 
@@ -115,6 +116,22 @@ SHADOW_BOUNDARY_LABELS = tuple(
 PLAN_POINT, PLAN_VALUE = mill.BEST, mill.BEST_VALUE
 SHADOW_TOP = (PLAN_POINT[1], PLAN_VALUE)
 ROOF_LABEL_ANCHOR = (Q(10), Q(2), mill.MILL.value((Q(10), Q(2))))
+V_FIXED = Q(78)
+TRACKED_POINT = (SHADOW_TOP[0], V_FIXED)
+
+
+def fibre_bounds(point):
+    f, v = point
+    return tuple(
+        (row.rhs - a_f * f - a_v * v) / a_t
+        for row in SOURCE_ROWS
+        for a_t, a_f, a_v in (row.coeffs,)
+        if a_t
+    )
+
+
+TRACKED_BOUNDS = fibre_bounds(TRACKED_POINT)
+FIBRE_START, FIBRE_END = max(TRACKED_BOUNDS[2:]), min(TRACKED_BOUNDS[:2])
 
 
 def _ordered(points):
@@ -127,7 +144,9 @@ def _ordered(points):
 
 SHADOW_POLYGON = _ordered(SHADOW_CORNERS)
 MILL_POLYGON = _ordered(vertices(mill.MILL))
-STAGES = Stages((0, 12), (36, 0), (0, 12), (0, 24))
+STAGES = Stages((0, 14), (16, 10), (22, 0), (24, 10), (18, 24))
+SHADOW_XLIM = (-3, 20)
+SHADOW_YLIM = (-4, 101)
 
 
 def point_label(point):
@@ -138,18 +157,18 @@ def _poly3(points):
     return [(float(t), float(f), float(v)) for t, f, v in points]
 
 
-def _draw_3d(ax, elevation, azimuth):
+def _draw_3d(ax, elevation, azimuth, trace, cast, head_on):
     ax.clear()
     ax.set_xlim(0, float(WALL_T + 1))
     ax.set_ylim(0, float(max(f for _, f in MILL_POLYGON) + 2))
     ax.set_zlim(0, float(max(v for _, v in SHADOW_CORNERS) + 16))
     ax.set_box_aspect((1.35, 1, 0.95))
     ax.set_proj_type("ortho")
-    ax.view_init(elev=elevation, azim=azimuth)
-    ax.set_xlabel("3-ply batches t", color=TEXT_DIM, labelpad=5, fontsize=8)
+    ax.view_init(elev=0 if head_on else elevation, azim=0 if head_on else azimuth)
+    ax.set_xlabel("" if head_on else "3-ply batches t", color=TEXT_DIM, labelpad=5, fontsize=8)
     ax.set_ylabel("5-ply batches f", color=TEXT_DIM, labelpad=5, fontsize=8)
     ax.set_zlabel("value v", color=TEXT_DIM, labelpad=4, fontsize=8)
-    ax.set_xticks((0, 8, 16, 24))
+    ax.set_xticks(() if head_on else (0, 8, 16, 24))
     ax.set_yticks((0, 8, 16))
     ax.set_zticks((0, 40, 80))
     for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
@@ -163,20 +182,15 @@ def _draw_3d(ax, elevation, azimuth):
     for i in range(len(base)):
         j = (i + 1) % len(base)
         faces.append([base[i], base[j], roof[j], roof[i]])
-    ax.add_collection3d(Poly3DCollection(
-        [_poly3(face) for face in faces],
-        facecolors=PLAN, edgecolors=PLAN, linewidths=0.75, alpha=0.12,
-    ))
-    ax.add_collection3d(Poly3DCollection(
-        [_poly3(roof)], facecolors=PLAN, edgecolors=PLAN,
-        linewidths=1.25, alpha=0.22,
-    ))
-    for i in range(len(roof)):
-        j = (i + 1) % len(roof)
-        ax.plot([float(roof[i][0]), float(roof[j][0])],
-                [float(roof[i][1]), float(roof[j][1])],
-                [float(roof[i][2]), float(roof[j][2])],
-                color=PLAN, linewidth=1.0, zorder=6)
+    if not head_on:
+        ax.add_collection3d(Poly3DCollection(
+            [_poly3(face) for face in faces],
+            facecolors=PLAN, edgecolors=PLAN, linewidths=0.75, alpha=0.12,
+        ))
+        ax.add_collection3d(Poly3DCollection(
+            [_poly3(roof)], facecolors=PLAN, edgecolors=PLAN,
+            linewidths=1.25, alpha=0.22,
+        ))
 
     wall = [(WALL_T, f, v) for f, v in SHADOW_POLYGON]
     ax.add_collection3d(Poly3DCollection(
@@ -189,38 +203,34 @@ def _draw_3d(ax, elevation, azimuth):
                 [float(endpoints[0][1]), float(endpoints[1][1])],
                 color=PRICE, linewidth=1.55, zorder=8)
 
-    plan_t, plan_f = PLAN_POINT
-    ax.plot([float(plan_t)], [float(plan_f)], [float(PLAN_VALUE)], "o",
-            color=PLAN, markeredgecolor=SURFACE, markeredgewidth=1.1,
-            markersize=7.5, zorder=10)
-    ax.plot([float(plan_t), float(WALL_T)],
-            [float(plan_f), float(plan_f)],
-            [float(PLAN_VALUE), float(PLAN_VALUE)],
-            color=PRICE, linewidth=1.15, linestyle=(0, (3, 3)), zorder=7)
-    ax.plot([float(WALL_T)], [float(plan_f)], [float(PLAN_VALUE)], "o",
-            color=PRICE, markeredgecolor=SURFACE, markeredgewidth=1.0,
-            markersize=7, zorder=10)
-    ax.text(float(plan_t) + 0.3, float(plan_f) + 0.7,
-            float(PLAN_VALUE) + 2,
-            f"plan {point_label(PLAN_POINT)}",
-            color=PLAN, fontsize=8, zorder=11)
-    ax.text(float(WALL_T), float(plan_f) + 0.7, float(PLAN_VALUE) + 2,
-            point_label(SHADOW_TOP), color=PRICE, fontsize=8, zorder=11)
-
-    roof_t, roof_f, roof_v = ROOF_LABEL_ANCHOR
-    ax.text(float(roof_t), float(roof_f), float(roof_v),
-            f"roof v = {VALUE[0]}t + {VALUE[1]}f",
-            color=PLAN, fontsize=8, zorder=8)
-    ax.quiver(1, 17, 35, 19, 0, 0, color=TEXT_DIM,
-              arrow_length_ratio=0.09, linewidth=1.0, zorder=9)
-    ax.text(8, 17, 38, "light along t", color=TEXT_DIM, fontsize=7.5)
+    if trace is not None:
+        f, v = map(float, TRACKED_POINT)
+        start, end, wall = map(float, (FIBRE_START, FIBRE_END, WALL_T))
+        if not head_on:
+            tip = start + (end - start) * trace
+            ax.plot((start, tip), (f, f), (v, v), color=PLAN, lw=4, zorder=11)
+            ax.plot((start, tip), (f, f), (v, v), "o", color=PLAN,
+                    mec=SURFACE, mew=1.2, ms=7, zorder=12)
+            if cast is not None:
+                cast_tip = end + (wall - end) * cast
+                ax.plot((end, cast_tip), (f, f), (v, v), color=PLAN,
+                        lw=1.5, ls="--", zorder=10)
+                ax.plot((cast_tip,), (f,), (v,), "o", color=PLAN,
+                        mec=SURFACE, mew=1.2, ms=8, zorder=13)
+        else:
+            ax.plot((wall,), (f,), (v,), "o", color=PLAN, mec=SURFACE,
+                    mew=1.2, ms=8, zorder=13)
 
 
-def _draw_shadow(ax):
+def mark_tracked_point(ax, point, color=PLAN):
+    ax.plot(*point, "o", color=color, mec=SURFACE, mew=1.4, ms=9, zorder=10)
+
+
+def _draw_shadow(ax, show_labels):
     ax.clear()
     style(ax, xlabel="5-ply batches f", ylabel="value v")
-    ax.set_xlim(-3, 20)
-    ax.set_ylim(-4, 101)
+    ax.set_xlim(*SHADOW_XLIM)
+    ax.set_ylim(*SHADOW_YLIM)
     ax.set_xticks((0, 4, 8, 12, 16, 20))
     ax.set_yticks((0, 20, 40, 60, 80, 100))
     polygon = [(float(f), float(v)) for f, v in SHADOW_POLYGON]
@@ -229,8 +239,11 @@ def _draw_shadow(ax):
     closed = polygon + [polygon[0]]
     ax.plot([p[0] for p in closed], [p[1] for p in closed],
             color=PRICE, linewidth=1.45, zorder=3)
+    mark_tracked_point(ax, TRACKED_POINT)
+    if not show_labels:
+        return
 
-    offsets = ((12, 0), (-12, 0), (9, -30), (-7, -31))
+    offsets = ((12, 0), (-12, 0), (25, -35), (-12, -31))
     alignments = ("left", "right", "left", "right")
     for (text, _, anchor), offset, alignment in zip(
             SHADOW_BOUNDARY_LABELS, offsets, alignments):
@@ -249,8 +262,9 @@ def _draw_shadow(ax):
             markersize=8, zorder=10)
     ax.annotate(
         f"top {point_label(SHADOW_TOP)}",
-        xy=tuple(map(float, SHADOW_TOP)), xytext=(18, 10),
+        xy=tuple(map(float, SHADOW_TOP)), xytext=(-10, 18),
         textcoords="offset points", color=PRICE, fontsize=8,
+        ha="right",
         bbox=dict(boxstyle="square,pad=0.16", facecolor=SURFACE,
                   edgecolor=PRICE, linewidth=0.55),
         arrowprops=dict(arrowstyle="-", color=PRICE, linewidth=0.65),
@@ -258,93 +272,67 @@ def _draw_shadow(ax):
     )
 
 
-def _draw_plan(ax):
-    ax.clear()
-    ax.set_xlim(-0.5, 22)
-    ax.set_ylim(-0.5, 18)
-    ax.set_aspect("equal", adjustable="box")
-    ax.set_xticks((0, 8, 16))
-    ax.set_yticks((0, 8, 16))
-    ax.tick_params(labelsize=7, colors=TEXT_DIM)
-    ax.set_xlabel("t", color=TEXT_DIM, fontsize=8, labelpad=2)
-    ax.set_ylabel("f", color=TEXT_DIM, fontsize=8, labelpad=2)
-    ax.set_title("source plan", loc="left", color=TEXT, fontsize=8.5, pad=5)
-    for side in ("top", "right"):
-        ax.spines[side].set_visible(False)
-    for side in ("bottom", "left"):
-        ax.spines[side].set_color(TEXT_DIM)
-    ax.grid(True, color=HAIRLINE, linewidth=0.6, linestyle=(0, (1, 3)))
-    ax.set_axisbelow(True)
-
-    polygon = [(float(t), float(f)) for t, f in MILL_POLYGON]
-    closed = polygon + [polygon[0]]
-    ax.fill([p[0] for p in polygon], [p[1] for p in polygon],
-            color=PLAN, alpha=0.13, zorder=1)
-    ax.plot([p[0] for p in closed], [p[1] for p in closed],
-            color=PLAN, linewidth=1.25, zorder=3)
-    ax.plot([float(PLAN_POINT[0])], [float(PLAN_POINT[1])], "o",
-            color=PLAN, markeredgecolor=SURFACE, markeredgewidth=1.2,
-            markersize=7, zorder=5)
-    ax.annotate(
-        f"({PLAN_POINT[0]}, {PLAN_POINT[1]})\nvalue {PLAN_VALUE}",
-        xy=tuple(map(float, PLAN_POINT)), xytext=(8, 9),
-        textcoords="offset points", color=PLAN, fontsize=7.2,
-        bbox=dict(boxstyle="square,pad=0.15", facecolor=SURFACE,
-                  edgecolor=PLAN, linewidth=0.55),
-        arrowprops=dict(arrowstyle="-", color=PLAN, linewidth=0.6),
-        zorder=7,
-    )
+def _flat_position(ax):
+    ax.apply_aspect()
+    projection = ax.get_proj()
+    projected = [proj3d.proj_transform(float(WALL_T), f, v, projection)[:2]
+                 for f, v in zip(SHADOW_XLIM, SHADOW_YLIM)]
+    display = ax.transData.transform(projected)
+    (left, bottom), (right, top) = ax.figure.transFigure.inverted().transform(display)
+    return left, bottom, right - left, top - bottom
 
 
 def shadow_gif():
-    fig, blank = figure(9.2, 6.8)
+    fig, blank = figure(10.8, 6.2)
     fig.delaxes(blank)
-    ax3d = fig.add_axes((0.08, 0.14, 0.84, 0.74), projection="3d")
-    ax2d = fig.add_axes((0.32, 0.17, 0.64, 0.68))
-    ax_plan = fig.add_axes((0.065, 0.32, 0.22, 0.38))
+    ax3d = fig.add_axes((0.29, 0.11, 0.68, 0.74), projection="3d")
+    final_position = (0.40, 0.16, 0.55, 0.66)
+    ax2d = fig.add_axes(final_position)
+    _draw_3d(ax3d, 0, 0, 1, 1, True)
+    flat_position = _flat_position(ax3d)
     ax2d.set_visible(False)
-    ax_plan.set_visible(False)
-    title = fig.text(0.07, 0.94, TITLE, fontsize=11, color=TEXT,
-                     fontweight="semibold", ha="left")
-    subtitle = fig.text(0.07, 0.895, "", fontsize=9.5, color=TEXT_DIM,
-                        ha="left")
-    note = margin_note(fig, y=0.045, size=8.5)
+    fig.text(0.07, 0.94, TITLE,
+             fontsize=14, color=TEXT, weight="semibold")
+    subtitle = fig.text(0.07, 0.88, "", fontsize=10, color=TEXT_DIM)
+    point = fig.text(0.07, 0.70, "", fontsize=11, color=PLAN, weight="semibold")
+    note = fig.text(0.07, 0.63, "", fontsize=10, color=TEXT_DIM, va="top",
+                    linespacing=1.6)
 
     def update(i):
-        i = min(i, STAGES.total - 1)
         stage, progress = STAGES(i)
-        if stage == 0:
-            elevation, azimuth = 24, -55
-            subtitle.set_text("the blue plans sit below the roof")
-        elif stage == 1:
-            elevation = 24 * (1 - progress)
-            azimuth = -55 * (1 - progress)
-            subtitle.set_text("turning the view along the t axis")
-        elif stage == 2:
-            elevation, azimuth = 0, 0
-            subtitle.set_text("looking along t projects plans onto (f, v)")
+        turning = progress if stage == 3 else 0
+        head_on = stage == 3 and progress > 0.97
+        ax3d.set_visible(stage < 4)
+        ax2d.set_visible(stage == 4)
+        if stage < 4:
+            trace = None if stage == 0 else progress if stage == 1 else 1
+            cast = None if stage < 2 else progress if stage == 2 else 1
+            _draw_3d(ax3d, 25 * (1 - turning), -59 * (1 - turning),
+                     trace, cast, head_on)
         else:
-            subtitle.set_text("the rust region is the shadow, cut at v = 0")
+            ax2d.set_position(tuple(a + (b - a) * progress
+                                    for a, b in zip(flat_position, final_position)))
+            _draw_shadow(ax2d, progress == 1)
 
-        if stage < 3:
-            ax2d.set_visible(False)
-            ax_plan.set_visible(False)
-            ax3d.set_visible(True)
-            _draw_3d(ax3d, elevation, azimuth)
-            note.set_text(
-                f"roof value at plan {point_label(PLAN_POINT)} = {PLAN_VALUE}"
-            )
-        else:
-            ax3d.set_visible(False)
-            ax2d.set_visible(True)
-            ax_plan.set_visible(True)
-            _draw_shadow(ax2d)
-            _draw_plan(ax_plan)
-            note.set_text("plan value and shadow height agree at the marked corner")
-        return [title, subtitle, note]
+        subtitle.set_text((
+            "Start with all plans under the value roof.",
+            "Fix f and v. Trace the possible t values along one fibre.",
+            "Cast the fibre straight along the t axis onto the shadow wall.",
+            "Look along t: the whole fibre collapses to one point.",
+            "The shadow keeps (f, v), not the t values behind it.",
+        )[stage])
+        point.set_text("" if stage == 0 else f"(f, v) = {point_label(TRACKED_POINT)}")
+        note.set_text((
+            f"roof: v = {VALUE[0]}t + {VALUE[1]}f",
+            f"same f and v throughout\n{FIBRE_START} ≤ t ≤ {FIBRE_END}",
+            "only t changes along\nthe projection line",
+            "every t on the fibre\nhas the same image",
+            f"behind this point:\n{FIBRE_START} ≤ t ≤ {FIBRE_END}\n\nNext: which bounds\nmake that interval?",
+        )[stage])
+        return []
 
-    animate(fig, update, STAGES.total, OUT / "shadow.gif",
-            fps=12, hold=3.0)
+    animate(fig, update, STAGES.total, OUT / "shadow.gif", fps=12, hold=3.0,
+            preserve_colors=(PLAN, PRICE))
 
 
 if __name__ == "__main__":

@@ -5,8 +5,8 @@ from pathlib import Path
 
 from matplotlib.patches import Polygon
 
-from illuminate.draw import (PLAN, PRICE, SURFACE, TEXT, TEXT_DIM, WARN,
-                             animate, figure, margin_note, style)
+from illuminate.draw import (PLAN, PRICE, SURFACE, TEXT, TEXT_DIM,
+                             animate, figure, style)
 
 OUT = Path(__file__).resolve().parents[1] / "chapters/10-plan-or-proof"
 
@@ -81,7 +81,9 @@ def target_label_anchor(frame):
 
 def _fmt(value):
     value = Q(value)
-    return str(value.numerator) if value.denominator == 1 else f"{float(value):.1f}"
+    if value.denominator == 1:
+        return str(value.numerator)
+    return f"{float(value):.1f}" if abs(value) >= Q(1, 20) else f"{float(value):.2g}"
 
 
 def _arrow(ax, end, color, linewidth=1.7, mutation_scale=12):
@@ -93,127 +95,111 @@ def _arrow(ax, end, color, linewidth=1.7, mutation_scale=12):
     )
 
 
-def _draw(ax, frame):
-    ax.clear()
-    style(ax, xlabel="lathe hours L", ylabel="press hours P")
-    ax.set_xlim(-18, 50)
-    ax.set_ylim(-14, 34)
-    ax.set_xticks((-10, 0, 10, 20, 30, 40, 50))
-    ax.set_yticks((-10, 0, 10, 20, 30))
-    ax.set_aspect("equal", adjustable="box")
+def certificate_products(frame):
+    return tuple(sum(y * x for y, x in zip(CERTIFICATE_NORMAL, column))
+                 for column in (COLUMN_T, COLUMN_F, target_at(frame)))
 
-    cone = [(float(x), float(y)) for x, y in CONE_POLYGON]
+
+def _draw_cone(ax):
+    style(ax, xlabel="lathe hours L", ylabel="press hours P")
+    xmin, xmax = -15, float(MAX_LATHE + 4)
+    ymin, ymax = -3, float(MAX_PRESS + 2)
+    ax.set(xlim=(xmin, xmax), ylim=(ymin, ymax), xticks=range(-10, 51, 10),
+           yticks=range(0, 31, 10), aspect="equal")
+    cone = (CONE_POLYGON[0], (xmax, xmax / 2), (xmax, ymax), (ymax, ymax))
     ax.add_patch(Polygon(cone, closed=True, facecolor=PLAN, alpha=0.12,
                          edgecolor="none", zorder=1))
     for end in (CONE_POLYGON[2], CONE_POLYGON[1]):
-        _arrow(ax, end, PLAN, linewidth=1.6)
-    for anchor, column in zip(COLUMN_LABEL_ANCHORS, (COLUMN_T, COLUMN_F)):
-        label = f"column ({_fmt(column[0])}, {_fmt(column[1])})"
-        ax.annotate(
-            label, xy=tuple(map(float, anchor)), xytext=(7, 6),
-            textcoords="offset points", color=PLAN, fontsize=7.6,
-            bbox=dict(boxstyle="square,pad=0.16", facecolor=SURFACE,
-                      edgecolor=PLAN, linewidth=0.45),
-            zorder=9,
-        )
+        _arrow(ax, end, PLAN, linewidth=1.5)
+    for anchor, offset, label in zip(
+        COLUMN_LABEL_ANCHORS, ((-12, 12), (42, 23)), ("a₁ = (1, 1)", "a₂ = (2, 1)")
+    ):
+        ax.annotate(label, anchor, xytext=offset, textcoords="offset points",
+                    ha="right" if offset[0] < 0 else "left", fontsize=9, color=PLAN,
+                    bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1), zorder=9)
+
+
+def _draw_plan(ax, frame):
+    vertices = parallelogram_vertices(frame)
+    ax.add_patch(Polygon(vertices, closed=True, facecolor=PLAN, alpha=0.18,
+                         edgecolor=PLAN, linewidth=1.5, zorder=4))
+    _arrow(ax, vertices[1], PLAN, linewidth=2)
+    _arrow(ax, vertices[3], PLAN, linewidth=2)
+
+
+def _draw_certificate(ax, b):
+    ax.axline((0, 0), slope=float(COLUMN_F[1] / COLUMN_F[0]), color=PRICE,
+              lw=1.9, ls=(0, (5, 3)), zorder=7)
+    ax.annotate("2P − L = 0", WALL_LABEL_ANCHOR, xytext=(-8, -33),
+                textcoords="offset points", ha="right", color=PRICE, fontsize=9,
+                bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1),
+                arrowprops=dict(arrowstyle="-", color=PRICE, lw=0.7), zorder=9)
+    _arrow(ax, NORMAL_ARROW_ANCHOR, PRICE, linewidth=2)
+    ax.annotate("y", NORMAL_ARROW_ANCHOR, xytext=(-4, 7),
+                textcoords="offset points", ha="right", color=PRICE, fontsize=11)
+    ax.plot((b[0], b[0]), (b[1], b[0] / 2), color=PRICE, lw=1.7, zorder=6)
+    ax.plot(b[0], b[0] / 2, "o", mfc=SURFACE, mec=PRICE, ms=5, zorder=8)
+
+
+def _draw(ax, frame):
+    _draw_cone(ax)
     b = target_at(frame)
-    t, f = decomposition_at(frame)
-    feasible = t >= 0 and f >= 0
-    color = PLAN if feasible else WARN
-    vertices = [(float(x), float(y)) for x, y in parallelogram_vertices(frame)]
-    ax.add_patch(Polygon(vertices, closed=True, facecolor=color, alpha=0.18,
-                         edgecolor=color, linewidth=1.7, zorder=4))
+    reachable = target_is_in_cone(frame)
+    if reachable:
+        _draw_plan(ax, frame)
+    else:
+        _draw_certificate(ax, b)
 
-    ax.annotate(
-        "", xy=tuple(map(float, b)), xytext=(0, 0),
-        arrowprops=dict(arrowstyle="-|>", color=TEXT_DIM, linewidth=1.1,
-                        mutation_scale=12, shrinkA=0, shrinkB=0),
-        zorder=7,
-    )
-    ax.plot([float(b[0])], [float(b[1])], "o", color=TEXT,
-            markeredgecolor=SURFACE, markeredgewidth=1.2, markersize=7,
-            zorder=11)
-    offset = (8, 8) if b[1] >= 15 else (8, -16)
-    ax.annotate(
-        f"b = ({_fmt(b[0])}, {_fmt(b[1])})",
-        xy=tuple(map(float, target_label_anchor(frame))), xytext=offset,
-        textcoords="offset points", color=TEXT, fontsize=8,
-        bbox=dict(boxstyle="square,pad=0.16", facecolor=SURFACE,
-                  edgecolor=TEXT_DIM, linewidth=0.45),
-        zorder=12,
-    )
-
-    if not feasible:
-        wall_end = (float(CONE_POLYGON[1][0]), float(CONE_POLYGON[1][1]))
-        ax.plot([0, wall_end[0]], [0, wall_end[1]], color=PRICE,
-                linewidth=2.1, linestyle=(0, (5, 3)), zorder=8)
-        ax.annotate(
-            "certificate wall", xy=tuple(map(float, WALL_LABEL_ANCHOR)),
-            xytext=(-7, 18), textcoords="offset points", color=PRICE,
-            fontsize=7.6, ha="right",
-            bbox=dict(boxstyle="square,pad=0.14", facecolor=SURFACE,
-                      edgecolor=PRICE, linewidth=0.45),
-            zorder=12,
-        )
-        _arrow(ax, NORMAL_ARROW_ANCHOR, PRICE, linewidth=1.7,
-               mutation_scale=13)
-        ax.annotate(
-            f"y = ({_fmt(CERTIFICATE_NORMAL[0])}, "
-            f"{_fmt(CERTIFICATE_NORMAL[1])})",
-            xy=tuple(map(float, NORMAL_ARROW_ANCHOR)),
-            xytext=(-4, 7), textcoords="offset points", color=PRICE,
-            fontsize=7.6, ha="right",
-            bbox=dict(boxstyle="square,pad=0.14", facecolor=SURFACE,
-                      edgecolor=PRICE, linewidth=0.45),
-            zorder=12,
-        )
+    _arrow(ax, b, TEXT, linewidth=1.9)
+    ax.plot(*b, "o", color=TEXT, mec=SURFACE, mew=1.2, ms=8, zorder=10)
+    ax.annotate("b", b, xytext=(7, -11), textcoords="offset points",
+                color=TEXT, fontsize=11, weight="semibold", zorder=11)
 
 
 def cone_gif():
-    fig, ax = figure(9.2, 6.2)
-    fig.subplots_adjust(left=0.12, right=0.98, bottom=0.21, top=0.82)
-    fig.text(0.07, 0.95, "A target is a plan exactly when it lies in the cone",
-             fontsize=11, color=TEXT, fontweight="semibold", ha="left")
-    fig.text(0.07, 0.90, "The columns are (1, 1) and (2, 1); cross the second ray and t becomes negative",
-             fontsize=8.1, color=TEXT_DIM, ha="left")
-    fig.text(0.07, 0.86, "Inside the cone: P ≤ L ≤ 2P",
-             fontsize=7.7, color=PLAN, ha="left")
-    note = margin_note(fig, x=0.08, y=0.035, size=8.1)
+    fig, ax = figure(11.5, 6.0)
+    ax.set_position((0.075, 0.15, 0.56, 0.66))
+    fig.text(0.07, 0.94, "Cross the cone boundary: from plan to proof",
+             fontsize=14, color=TEXT, weight="semibold")
+    subtitle = fig.text(0.07, 0.88, "", fontsize=10, color=TEXT_DIM)
+    target = fig.text(0.68, 0.73, "", fontsize=11, color=TEXT)
+    status = fig.text(0.68, 0.64, "", fontsize=12, weight="semibold")
+    details = fig.text(0.68, 0.58, "", fontsize=10, va="top", linespacing=1.6)
+    explanation = fig.text(0.68, 0.30, "", fontsize=10, color=TEXT_DIM,
+                           va="top", linespacing=1.5)
 
     def update(i):
         frame = min(i, FRAME_COUNT - 1)
+        ax.clear()
+        _draw(ax, frame)
         b = target_at(frame)
         t, f = decomposition_at(frame)
-        _draw(ax, frame)
+        target.set_text(f"target b = ({_fmt(b[0])}, {_fmt(b[1])})")
         if target_is_in_cone(frame):
-            note.set_text(
-                f"b = ({_fmt(b[0])}, {_fmt(b[1])})    "
-                f"plan: t = {_fmt(t)}, f = {_fmt(f)} (both nonnegative)"
-            )
+            subtitle.set_text("Look for a nonnegative combination of the two blue columns.")
+            status.set_text("Reachable")
+            status.set_color(PLAN)
+            details.set_color(PLAN)
+            details.set_text(f"b = t a₁ + f a₂\nt = {_fmt(t)}, f = {_fmt(f)}\nBoth weights are ≥ 0.")
+            explanation.set_text("The blue cone contains\nevery nonnegative combination.")
         else:
-            column_products = tuple(
-                sum((a * value for a, value
-                     in zip(CERTIFICATE_NORMAL, column)), Q(0))
-                for column in (COLUMN_T, COLUMN_F)
+            ya1, ya2, yb = certificate_products(frame)
+            y_l, y_p = CERTIFICATE_NORMAL
+            subtitle.set_text("The instant b leaves the cone, the rust line separates it from every plan.")
+            status.set_text("Farkas certificate")
+            status.set_color(PRICE)
+            details.set_color(PRICE)
+            details.set_text(
+                f"y = ({_fmt(y_l)}, {_fmt(y_p)})\n"
+                f"y · a₁ = {ya1} ≥ 0\n"
+                f"y · a₂ = {ya2} ≥ 0\n"
+                f"y · b  = {_fmt(yb)} < 0"
             )
-            yb = sum((a * value for a, value
-                      in zip(CERTIFICATE_NORMAL, b)), Q(0))
-            products = ", ".join(
-                f"y·({_fmt(column[0])}, {_fmt(column[1])}) = "
-                f"{_fmt(product)}"
-                for column, product in zip((COLUMN_T, COLUMN_F),
-                                           column_products)
-            )
-            note.set_text(
-                f"b = ({_fmt(b[0])}, {_fmt(b[1])})    "
-                f"t = {_fmt(t)}, f = {_fmt(f)}: not a plan\n"
-                f"{products}, "
-                f"y·b = {_fmt(yb)} < 0"
-            )
-        return [note]
+            explanation.set_text("All plans have 2P − L ≥ 0.\nb has too few press hours.")
+        return []
 
     animate(fig, update, FRAME_COUNT, OUT / "cone.gif", fps=12, hold=3.0,
-            preserve_colors=(WARN,))
+            preserve_colors=(PLAN, PRICE))
 
 
 if __name__ == "__main__":
