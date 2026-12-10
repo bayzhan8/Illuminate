@@ -102,6 +102,27 @@ def envelope_bends(lines, maximum):
     return tuple(sorted(bends))
 
 
+def value_knots(axis, minimum, maximum, lines):
+    stocks = [minimum,
+              *(b for b, _ in envelope_bends(lines, maximum) if minimum < b < maximum),
+              maximum]
+    return tuple((b, best_by_enumeration(stock_lp(axis, b))[1]) for b in stocks)
+
+
+def slope(start, end):
+    b0, value0 = start
+    b1, value1 = end
+    return (value1 - value0) / (b1 - b0)
+
+
+def draw_value_curve(ax, knots):
+    ax.plot(*zip(*knots), color=PLAN, linewidth=2.8, zorder=4)
+    for bend, value in knots[1:-1]:
+        ax.vlines(bend, 0, value, color=HAIRLINE, linewidth=1.1, linestyle="--")
+        ax.plot(bend, value, "o", color=PLAN, markeredgecolor=SURFACE,
+                markeredgewidth=1, markersize=5, zorder=7)
+
+
 LABEL_OFFSETS = {
     0: {
         (3, 0): (-7, 15),
@@ -117,15 +138,11 @@ LABEL_OFFSETS = {
 
 
 def panel(ax, axis, maximum, lines, sample):
-    values = [
-        best_by_enumeration(stock_lp(axis, b))[1]
-        for b in range(maximum + 1)
-    ]
+    knots = value_knots(axis, Fraction(0), Fraction(maximum), lines)
     x = list(range(maximum + 1))
 
     ax.set_xlim(0, maximum)
-    highest = max([values[-1]] +
-                  [line.slope * maximum + line.intercept for line in lines])
+    highest = max(line.slope * maximum + line.intercept for line in lines)
     ax.set_ylim(0, float(highest) * 1.12)
     ax.set_xticks(range(0, maximum + 1, 10))
     ax.set_xlabel("lathe hours b" if axis == 0 else "press hours b",
@@ -140,19 +157,9 @@ def panel(ax, axis, maximum, lines, sample):
 
     for line in lines:
         ax.plot(x, [float(line.slope * b + line.intercept) for b in x],
-                color=PRICE, linewidth=1.05, dashes=(4, 3), alpha=0.88,
+                color=PRICE, linewidth=1.05, dashes=(4, 3), alpha=0.7,
                 zorder=3)
-    ax.plot(x, [float(value) for value in values], color=PLAN,
-            linewidth=2.8, zorder=4)
-    for line in lines:
-        ax.plot(x, [float(line.slope * b + line.intercept) for b in x],
-                color=PRICE, linewidth=0.9, dashes=(4, 3), alpha=0.78,
-                zorder=5)
-
-    for bend, value in envelope_bends(lines, maximum):
-        ax.plot([float(bend)], [float(value)], "o", color=PLAN,
-                markeredgecolor=SURFACE, markeredgewidth=1.0,
-                markersize=5.0, zorder=7)
+    draw_value_curve(ax, knots)
 
     b, value = sample
     ax.plot([float(b)], [float(value)], "o", color=PLAN,
@@ -181,16 +188,20 @@ def panel(ax, axis, maximum, lines, sample):
             annotation_clip=False,
             zorder=10,
         )
+    ax.text(0, -0.22, "Slope · thousand roubles per hour", transform=ax.transAxes,
+            fontsize=9.5, color=TEXT_DIM)
+    for i, (start, end) in enumerate(zip(knots, knots[1:])):
+        ax.text(i * 0.34, -0.32, f"{start[0]}–{end[0]} h: {slope(start, end)}",
+                transform=ax.transAxes, fontsize=10, color=PRICE, weight="semibold")
 
 
 def value_curves():
     offers = fair_offer_corners()
     fig, title_ax = figure(12.2, 6.5)
     title_ax.set_axis_off()
-    title_ax.set_position([0.07, 0.23, 0.88, 0.56])
-    left = fig.add_axes([0.09, 0.21, 0.38, 0.55])
-    right = fig.add_axes([0.55, 0.21, 0.38, 0.55])
-    fig.subplots_adjust(left=0.07, right=0.97, top=0.8, bottom=0.19)
+    title_ax.set_position([0.08, 0.26, 0.87, 0.55])
+    left = fig.add_axes([0.09, 0.25, 0.37, 0.54])
+    right = fig.add_axes([0.56, 0.25, 0.37, 0.54])
     claim(title_ax, "the best value is the lowest fair bill",
           "the blue curve follows the cheapest rust offer at every stock")
 

@@ -6,10 +6,21 @@ from itertools import combinations
 from illuminate.draw import (HAIRLINE, PLAN, PRICE, SURFACE, TEXT, TEXT_DIM,
                              chapter_dir, figure, save)
 from linprog import mill as f
-from linprog.lp import solve_square
-from scene import claim
+from linprog.lp import dual_by_enumeration, solve_square
+
+if __package__:
+    from .scene import claim
+else:
+    from scene import claim
 
 OUT = chapter_dir("06-buying-the-hours")
+BEST_OFFER, BEST_BILL = dual_by_enumeration(f.MILL)
+
+
+def stock_checks(plan, offer):
+    for row, stock, price in zip(f.MILL.A, f.MILL.b, offer):
+        used = sum(a * x for a, x in zip(row, plan))
+        yield used, stock, price
 
 
 def fair_offer_corners():
@@ -37,14 +48,14 @@ def fair_offer_corners():
 
 
 def sandwich_still():
-    fig, ax = figure(12.4, 6.1)
-    fig.subplots_adjust(left=0.055, right=0.99, top=0.77, bottom=0.17)
+    fig, ax = figure(11.6, 6.0)
+    fig.subplots_adjust(left=0.065, right=0.935, top=0.78, bottom=0.33)
     ax.set_xlim(-5, 110)
     ax.set_ylim(-2.6, 2.6)
     ax.set_yticks([])
     ax.set_xticks(range(0, 111, 10))
-    ax.set_xlabel("thousands of roubles", fontsize=10, color=TEXT_DIM, labelpad=8)
-    for side in ("top", "right", "left"):
+    ax.set_xlabel("thousand roubles", fontsize=10, color=TEXT_DIM, labelpad=4)
+    for side in ("top", "right", "left", "bottom"):
         ax.spines[side].set_visible(False)
     ax.grid(axis="x", color=HAIRLINE, linewidth=0.65,
             linestyle=(0, (1, 3)), zorder=0)
@@ -88,11 +99,25 @@ def sandwich_still():
                 bbox=dict(boxstyle="square,pad=0.12", facecolor=SURFACE,
                           edgecolor="none"))
 
-    best = f.BEST_VALUE
-    ax.axvline(float(best), ymin=0.36, ymax=0.64, color=TEXT_DIM,
-               lw=1.1, dashes=(3, 2), zorder=1)
+    ax.scatter([float(BEST_BILL)], [0], color=SURFACE, edgecolor=TEXT,
+               s=64, linewidth=1.4, zorder=6)
+    ax.annotate(f"{f.money(BEST_BILL)}\nplan = bill",
+                (float(BEST_BILL), 0), xytext=(-72, 39),
+                textcoords="offset points", ha="right", va="center",
+                color=TEXT, fontsize=10, fontweight="semibold",
+                arrowprops=dict(arrowstyle="-", color=TEXT, shrinkA=4, shrinkB=6))
     claim(ax, "every corner plan value is at most every fair bill",
-          "plans below in blue · fair offers above in rust · thousands of roubles")
+          "plans below in blue · fair offers above in rust")
+
+    for x, resource, (used, stock, price) in zip(
+        (0.30, 0.70), f.RESOURCES, stock_checks(f.BEST, BEST_OFFER)
+    ):
+        fig.text(x, 0.165, f"{resource}: {used} of {stock} hours used",
+                 color=PLAN, fontsize=11, ha="center")
+        fig.text(x, 0.12, f"{price} thousand per hour × {stock} = {price * stock}",
+                 color=PRICE, fontsize=10, ha="center")
+    fig.text(0.5, 0.052, "both walls are tight: the bill buys no idle hours",
+             color=TEXT_DIM, fontsize=10, ha="center")
     return save(fig, OUT / "sandwich.png", tight=False)
 
 
