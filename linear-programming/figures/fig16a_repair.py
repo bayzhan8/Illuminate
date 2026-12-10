@@ -10,6 +10,11 @@ from illuminate.draw import (HAIRLINE, PLAN, PRICE, SURFACE, TEXT, TEXT_DIM,
 from linprog.lp import LP, vertices
 from linprog.simplex import add_row, dual_simplex
 
+if __package__:
+    from .fig14a_pivot import draw_dictionary, equation_text, fraction_text, interpolate, live_text
+else:
+    from fig14a_pivot import draw_dictionary, equation_text, fraction_text, interpolate, live_text
+
 OUT = chapter_dir("16-dual-simplex")
 VARIABLES = ("t", "f", "s₁", "s₂", "s₃")
 BASE_A = (
@@ -25,15 +30,6 @@ A, B, C, BASIS = add_row(
     BASE_A, BASE_B, BASE_C, START_BASIS, GLUE_ROW, GLUE_STOCK
 )
 RESULT = dual_simplex(A, B, C, BASIS, max_pivots=10)
-
-
-def fraction_text(value):
-    value = Q(value)
-    sign = "−" if value < 0 else ""
-    numerator = abs(value.numerator)
-    if value.denominator == 1:
-        return f"{sign}{numerator}"
-    return f"{sign}{numerator}/{value.denominator}"
 
 
 START = RESULT.steps[0].x[:2]
@@ -65,7 +61,8 @@ SUBTITLES = (
     "at (4, 14) the plan is feasible and the prices are (1, 0, 1)",
 )
 START_HOLD = 18
-RATIO_HOLD = 18
+PRICE_MOVE = 18
+RATIO_HOLD = PRICE_MOVE + 16
 MOVE_FRAMES = 30
 FINAL_HOLD = 24
 TOTAL_FRAMES = START_HOLD + RATIO_HOLD + MOVE_FRAMES + FINAL_HOLD
@@ -86,52 +83,12 @@ RATIO_ROW_ANCHORS = ((Q(1, 2), Q(1)), (Q(1, 2), Q(0)))
 RATIO_LABEL_ANCHORS = ((Q(9, 20), Q(1)), (Q(1, 4), Q(0)))
 
 
-def coefficient_text(variable, value):
-    value = Q(value)
-    if value == 1:
-        return variable
-    if value.denominator == 1:
-        return f"{value.numerator}{variable}"
-    if value.numerator == 1:
-        return f"{variable}/{value.denominator}"
-    return f"({value.numerator}/{value.denominator}){variable}"
-
-
-def _terms(variables, coefficients):
-    text = ""
-    for variable, coefficient in zip(variables, coefficients):
-        if coefficient == 0:
-            continue
-        sign = "+" if coefficient > 0 else "−"
-        text += f" {sign} {coefficient_text(variable, abs(coefficient))}"
-    return text
-
-
 def basis_text(iteration):
     return f"basis: {', '.join(VARIABLES[i] for i in iteration.basis)}"
 
 
 def dictionary_text(iteration):
-    state = iteration.dictionary
-    nonbasic = tuple(index for index in range(len(VARIABLES))
-                     if index not in iteration.basis)
-    lines = [
-        f"{VARIABLES[iteration.basis[row]]} = "
-        f"{fraction_text(state.x_B[row])}"
-        + _terms(
-            tuple(VARIABLES[index] for index in nonbasic),
-            tuple(-state.rows[row][index] for index in nonbasic),
-        )
-        for row in range(len(iteration.basis))
-    ]
-    lines.append(
-        f"z = {fraction_text(iteration.value)}"
-        + _terms(
-            tuple(VARIABLES[index] for index in nonbasic),
-            tuple(state.reduced_costs[index] for index in nonbasic),
-        )
-    )
-    return "\n".join(lines)
+    return equation_text(iteration, VARIABLES)
 
 
 def frame_state(index):
@@ -149,11 +106,7 @@ def frame_state(index):
 
 
 def point_at(progress):
-    progress = Q(progress)
-    return tuple(
-        START[index] + progress * (FINAL[index] - START[index])
-        for index in range(2)
-    )
+    return interpolate(START, FINAL, Q(progress))
 
 
 def subtitle_for_frame(index):
@@ -184,162 +137,101 @@ START_DICTIONARY = RESULT.steps[0]
 FINAL_DICTIONARY = RESULT.steps[-1]
 
 
+def repair_frame(index):
+    stage, progress = frame_state(index)
+    price_progress = Q(max(0, min(PRICE_MOVE, index - START_HOLD)), PRICE_MOVE)
+    price_progress = price_progress * price_progress * (3 - 2 * price_progress)
+    current = interpolate(START_DICTIONARY.x, FINAL_DICTIONARY.x, progress)
+    prices = interpolate(START_DICTIONARY.dictionary.y, PRICE_VECTOR, price_progress)
+    return stage, current, prices
+
+
+def draw_repair_geometry(ax, point, feasible):
+    style(ax, xlabel="3-ply batches t", ylabel="5-ply batches f")
+    ax.set(xlim=(-0.8, 21), ylim=(-0.8, 19), xticks=range(0, 21, 4),
+           yticks=range(0, 19, 4))
+    ax.set_aspect("equal", adjustable="box")
+    ax.add_patch(Polygon(REGION, closed=True, facecolor=PLAN, alpha=0.12,
+                         edgecolor=PLAN, linewidth=1.0, zorder=1))
+    for row, stock, label, anchor, offset, color in (
+        (LATHE_ROW, BASE_B[0], "lathe", LATHE_WALL_ANCHOR, (-17, 11), TEXT_DIM),
+        (PRESS_ROW, BASE_B[1], "press", PRESS_WALL_ANCHOR, (11, -17), TEXT_DIM),
+        (GLUE_ROW[:2], GLUE_STOCK, "glue limit", GLUE_WALL_ANCHOR, (18, 8), WARN),
+    ):
+        xs = (Q(0), Q(21))
+        ys = tuple((stock - row[0] * t) / row[1] for t in xs)
+        ax.plot(xs, ys, color=color, lw=1.7 if color == WARN else 1, zorder=3)
+        ax.annotate(label, anchor, xytext=offset, textcoords="offset points",
+                    color=color, fontsize=9, zorder=8,
+                    bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1),
+                    arrowprops=dict(arrowstyle="-", color=color, lw=0.6))
+    ax.plot(*zip(point, FINAL), color=PLAN, lw=1.2, ls="--", zorder=4)
+    ax.plot(*zip(START, point), color=PLAN, lw=2.4, zorder=5)
+    ax.plot(*FINAL, "o", mfc=SURFACE, mec=WARN, mew=1.2, ms=7, zorder=6)
+    ax.plot(*START, "o", mfc=SURFACE, mec=PLAN, mew=1.0, ms=6, zorder=6)
+    ax.plot(*point, "o", color=PLAN, mec=SURFACE, mew=1.4, ms=8, zorder=7)
+    ax.annotate("glue fits" if feasible else "over glue stock", point,
+                xytext=(-15, -22), textcoords="offset points", ha="right",
+                color=PLAN if feasible else WARN, fontsize=9, zorder=9,
+                bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1),
+                arrowprops=dict(arrowstyle="-", color=PLAN if feasible else WARN, lw=0.6))
+
+
+def draw_dual_ratio(ax, stage):
+    ax.axis("off")
+    if stage == 3:
+        ax.text(0, 0.65, "Feasible plan = fair bill → optimal", transform=ax.transAxes,
+                color=PLAN, fontsize=11, weight="semibold")
+        return
+    ax.text(0, 0.98, "Dual ratio · cost per tonne of glue freed",
+            color=TEXT, va="top", fontsize=10, transform=ax.transAxes)
+    for i, (label, value) in enumerate(zip(("idle lathe (s₁)", "idle press (s₂)"), RATIO_VALUES)):
+        y = 0.61 - 0.31 * i
+        color = PLAN if i == 1 and stage else TEXT_DIM
+        ax.text(0, y, label, transform=ax.transAxes, fontsize=9, color=color, va="center")
+        ax.plot([0.43, 0.43 + 0.30 * float(value / max(RATIO_VALUES))], [y, y],
+                transform=ax.transAxes, color=color, lw=5, solid_capstyle="butt")
+        ax.text(0.77, y, f"{value}" + (" · enters" if i == 1 and stage else ""),
+                transform=ax.transAxes, va="center", fontsize=9.5, color=color)
+
+
 def repair_gif():
-    fig, empty_ax = figure(12.0, 6.6)
-    fig.delaxes(empty_ax)
-    fig.text(0.07, 0.96, TITLE, fontsize=11, color=TEXT,
-             fontweight="semibold", ha="left")
-    subtitle = fig.text(0.07, 0.90, "", fontsize=8.8, color=TEXT_DIM,
-                        ha="left")
-    ax = fig.add_axes((0.08, 0.20, 0.43, 0.64))
-    ratio_ax = fig.add_axes((0.58, 0.56, 0.37, 0.22))
-    panel = fig.add_axes((0.58, 0.15, 0.37, 0.34))
-    readout = fig.text(0.08, 0.11, "", fontsize=8.4, color=TEXT,
-                       ha="left", family="monospace")
+    fig, ax = figure(12.0, 6.2)
+    ax.set_position((0.08, 0.19, 0.37, 0.61))
+    panel = fig.add_axes((0.51, 0.39, 0.44, 0.42))
+    ratio = fig.add_axes((0.51, 0.19, 0.44, 0.17))
+    fig.text(0.08, 0.95, TITLE, fontsize=14, color=TEXT, weight="semibold")
+    subtitle = fig.text(0.08, 0.89, "", fontsize=10, color=TEXT_DIM)
+    plan = fig.text(0.08, 0.083, "", fontsize=10, color=PLAN)
+    status = fig.text(0.08, 0.042, "", fontsize=10)
+    price = fig.text(0.51, 0.083, "", fontsize=10, color=PRICE)
+    bill = fig.text(0.51, 0.042, "", fontsize=10, color=PRICE)
 
     def update(index):
-        stage, progress = frame_state(index)
-        point = point_at(progress)
-        subtitle.set_text(SUBTITLES[stage])
-        ax.clear()
-        ratio_ax.clear()
-        panel.clear()
-
-        style(ax, xlabel="3-ply batches t", ylabel="5-ply batches f")
-        ax.set_xlim(-0.8, 21)
-        ax.set_ylim(-0.8, 19)
-        ax.set_xticks(range(0, 21, 4))
-        ax.set_yticks(range(0, 19, 4))
-        ax.set_aspect("equal", adjustable="box")
-        coordinates = [(float(t), float(f)) for t, f in REGION]
-        ax.add_patch(Polygon(
-            coordinates, closed=True, facecolor=PLAN, alpha=0.12,
-            edgecolor="none", zorder=1,
-        ))
-        closed = coordinates + [coordinates[0]]
-        ax.plot([t for t, _ in closed], [f for _, f in closed],
-                color=PLAN, linewidth=1.0, zorder=2)
-        ax.axhline(0, color=TEXT_DIM, linewidth=0.9, zorder=2)
-        ax.axvline(0, color=TEXT_DIM, linewidth=0.9, zorder=2)
-
-        for row, bound, color in (
-            (LATHE_ROW, Q(32), TEXT_DIM),
-            (PRESS_ROW, Q(20), TEXT_DIM),
-            ((Q(2), Q(3)), GLUE_STOCK, WARN),
-        ):
-            t_values = (Q(-1), Q(22))
-            f_values = tuple((bound - row[0] * t) / row[1]
-                             for t in t_values)
-            ax.plot([float(t) for t in t_values],
-                    [float(f) for f in f_values], color=color,
-                    linewidth=1.15 if color == WARN else 0.95,
-                    zorder=3)
-
-        for text, anchor, offset, color in (
-            ("lathe wall", LATHE_WALL_ANCHOR, (-26, 8), TEXT_DIM),
-            ("press wall", PRESS_WALL_ANCHOR, (8, -12), TEXT_DIM),
-            ("glue wall", GLUE_WALL_ANCHOR, (26, 9), WARN),
-        ):
-            ax.annotate(
-                text, xy=tuple(float(value) for value in anchor),
-                xytext=offset, textcoords="offset points", color=color,
-                fontsize=6.8,
-                arrowprops=dict(arrowstyle="-", color=color, linewidth=0.5),
-                bbox=dict(boxstyle="square,pad=0.10", facecolor=SURFACE,
-                          edgecolor=color, linewidth=0.4),
-                zorder=8,
-            )
-
-        ax.plot(float(FINAL[0]), float(FINAL[1]), "o",
-                color=PLAN, alpha=0.6, markeredgecolor=SURFACE,
-                markeredgewidth=1.0, markersize=7.0, zorder=6)
-        if stage >= 2:
-            ax.annotate(
-                "", xy=tuple(float(value) for value in point),
-                xytext=tuple(float(value) for value in START),
-                arrowprops=dict(arrowstyle="-|>", color=WARN,
-                                linewidth=1.7, mutation_scale=11),
-                zorder=5,
-            )
-        current_color = PLAN if stage == 3 else WARN
-        ax.plot(float(point[0]), float(point[1]), "o",
-                color=current_color, markeredgecolor=SURFACE,
-                markeredgewidth=1.2, markersize=8.0, zorder=7)
-        ax.annotate(
-            f"{fraction_text(START_GLUE)} tonnes of glue,\n"
-            f"{fraction_text(START_EXCESS)} over",
-            xy=tuple(float(value) for value in START), xytext=(12, 14),
-            textcoords="offset points", color=WARN, fontsize=7.0,
-            arrowprops=dict(arrowstyle="-", color=WARN, linewidth=0.55),
-            bbox=dict(boxstyle="square,pad=0.12", facecolor=SURFACE,
-                      edgecolor=WARN, linewidth=0.45),
-            zorder=9,
-        )
-        if stage == 3:
-            ax.annotate(
-                f"({fraction_text(FINAL[0])}, {fraction_text(FINAL[1])})",
-                xy=tuple(float(value) for value in FINAL), xytext=(-30, -23),
-                textcoords="offset points", color=PLAN, fontsize=7.1,
-                arrowprops=dict(arrowstyle="-", color=PLAN, linewidth=0.55),
-                bbox=dict(boxstyle="square,pad=0.10", facecolor=SURFACE,
-                          edgecolor=PLAN, linewidth=0.4),
-                zorder=9,
-            )
-
-        ratio_ax.set_xlim(0, 1)
-        ratio_ax.set_ylim(-0.55, 1.55)
-        ratio_ax.axis("off")
-        ratio_ax.text(
-            0.0, 1.43, "dual ratio: price per tonne of glue freed",
-            color=TEXT_DIM, fontsize=7.4, ha="left", va="top",
-        )
-        ratio_scale = Q(19, 50) / max(RATIO_VALUES)
-        ratio_ax.barh(1, float(RATIO_VALUES[0] * ratio_scale), left=0.02,
-                      height=0.28,
-                      color=TEXT_DIM, alpha=0.7, zorder=2)
-        ratio_ax.barh(0, float(RATIO_VALUES[1] * ratio_scale), left=0.02,
-                      height=0.28,
-                      color=PLAN, alpha=0.9, zorder=2)
-        ratio_ax.text(
-            float(RATIO_LABEL_ANCHORS[0][0]), 1,
-            f"idle lathe: {fraction_text(RATIO_VALUES[0])} per tonne",
-            color=TEXT_DIM, fontsize=7.1,
-            ha="left", va="center",
-        )
-        ratio_ax.text(
-            float(RATIO_LABEL_ANCHORS[1][0]), 0,
-            f"idle press: {fraction_text(RATIO_VALUES[1])} per tonne "
-            "← enters",
-            color=PLAN, fontsize=7.1,
-            ha="left", va="center",
-        )
-
-        panel.axis("off")
+        stage, current, prices = repair_frame(index)
+        point = current[:2]
+        value = sum(a * x for a, x in zip(C, current))
+        cap = sum(a * y for a, y in zip(B, prices))
+        glue_slack = current[4]
+        feasible = glue_slack >= 0
         iteration = FINAL_DICTIONARY if stage == 3 else START_DICTIONARY
-        panel.text(
-            0.0, 0.98, basis_text(iteration),
-            transform=panel.transAxes, va="top", fontsize=8.0,
-            color=TEXT_DIM, family="monospace",
+        pivot = iteration.pivot
+        subtitle.set_text(SUBTITLES[stage])
+        for axes in (ax, panel, ratio):
+            axes.clear()
+        draw_repair_geometry(ax, point, feasible)
+        draw_dictionary(panel, iteration, VARIABLES, current, value,
+                        entering=pivot.entering if stage else None, leaving=pivot.leaving)
+        draw_dual_ratio(ratio, stage)
+        plan.set_text(f"plan ({', '.join(map(live_text, point))})  ·  z = {live_text(value)}")
+        status.set_text(
+            f"glue: {live_text(GLUE_STOCK - glue_slack)} of {GLUE_STOCK} t  ·  "
+            + ("feasible" if feasible else f"{live_text(-glue_slack)} t over")
         )
-        panel.text(
-            0.0, 0.79, dictionary_text(iteration),
-            transform=panel.transAxes, va="top", fontsize=8.8,
-            color=TEXT, family="monospace", linespacing=1.45,
-            bbox=dict(boxstyle="square,pad=0.4", facecolor=SURFACE,
-                      edgecolor=HAIRLINE, linewidth=0.6),
-        )
-        if stage == 3:
-            panel.text(
-                0.0, 0.05, PRICE_BILL_TEXT,
-                transform=panel.transAxes, va="bottom", fontsize=8.1,
-                color=PRICE, family="monospace", fontweight="semibold",
-            )
-
-        readout.set_text(
-            f"glue {fraction_text(START_GLUE)} → {fraction_text(FINAL_GLUE)}"
-            f"     value {fraction_text(START_VALUE)} → "
-            f"{fraction_text(FINAL_VALUE)}"
-        )
+        status.set_color(PLAN if feasible else WARN)
+        price.set_text(f"fair prices y = ({', '.join(map(live_text, prices))})")
+        bill.set_text(f"fair bill = {live_text(cap)}"
+                      + (" · matches feasible plan" if feasible else " · ceiling for feasible plans"))
         return []
 
     animate(fig, update, TOTAL_FRAMES, OUT / "repair.gif", fps=12, hold=3.0,
