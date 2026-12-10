@@ -5,8 +5,8 @@ import math
 
 from matplotlib.patches import Polygon
 
-from illuminate.draw import (PLAN, PRICE, SURFACE, TEXT, TEXT_DIM, animate,
-                             chapter_dir, figure, style)
+from illuminate.draw import (HAIRLINE, PLAN, PRICE, SURFACE, TEXT, TEXT_DIM,
+                             WARN, animate, chapter_dir, figure, style)
 from linprog.lp import LP, vertices
 from linprog.simplex import simplex
 
@@ -31,8 +31,8 @@ SUBTITLES = (
     "t enters; the press runs out first",
     "at (8, 12), both reduced costs are non-positive",
 )
-HOLD_FRAMES = 20
-MOVE_FRAMES = 20
+HOLD_FRAMES = 22
+MOVE_FRAMES = 28
 TOTAL_FRAMES = 3 * HOLD_FRAMES + 2 * MOVE_FRAMES
 HOLD_INDICES = (
     HOLD_FRAMES - 1,
@@ -103,227 +103,177 @@ def _region():
 
 REGION = _region()
 ROW_LABEL_ANCHORS = ((Q(16), Q(8)), (Q(18), Q(2)))
-def _terms(variables, coefficients):
-    text = ""
-    for variable, coefficient in zip(variables, coefficients):
-        if coefficient == 0:
-            continue
-        sign = "+" if coefficient > 0 else "−"
-        magnitude = abs(coefficient)
-        text += f" {sign} {coefficient_text(variable, magnitude)}"
-    return text
+LIMITS = {2: "lathe", 3: "press", 1: "5-ply reaches zero"}
+
+
+def term_text(variable, coefficient):
+    sign = "+" if coefficient > 0 else "−"
+    return f" {sign} {coefficient_text(variable, abs(coefficient))}"
+
+
+def dictionary_rows(iteration):
+    state = iteration.dictionary
+    basis = iteration.basis
+    for row, column in enumerate(basis):
+        yield column, state.x_B[row], tuple(-v for v in state.rows[row])
+    yield None, iteration.value, state.reduced_costs
+
+
+def equation_text(iteration, variables):
+    return "\n".join(
+        f"{'z' if column is None else variables[column]} = {fraction_text(constant)}"
+        + "".join(term_text(variables[j], coeff) for j, coeff in enumerate(coeffs)
+                  if j not in iteration.basis and coeff)
+        for column, constant, coeffs in dictionary_rows(iteration)
+    )
 
 
 def dictionary_text(iteration):
-    state = iteration.dictionary
-    basis = iteration.basis
-    nonbasic = tuple(index for index in range(len(VARIABLES))
-                     if index not in basis)
-    lines = [
-        f"{VARIABLES[basis[row]]} = {fraction_text(state.x_B[row])}"
-        + _terms(
-            tuple(VARIABLES[index] for index in nonbasic),
-            tuple(-state.rows[row][index] for index in nonbasic),
-        )
-        for row in range(len(basis))
-    ]
-    value = sum((MILL_C[basis[row]] * state.x_B[row]
-                 for row in range(len(basis))), Q(0))
-    lines.append(
-        f"z = {fraction_text(value)}"
-        + _terms(
-            tuple(VARIABLES[index] for index in nonbasic),
-            tuple(state.reduced_costs[index] for index in nonbasic),
-        )
-    )
-    return "\n".join(lines)
+    return equation_text(iteration, VARIABLES)
 
 
 def basis_text(iteration):
     return f"basis: {', '.join(VARIABLES[i] for i in iteration.basis)}"
 
 
-def _active_iteration(stage):
-    return WALK.steps[0 if stage <= 1 else 1 if stage <= 3 else 2]
+def interpolate(start, end, progress):
+    return tuple(a + (b - a) * progress for a, b in zip(start, end))
 
 
-def _bar_data(stage):
-    pivot = FIRST_PIVOT if stage <= 1 else SECOND_PIVOT if stage <= 3 else None
-    iteration = WALK.steps[0 if stage <= 1 else 1]
-    if pivot is None:
-        return ()
-    labels = {
-        0: "t ≥ 0", 1: "f ≥ 0", 2: "lathe", 3: "press",
-    }
-    return tuple(
-        (labels[iteration.basis[row]], ratio, pivot.leaving == iteration.basis[row])
-        for row, ratio in enumerate(pivot.ratios) if ratio is not None
-    )
+def live_text(value):
+    return fraction_text(value) if value.denominator <= 12 else f"≈{float(value):.1f}"
+
+
+def draw_dictionary(ax, iteration, variables, current, value, *, leaving=None, entering=None):
+    ax.axis("off")
+    ax.text(0, 0.98, f"basis: {', '.join(variables[j] for j in iteration.basis)}",
+            transform=ax.transAxes, va="top", color=TEXT_DIM, fontsize=10)
+    ax.text(0.79, 0.98, "now", transform=ax.transAxes, va="top",
+            color=PLAN, fontsize=10, weight="semibold")
+    scale = 10.5 * 0.60 / (72 * ax.get_position().width * ax.figure.get_figwidth())
+    for i, (column, constant, coeffs) in enumerate(dictionary_rows(iteration)):
+        y = 0.76 - 0.19 * i
+        name = "z" if column is None else variables[column]
+        anchors = (name, f" = {fraction_text(constant)}")
+        terms = [(anchors[0], WARN if column is not None and column == leaving else TEXT),
+                 (anchors[1], TEXT)]
+        for j, coeff in enumerate(coeffs):
+            if j not in iteration.basis and coeff:
+                terms.append((term_text(variables[j], coeff), PLAN if j == entering else TEXT))
+        x = 0.0
+        for word, color in terms:
+            ax.text(x, y, word, transform=ax.transAxes, color=color,
+                    fontsize=10.5, va="center")
+            x += scale * len(word)
+        actual = value if column is None else current[column]
+        color = WARN if column is not None and column == leaving else PLAN
+        ax.text(0.79, y, live_text(actual), transform=ax.transAxes,
+                color=color, fontsize=10.5, va="center")
+        ax.plot([0, 0.97], [y - 0.09, y - 0.09], transform=ax.transAxes,
+                color=HAIRLINE, lw=0.5)
+
+
+def pivot_frame(index):
+    stage, progress = frame_state(index)
+    step = stage // 2
+    iteration = WALK.steps[step]
+    current = (interpolate(iteration.x, WALK.steps[step + 1].x, progress)
+               if stage in (1, 3) else iteration.x)
+    return stage, step, iteration, current
+
+
+def draw_pivot_geometry(ax, step, iteration, current):
+    style(ax, xlabel="3-ply batches t", ylabel="5-ply batches f")
+    ax.set(xlim=(-0.8, 21), ylim=(-0.8, 20), xticks=range(0, 21, 4),
+           yticks=range(0, 21, 4))
+    ax.set_aspect("equal", adjustable="box")
+    ax.add_patch(Polygon(REGION, closed=True, facecolor=PLAN, alpha=0.12,
+                         edgecolor="none", zorder=1))
+    walls = [((0, 21), (16, 5.5)), ((0, 21), (20, -1))]
+    for i, ((xs, ys), anchor, label) in enumerate(zip(walls, ROW_LABEL_ANCHORS, ("lathe", "press"))):
+        selected = iteration.pivot.leaving == i + 2
+        color = WARN if selected else TEXT_DIM
+        ax.plot(xs, ys, color=color, lw=2 if selected else 1, zorder=3)
+        ax.annotate(label + (" · limit" if selected else ""), anchor,
+                    xytext=(4, 8 if i == 0 else -13), textcoords="offset points",
+                    fontsize=9, color=color, ha="right",
+                    bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1), zorder=9)
+    ax.axhline(0, color=HAIRLINE, lw=0.9)
+    ax.axvline(0, color=HAIRLINE, lw=0.9)
+    point = current[:2]
+    path = (*POINTS[:step + 1], point)
+    ax.plot(*zip(*path), color=PLAN, lw=2.3, zorder=5)
+    if step < len(POINTS) - 1:
+        target = POINTS[step + 1]
+        ax.plot(*zip(point, target), color=PLAN, lw=1.4, ls="--", zorder=4)
+        ax.plot(*target, "o", mfc=SURFACE, mec=WARN, mew=1.4, ms=7, zorder=6)
+        anchor = (F_EDGE_LABEL_ANCHOR, T_EDGE_LABEL_ANCHOR)[step]
+        entering = VARIABLES[iteration.pivot.entering]
+        ax.annotate(f"+{entering}", anchor, xytext=(8, -11 if step else 0),
+                    textcoords="offset points", color=PLAN, fontsize=10,
+                    bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1), zorder=9)
+    ax.plot(*point, "o", color=PLAN, mec=SURFACE, mew=1.4, ms=8, zorder=8)
+
+
+def draw_primal_ratio(ax, iteration, current):
+    ax.axis("off")
+    pivot = iteration.pivot
+    if pivot.entering is None:
+        ax.text(0, 0.76, "Neither nonbasic slack can increase z.",
+                color=TEXT, fontsize=10, transform=ax.transAxes)
+        ax.text(0, 0.38, "The plan is optimal.", color=PLAN,
+                fontsize=11, weight="semibold", transform=ax.transAxes)
+        return
+    entering = VARIABLES[pivot.entering]
+    leaving = VARIABLES[pivot.leaving]
+    ax.text(0, 1, f"Ratio test · how far can {entering} grow?",
+            transform=ax.transAxes, va="top", fontsize=10, color=TEXT)
+    ratios = [(var, limit) for var, limit in zip(iteration.basis, pivot.ratios)
+              if limit is not None]
+    longest = max(limit for _, limit in ratios)
+    for i, (var, limit) in enumerate(ratios):
+        y = 0.65 - i * 0.22
+        color = WARN if var == pivot.leaving else TEXT_DIM
+        ax.text(0, y, LIMITS[var], color=color, fontsize=9, va="center",
+                transform=ax.transAxes)
+        ax.plot([0.39, 0.39 + 0.38 * float(limit / longest)], [y, y],
+                transform=ax.transAxes, color=color, lw=5, solid_capstyle="butt")
+        ax.text(0.80, y, fraction_text(limit), va="center", color=color,
+                transform=ax.transAxes, fontsize=10)
+    reached = current[pivot.leaving] == 0
+    event = f"{leaving} reaches zero and leaves" if reached else f"{leaving} leaves when {entering} = {pivot.theta}"
+    ax.text(0, 0.07, event, color=WARN, fontsize=10, transform=ax.transAxes)
 
 
 def pivot_gif():
-    fig, empty_ax = figure(12.0, 6.2)
-    fig.delaxes(empty_ax)
-    fig.subplots_adjust(left=0.09, right=0.97, bottom=0.15, top=0.83)
-    ax = fig.add_axes((0.08, 0.19, 0.49, 0.61))
-    panel = fig.add_axes((0.62, 0.43, 0.34, 0.34))
-    ratio_ax = fig.add_axes((0.64, 0.16, 0.30, 0.19))
-    fig.text(0.08, 0.96, TITLE, fontsize=11, color=TEXT,
-             fontweight="semibold", ha="left")
-    subtitle = fig.text(0.08, 0.90, "", fontsize=8.8, color=TEXT_DIM,
-                        ha="left")
+    fig, ax = figure(12.0, 6.2)
+    ax.set_position((0.08, 0.19, 0.37, 0.61))
+    panel = fig.add_axes((0.51, 0.39, 0.44, 0.42))
+    ratio = fig.add_axes((0.51, 0.13, 0.44, 0.23))
+    fig.text(0.08, 0.95, TITLE, fontsize=14, color=TEXT, weight="semibold")
+    subtitle = fig.text(0.08, 0.89, "", fontsize=10, color=TEXT_DIM)
+    plan = fig.text(0.08, 0.075, "", fontsize=10, color=PLAN)
+    entering = fig.text(0.51, 0.075, "", fontsize=10, color=PLAN)
 
     def update(index):
-        stage, progress = frame_state(index)
+        stage, step, iteration, current = pivot_frame(index)
+        pivot = iteration.pivot
+        value = sum(a * x for a, x in zip(MILL_C, current))
         subtitle.set_text(SUBTITLES[stage])
-        ax.clear()
-        panel.clear()
-        ratio_ax.clear()
-        style(ax, xlabel="3-ply batches t", ylabel="5-ply batches f")
-        ax.set_xlim(-0.8, 21)
-        ax.set_ylim(-0.8, 20)
-        ax.set_aspect("equal", adjustable="box")
-        ax.add_patch(Polygon(REGION, closed=True, facecolor=PLAN, alpha=0.12,
-                             edgecolor="none", zorder=1))
-        ax.plot([0, 21], [16, 5.5], color=TEXT_DIM, linewidth=1.1, zorder=2)
-        ax.plot([0, 21], [20, -1], color=TEXT_DIM, linewidth=1.1, zorder=2)
-        ax.axhline(0, color=TEXT_DIM, linewidth=0.9, zorder=2)
-        ax.axvline(0, color=TEXT_DIM, linewidth=0.9, zorder=2)
-
-        if stage == 1:
-            point = tuple(START[i] + progress * (MIDDLE[i] - START[i])
-                          for i in range(2))
-            path = (START, point)
-        elif stage == 3:
-            point = tuple(MIDDLE[i] + progress * (FINAL[i] - MIDDLE[i])
-                          for i in range(2))
-            path = (START, MIDDLE, point)
-        elif stage == 0:
-            point, path = START, (START,)
-        elif stage == 2:
-            point, path = MIDDLE, (START, MIDDLE)
-        else:
-            point, path = FINAL, POINTS
-        if len(path) > 1:
-            ax.plot([float(p[0]) for p in path],
-                    [float(p[1]) for p in path], color=PLAN, linewidth=2.0,
-                    zorder=5)
-        if stage in (1, 2):
-            ax.annotate(
-                "", xy=tuple(map(float, point)),
-                xytext=tuple(map(float, START)),
-                arrowprops=dict(arrowstyle="-|>", color=PLAN,
-                                linewidth=1.5, mutation_scale=11),
-                zorder=6,
-            )
-            ax.annotate(
-                "f enters, +5 per batch",
-                xy=tuple(map(float, F_EDGE_LABEL_ANCHOR)),
-                xytext=(10, 3), textcoords="offset points", color=PLAN,
-                fontsize=6.8,
-                arrowprops=dict(arrowstyle="-", color=PLAN, linewidth=0.55),
-                bbox=dict(boxstyle="square,pad=0.10", facecolor=SURFACE,
-                          edgecolor=PLAN, linewidth=0.4), zorder=9,
-            )
-        elif stage in (3, 4):
-            ax.annotate(
-                "", xy=tuple(map(float, point)),
-                xytext=tuple(map(float, MIDDLE)),
-                arrowprops=dict(arrowstyle="-|>", color=PLAN,
-                                linewidth=1.5, mutation_scale=11),
-                zorder=6,
-            )
-        if stage == 3:
-            ax.annotate(
-                "t enters, +1/2:\none 3-ply for half a 5-ply",
-                xy=tuple(map(float, T_EDGE_LABEL_ANCHOR)),
-                xytext=(13, -25), textcoords="offset points", color=PLAN,
-                fontsize=6.5,
-                arrowprops=dict(arrowstyle="-", color=PLAN, linewidth=0.55),
-                bbox=dict(boxstyle="square,pad=0.10", facecolor=SURFACE,
-                          edgecolor=PLAN, linewidth=0.4), zorder=9,
-            )
-        ax.plot([float(point[0])], [float(point[1])], "o", color=PLAN,
-                markeredgecolor=SURFACE, markeredgewidth=1.2, markersize=7.5,
-                zorder=7)
-        if stage in (0, 1):
-            label_anchor = START
-            label = "(0, 0)"
-        elif stage in (2, 3):
-            label_anchor = MIDDLE
-            label = "(0, 16), z = 80"
-        else:
-            label_anchor = FINAL
-            label = "(8, 12), z = 84"
-        ax.annotate(
-            label, xy=tuple(map(float, label_anchor)), xytext=(9, 9),
-            textcoords="offset points", color=PLAN, fontsize=7.4,
-            bbox=dict(boxstyle="square,pad=0.12", facecolor=SURFACE,
-                      edgecolor=PLAN, linewidth=0.4), zorder=9,
-        )
-        for anchor, label_text in zip(ROW_LABEL_ANCHORS, ("lathe wall", "press wall")):
-            ax.annotate(
-                label_text, xy=tuple(map(float, anchor)), xytext=(-8, 7),
-                textcoords="offset points", color=TEXT_DIM, fontsize=7.0,
-                ha="right",
-                bbox=dict(boxstyle="square,pad=0.10", facecolor=SURFACE,
-                          edgecolor=TEXT_DIM, linewidth=0.4), zorder=8,
-            )
-
-        iteration = _active_iteration(stage)
-        panel.axis("off")
-        panel.text(
-            0.0, 1.0, basis_text(iteration),
-            transform=panel.transAxes, va="top", fontsize=9.5,
-            color=TEXT_DIM, family="monospace",
-        )
-        panel.text(
-            0.0, 0.84, dictionary_text(iteration),
-            transform=panel.transAxes, va="top", fontsize=11.5,
-            color=PRICE if stage == 4 else TEXT, family="monospace",
-            linespacing=1.65,
-            bbox=dict(boxstyle="square,pad=0.55", facecolor=SURFACE,
-                      edgecolor=PRICE if stage == 4 else TEXT_DIM,
-                      linewidth=0.65),
-        )
-
-        bars = _bar_data(stage)
-        if bars:
-            ratio_ax.text(
-                0.02, 0.98, "ratio test  (slack ÷ use)",
-                transform=ratio_ax.transAxes, fontsize=7.2,
-                color=TEXT_DIM, va="top",
-            )
-            ratio_ax.set_xlim(
-                0, max(float(value) for _, value, _ in bars) * 1.2
-            )
-            ratio_ax.set_ylim(-0.55, len(bars) + 0.6)
-            ratio_ax.set_yticks(range(len(bars)))
-            ratio_ax.set_yticklabels(
-                [f"{name} — leaves" if leaving else name
-                 for name, _, leaving in bars],
-                                     fontsize=7.2, color=TEXT_DIM)
-            ratio_ax.tick_params(axis="x", labelsize=6.8, colors=TEXT_DIM)
-            ratio_ax.grid(axis="x", color=TEXT_DIM, alpha=0.18, linewidth=0.6)
-            ratio_ax.set_axisbelow(True)
-            for row, (name, value, leaving) in enumerate(bars):
-                color = PLAN if leaving else TEXT_DIM
-                ratio_ax.barh(row, float(value), color=color, height=0.52,
-                              alpha=0.82, zorder=3)
-                ratio_ax.text(float(value) + 0.25, row, fraction_text(value),
-                              va="center", fontsize=7.3,
-                              color=PRICE if leaving else TEXT, zorder=4)
-            for spine in ("top", "right", "left"):
-                ratio_ax.spines[spine].set_visible(False)
-        else:
-            ratio_ax.axis("off")
-            ratio_ax.text(0, 0.5, "no positive reduced costs",
-                          transform=ratio_ax.transAxes, fontsize=8.2,
-                          color=PRICE, va="center")
+        for axes in (ax, panel, ratio):
+            axes.clear()
+        draw_pivot_geometry(ax, step, iteration, current)
+        draw_dictionary(panel, iteration, VARIABLES, current, value,
+                        entering=pivot.entering, leaving=pivot.leaving)
+        draw_primal_ratio(ratio, iteration, current)
+        t, f = map(live_text, current[:2])
+        plan.set_text(f"plan ({t}, {f})  ·  z = {live_text(value)}")
+        entering.set_text("" if pivot.entering is None else
+                          f"{VARIABLES[pivot.entering]} enters  ·  now {live_text(current[pivot.entering])}")
         return []
 
     animate(fig, update, TOTAL_FRAMES, OUT / "pivot.gif", fps=12, hold=3.0,
-            preserve_colors=(PRICE,))
+            preserve_colors=(PLAN, PRICE, WARN))
 
 
 if __name__ == "__main__":
