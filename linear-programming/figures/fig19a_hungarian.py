@@ -4,8 +4,8 @@ from fractions import Fraction as Q
 
 from matplotlib.patches import Circle, Rectangle
 
-from illuminate.draw import (HAIRLINE, PLAN, PRICE, SURFACE, TEXT, TEXT_DIM,
-                             WARN, animate, chapter_dir, figure)
+from illuminate.draw import (HAIRLINE, PLAN, PLAN_FILL, PRICE, SURFACE, TEXT,
+                             TEXT_DIM, WARN, animate, chapter_dir, figure)
 from linprog.primal_dual import hungarian
 
 OUT = chapter_dir("19-primal-dual")
@@ -19,7 +19,7 @@ RESULT = hungarian(COSTS)
 ROUND_BOUNDS = tuple(round_.bound for round_ in RESULT.rounds)
 ASSIGNMENT_CELLS = tuple(sorted(RESULT.assignment.items()))
 
-TITLE = "Prices first, then plans"
+TITLE = "When the slack hits zero, the edge appears"
 HOLD_FRAMES = 18
 MOVE_FRAMES = 18
 TOTAL_FRAMES = (
@@ -84,11 +84,10 @@ def frame_state(index):
 
 
 def subtitle_for_frame(index):
-    round_index, moving, _ = frame_state(index)
-    return (
-        MOVE_SUBTITLES[round_index]
-        if moving else ROUND_SUBTITLES[round_index]
-    )
+    round_index, moving, progress = frame_state(index)
+    if moving and progress < 1:
+        return MOVE_SUBTITLES[round_index]
+    return ROUND_SUBTITLES[round_index + int(moving)]
 
 
 def _display_prices(round_index, moving, progress):
@@ -107,152 +106,106 @@ def _display_prices(round_index, moving, progress):
     return u, v
 
 
-def _draw_frame(ax, round_index, moving, progress):
-    round_ = RESULT.rounds[round_index]
+def assignment_frame(index):
+    round_index, moving, progress = frame_state(index)
     u, v = _display_prices(round_index, moving, progress)
-    obstruction_rows = set(round_.S)
-    obstruction_columns = set(round_.N)
-    final = round_index == len(RESULT.rounds) - 1 and not moving
-    assigned = set(ASSIGNMENT_CELLS) if final else set()
+    slacks = tuple(tuple(cost - u[i] - v[j] for j, cost in enumerate(row))
+                   for i, row in enumerate(COSTS))
+    settled = RESULT.rounds[round_index + int(moving and progress == 1)]
+    return u, v, slacks, settled
 
+
+def tight_edges(slacks):
+    return {(i, j) for i, row in enumerate(slacks) for j, value in enumerate(row) if value == 0}
+
+
+def _draw_matrix(ax, u, v, slacks, tight, matching, obstruction):
     ax.clear()
-    ax.set_xlim(-2.45, 6.0)
-    ax.set_ylim(-0.68, 4.1)
-    ax.set_aspect("equal", adjustable="box")
+    ax.set(xlim=(-1.4, 3.05), ylim=(-0.1, 3.9), aspect="equal")
     ax.axis("off")
+    for j, order in enumerate(ORDERS):
+        ax.text(j + 0.5, 3.24, order, color=TEXT_DIM, fontsize=9, ha="center")
+        ax.text(j + 0.5, 3.57, f"v{j + 1}={fraction_text(v[j])}",
+                color=PRICE, fontsize=9, ha="center")
 
-    ax.text(
-        -2.2, 3.93, "slack  c_ij − u_i − v_j",
-        color=TEXT_DIM, fontsize=8.7, ha="left", va="center",
-    )
-    for column, order in enumerate(ORDERS):
-        ax.text(
-            column + 0.5, 3.58, f"v{column + 1} = {fraction_text(v[column])}",
-            color=PRICE, fontsize=9, ha="center", va="center",
-        )
-        ax.text(
-            column + 0.5, 3.25, order,
-            color=TEXT_DIM, fontsize=9, ha="center", va="center",
-        )
-
-    for row in range(3):
-        y = 2 - row
-        ax.text(
-            -2.2, y + 0.5, f"u{row + 1} = {fraction_text(u[row])}",
-            color=PRICE, fontsize=9, ha="left", va="center",
-        )
-        ax.text(
-            -0.22, y + 0.5, f"lathe {row + 1}",
-            color=TEXT_DIM, fontsize=8.5, ha="right", va="center",
-        )
-        for column in range(3):
-            slack = COSTS[row][column] - u[row] - v[column]
-            tight = slack == 0
-            is_assigned = (row, column) in assigned
-            obstruction = (
-                row in obstruction_rows
-                or column in obstruction_columns
-            )
-            face = PLAN if is_assigned else WARN if obstruction else SURFACE
-            alpha = 0.15 if is_assigned else 0.12 if obstruction else 1
+    for i, row in enumerate(slacks):
+        y = len(slacks) - 1 - i
+        ax.text(-0.17, y + 0.61, f"lathe {i + 1}", color=TEXT_DIM, fontsize=9,
+                ha="right", va="center")
+        ax.text(-0.17, y + 0.35, f"u{i + 1}={fraction_text(u[i])}",
+                color=PRICE, fontsize=9, ha="right", va="center")
+        for j, slack in enumerate(row):
+            cell = (i, j)
+            ready = cell in tight
+            selected = cell in matching
             ax.add_patch(Rectangle(
-                (column, y), 1, 1, facecolor=face, alpha=alpha,
-                edgecolor=PLAN if tight else HAIRLINE,
-                linewidth=2.0 if tight else 0.9, zorder=1,
+                (j, y), 1, 1, facecolor=PLAN_FILL if selected else SURFACE,
+                edgecolor=PLAN if ready else HAIRLINE,
+                linewidth=1.7 if ready else 0.8, zorder=2 if ready else 1,
             ))
-            ax.text(
-                column + 0.5, y + 0.53, fraction_text(slack),
-                color=PLAN if tight else TEXT, fontsize=11,
-                fontweight="semibold" if tight else "normal",
-                ha="center", va="center", zorder=3,
-            )
-            if is_assigned:
-                ax.text(
-                    column + 0.83, y + 0.15, "✓",
-                    color=PLAN, fontsize=9, ha="center", va="center",
-                    fontweight="semibold", zorder=4,
-                )
+            ax.text(j + 0.5, y + 0.5, fraction_text(slack), fontsize=11,
+                    color=PLAN if ready else TEXT, ha="center", va="center",
+                    weight="semibold" if ready else "normal", zorder=3)
+            if cell == obstruction:
+                ax.add_patch(Circle((j + 0.5, y + 0.5), radius=0.34, fill=False,
+                                    edgecolor=WARN, linewidth=1.4, zorder=4))
 
-    if round_.theta_pair is not None:
-        row, column = round_.theta_pair
-        y = 2 - row
-        ax.add_patch(Circle(
-            (column + 0.5, y + 0.53), radius=0.31,
-            fill=False, edgecolor=WARN, linewidth=2.0, zorder=5,
-        ))
 
-    if round_.S:
-        label = f"{len(round_.S)} lathes, {len(round_.N)} order"
-        if len(round_.N) != 1:
-            label += "s"
-        ax.text(
-            3.35, 2.55, "amber obstruction",
-            color=WARN, fontsize=8.4, ha="left", va="center",
-            fontweight="semibold",
-        )
-        ax.text(
-            3.35, 2.14, label, color=WARN, fontsize=10.5,
-            ha="left", va="center",
-        )
-        row, column = round_.theta_pair
-        ax.text(
-            3.35, 1.53,
-            f"theta = {fraction_text(round_.theta)} at\n"
-            f"lathe {row + 1}–{ORDERS[column]}",
-            color=WARN, fontsize=9.2, ha="left", va="center",
-        )
-    else:
-        ax.text(
-            3.35, 2.55, "assignment",
-            color=PLAN, fontsize=8.4, ha="left", va="center",
-            fontweight="semibold",
-        )
-        for offset, (row, column) in enumerate(ASSIGNMENT_CELLS):
-            ax.text(
-                3.35, 2.12 - 0.34 * offset,
-                f"lathe {row + 1} → {ORDERS[column]}",
-                color=PLAN, fontsize=9.4, ha="left", va="center",
-            )
+def _draw_graph(ax, tight, matching, round_):
+    ax.clear()
+    ax.set(xlim=(-0.85, 4.0), ylim=(-0.35, 2.62))
+    ax.axis("off")
+    left, right = 0, 3
+    for i, j in sorted(tight, key=lambda cell: (cell in matching, cell)):
+        selected = (i, j) in matching
+        ax.plot((left, right), (2 - i, 2 - j), color=PLAN,
+                lw=3.1 if selected else 1.3, alpha=1 if selected else 0.58,
+                zorder=2 if selected else 1)
+
+    for i, order in enumerate(ORDERS):
+        y = 2 - i
+        for x, blocked in ((left, i in round_.S), (right, i in round_.N)):
+            ax.plot(x, y, "o", mfc=SURFACE, mec=WARN if blocked else PLAN,
+                    mew=1.7, ms=8, zorder=3)
+        ax.annotate(f"lathe {i + 1}", (left, y), xytext=(-9, 0),
+                    textcoords="offset points", ha="right", va="center", fontsize=9)
+        ax.annotate(order, (right, y), xytext=(9, 0), textcoords="offset points",
+                    ha="left", va="center", fontsize=9)
 
 
 def hungarian_gif():
-    fig, empty_ax = figure(11.0, 6.2)
-    fig.delaxes(empty_ax)
-    fig.text(
-        0.07, 0.96, TITLE, fontsize=11, color=TEXT,
-        fontweight="semibold", ha="left",
-    )
-    subtitle = fig.text(
-        0.07, 0.90, "", fontsize=8.8, color=TEXT_DIM, ha="left"
-    )
-    ax = fig.add_axes((0.07, 0.19, 0.86, 0.68))
-    bound = fig.text(
-        0.08, 0.085, BOUND_TEXT, color=PRICE, fontsize=9.2,
-        family="monospace", ha="left", va="center",
-    )
-    cost = fig.text(
-        0.67, 0.085, "", color=TEXT, fontsize=9.8,
-        family="monospace", fontweight="semibold", ha="left", va="center",
-    )
+    fig, matrix = figure(12, 6.0)
+    matrix.set_position((0.06, 0.19, 0.43, 0.59))
+    graph = fig.add_axes((0.54, 0.22, 0.41, 0.52))
+    fig.text(0.07, 0.94, TITLE,
+             fontsize=14, color=TEXT, weight="semibold")
+    subtitle = fig.text(0.07, 0.88, "", fontsize=10, color=TEXT_DIM)
+    fig.text(0.07, 0.79, "Slack: cost − row price − order price", fontsize=10, color=TEXT)
+    fig.text(0.54, 0.79, "Tight assignment graph", fontsize=10, color=TEXT)
+    fig.text(0.54, 0.19, "Blue edges: zero slack  ·  thick: matched", fontsize=9, color=PLAN)
+    bound = fig.text(0.07, 0.09, "", fontsize=10, color=PRICE)
+    status = fig.text(0.54, 0.09, "", fontsize=10, weight="semibold")
 
     def update(index):
-        round_index, moving, progress = frame_state(index)
+        u, v, slacks, round_ = assignment_frame(index)
+        tight = tight_edges(slacks)
+        matching = set(round_.matching)
+        _draw_matrix(matrix, u, v, slacks, tight, matching, round_.theta_pair)
+        _draw_graph(graph, tight, matching, round_)
         subtitle.set_text(subtitle_for_frame(index))
-        _draw_frame(ax, round_index, moving, progress)
-        if round_index == len(RESULT.rounds) - 1 and not moving:
-            final_bound = RESULT.rounds[-1].bound
-            cost.set_text(
-                f"cost {fraction_text(RESULT.cost)} = "
-                f"bound {fraction_text(final_bound)}"
-            )
+        current_bound = fraction_text(sum(u) + sum(v))
+        bound.set_text(f"Dual bound = {current_bound}")
+        if len(matching) == len(COSTS):
+            status.set_color(PLAN)
+            status.set_text(f"Optimal: cost {fraction_text(RESULT.cost)} = bound {current_bound}")
         else:
-            cost.set_text("")
-        return [subtitle, bound, cost]
+            n, m = len(round_.S), len(round_.N)
+            status.set_color(WARN)
+            status.set_text(f"Obstruction: {n} lathes, {m} {'order' if m == 1 else 'orders'}")
+        return []
 
-    animate(
-        fig, update, TOTAL_FRAMES, OUT / "hungarian.gif",
-        fps=12, hold=3.0, preserve_colors=(PLAN, PRICE, WARN),
-    )
+    animate(fig, update, TOTAL_FRAMES, OUT / "hungarian.gif",
+            fps=12, hold=3.0, preserve_colors=(PLAN, PRICE, WARN))
 
 
 if __name__ == "__main__":

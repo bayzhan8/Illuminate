@@ -1,15 +1,14 @@
-"""Chapter 2: turn the value arrow and the best corner changes.
+"""Chapter 2: when the value line lies along a wall, the whole edge ties."""
 
-A gallery: four value arrows, each with the line of equal value through its
-best plan. When c points along a wall's arrow, a whole edge ties.
-"""
+from matplotlib.lines import Line2D
 
-import matplotlib.pyplot as plt
-
-from illuminate.draw import PLAN, TEXT, chapter_dir, save
+from illuminate.draw import HAIRLINE, PLAN, TEXT, TEXT_DIM, chapter_dir, figure, save
 from linprog import mill as f
 from linprog.lp import LP, vertices
-from scene import arrow, draw_axes, draw_region, iso_value, mark, unit, roubles
+if __package__:
+    from .scene import arrow, draw_axes, draw_region, iso_value, mark, roubles, unit
+else:
+    from scene import arrow, draw_axes, draw_region, iso_value, mark, roubles, unit
 
 OUT = chapter_dir("02-best-is-a-corner")
 GALLERY = [(1, 3), (3, 5), (1, 1), (3, 1)]
@@ -25,31 +24,43 @@ def best_of(c):
 
 
 def turns_png():
-    fig, axes = plt.subplots(2, 2, figsize=(7.6, 7.0))
-    for ax, c in zip(axes.flat, GALLERY):
-        lp, best, top = best_of(c)
-        draw_axes(ax)
-        ax.set_xlabel("")
-        ax.set_ylabel("")
-        draw_region(ax, lp)
-        iso_value(ax, float(top), c=c)
-        pts = sorted(tuple(float(v) for v in p) for p in best)
-        if len(pts) > 1:
-            ax.plot([p[0] for p in pts], [p[1] for p in pts], color=PLAN, lw=4.5, zorder=6)
-            verdict = f"a whole edge ties at {roubles(top)}"
-        else:
-            verdict = f"best: {NAMES[tuple(int(v) for v in pts[0])]}, {roubles(top)}"
-        for p in pts:
-            mark(ax, p, size=9)
-        u = unit(c)
-        end = pts[-1]
-        arrow(ax, (end[0] - 5 * u[0], end[1] - 5 * u[1]), (5 * u[0], 5 * u[1]), TEXT)
-        ax.text(end[0] - 5 * u[0] - 0.4, end[1] - 5 * u[1] - 0.4, "c", fontsize=10, ha="right", va="top")
-        ax.set_title(f"c = ({c[0]}, {c[1]})\n{verdict}", loc="left", fontsize=10, color=TEXT)
-    fig.subplots_adjust(hspace=0.5)
-    fig.suptitle("turn the value arrow c and the best corner moves", x=0.02, ha="left",
-                 fontsize=11, fontweight="semibold")
-    save(fig, OUT / "turns.png")
+    fig, ax = figure(10.5, 5.8)
+    ax.set_position((0.085, 0.16, 0.53, 0.63))
+    fig.text(0.07, 0.94, "When the value line lies on a wall, the whole edge ties",
+             fontsize=14, weight="semibold", color=TEXT)
+    fig.text(0.07, 0.87, "At c = (1, 1), the highest value line is the press wall.",
+             fontsize=10, color=TEXT_DIM)
+
+    c = GALLERY[2]
+    lp, best, top = best_of(c)
+    draw_axes(ax)
+    ax.set(xlim=(-1, 23), ylim=(-1, 18.5))
+    draw_region(ax, lp)
+    iso_value(ax, float(top), c=c, linewidth=1.0, color=TEXT_DIM)
+    ax.plot(*zip(*best), color=PLAN, lw=5, solid_capstyle="round", zorder=6)
+    for point in best:
+        mark(ax, point, size=8)
+    mid = tuple(sum(axis) / len(best) for axis in zip(*best))
+    dx, dy = (5 * component for component in unit(c))
+    arrow(ax, (float(mid[0]) - dx, float(mid[1]) - dy), (dx, dy), TEXT)
+    ax.annotate("c = (1, 1)", (float(mid[0]) - dx, float(mid[1]) - dy),
+                xytext=(-7, -8), textcoords="offset points", ha="right", va="top",
+                fontsize=9, color=TEXT)
+
+    fig.text(0.65, 0.75, "Every blue point on the edge", color=PLAN,
+             fontsize=11, weight="semibold")
+    endpoints = " to ".join(str(tuple(map(int, point))) for point in sorted(best))
+    fig.text(0.65, 0.67, f"{endpoints}\nSame value: {roubles(top)}",
+             color=PLAN, fontsize=10, linespacing=1.5)
+    fig.add_artist(Line2D((0.65, 0.93), (0.60, 0.60),
+                          transform=fig.transFigure, color=HAIRLINE, lw=0.7))
+    fig.text(0.65, 0.54, "Turn c and the winner changes:", color=TEXT, fontsize=10)
+    for i, direction in enumerate(direction for direction in GALLERY if direction != c):
+        _, winners, value = best_of(direction)
+        fig.text(0.65, 0.46 - i * 0.10,
+                 f"c = {direction}: {NAMES[winners[0]]}\n{roubles(value)}",
+                 color=TEXT_DIM, fontsize=9, linespacing=1.4)
+    save(fig, OUT / "turns.png", tight=False)
 
 
 if __name__ == "__main__":
