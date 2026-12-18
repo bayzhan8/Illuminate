@@ -110,25 +110,24 @@ def test_every_chapter_reference_names_registered_chapters():
                    for number in cited), reference.group()
 
 
-def test_chapter_zero_roadmap_covers_every_chapter_without_gaps():
+def test_chapter_zero_roadmap_names_every_chapter_in_order():
     roadmap = TEXT.split(
-        "The guide builds\neverything one idea per chapter:", 1
+        "The guide\nhas six chapters, and each builds one idea per section:", 1
     )[1].split("\n\nEvery idea comes", 1)[0]
-    maximum = max(chapter.number for chapter in build.CHAPTERS)
-    covered = []
-    for reference in ROADMAP_CHAPTER.finditer(roadmap):
-        first = int(reference.group(1))
-        relation = reference.group(2)
-        second = reference.group(3)
-        dash_end = reference.group(5)
-        if relation == "to" or dash_end is not None:
-            last = int(second if relation == "to" else dash_end)
-            covered.extend(range(first, last + 1))
-        elif relation == "and":
-            covered.extend((first, int(second)))
-        else:
-            covered.append(first)
-    assert sorted(covered) == list(range(1, maximum + 1))
+    parts = [c.part for c in build.CHAPTERS if c.part]
+    named = re.findall(r"\*\*(Chapter \d+ · [^*]+)\*\*", roadmap)
+    assert named == parts
+
+
+def test_sections_are_numbered_in_order_within_their_chapters():
+    chapter, section = 0, 0
+    for c in build.CHAPTERS[1:]:
+        if c.part:
+            chapter, section = chapter + 1, 0
+            assert c.part.startswith(f"Chapter {chapter} · ")
+            assert f"# {c.part}" in TEXT
+        section += 1
+        assert c.label == f"{chapter}.{section}"
 
 
 def test_relative_sibling_links_resolve_to_index_pages():
@@ -241,9 +240,8 @@ def test_the_opening_arithmetic_is_the_computed_mill():
 
 
 def test_chapter_headings_match_the_registered_titles():
-    headings = re.findall(r"^## (\d+) · (.+)$", TEXT, flags=re.MULTILINE)
-    assert [(int(n), title) for n, title in headings] == [
-        (c.number, c.title) for c in build.CHAPTERS]
+    headings = re.findall(r"^## (\d+(?:\.\d+)?) · (.+)$", TEXT, flags=re.MULTILINE)
+    assert headings == [(c.mark, c.title) for c in build.CHAPTERS]
 
 
 def test_the_new_basics_numbers_are_computed():
@@ -264,3 +262,31 @@ def test_the_new_basics_numbers_are_computed():
         assert f.MILL.value(p) == 60
     assert "(20, 0), (0, 12) and (10, 6) are each worth 60,000 roubles" in FLAT
     assert 5 * f.VALUE[0] == 3 * f.VALUE[1] == 15
+
+
+def test_the_lagrangian_table_is_computed():
+    (c3, c5), (b1, b2) = f.VALUE, f.STOCK
+    A = f.MILL.A
+
+    def net(y):   # what one more batch of each product earns after its charges
+        return tuple(f.VALUE[j] - sum(y[i] * A[i][j] for i in range(2)) for j in range(2))
+
+    def lagrangian(y, plan):
+        value = c3 * plan[0] + c5 * plan[1]
+        return value + sum(y[i] * (f.STOCK[i] - (A[i][0] * plan[0] + A[i][1] * plan[1]))
+                           for i in range(2))
+
+    assert net((1, 1)) == (1, 2)
+    assert net((3, 0)) == (0, -1) and 3 * b1 + 0 * b2 == 96
+    assert net((2, 1)) == (0, 0) and tuple(f.PRICES) == (2, 1)
+    for plan in ((0, 0), (20, 20), (8, 12), (6, 14)):
+        assert lagrangian((2, 1), plan) == f.BEST_VALUE == 84
+    assert c3 * 20 + c5 * 20 == 160
+    assert 2 * (A[0][0] * 20 + A[0][1] * 20 - b1) + 1 * (A[1][0] * 20 + A[1][1] * 20 - b2) == 76
+    row = re.search(r"(?m)^\| charges y₁, y₂ .*(?:\n\|.*)+", TEXT).group(0)
+    assert "| 1, 1 | 1 | 2 | no largest |" in row
+    assert "| 3, 0 | 0 | −1 | 96 |" in row
+    assert "| 2, 1 | 0 | 0 | 84, for every plan |" in row
+    for phrase in ("0 + 2 × 32 + 1 × 20 = 84", "pays 2 × 28 + 1 × 20 = 76",
+                   "the bill, 32 × 3 = 96", "160, pays"):
+        assert phrase in FLAT

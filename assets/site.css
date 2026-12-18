@@ -613,3 +613,40 @@ select {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* Guides grouped into parts: numbered sections ("3.1") under part headings. */
+.toc-sections a { grid-template-columns: 2.4rem 1fr; }
+.toc .toc-part {
+  margin: 1.1rem 0 0.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 0.64rem;
+  font-weight: 500;
+  color: var(--plan);
+}
+.toc .toc-part:first-child { margin-top: 0; }
+.prose h2 .alias { position: relative; top: -5rem; }
+.prose .part {
+  margin: 5rem 0 0;
+  padding: 1.4rem 0 0.2rem;
+  border-top: 4px solid var(--ink);
+  scroll-margin-top: 5rem;
+}
+.prose .part-num {
+  margin: 0;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  color: var(--plan);
+}
+.prose .part-title {
+  margin: 0.2rem 0 0;
+  font-family: var(--mono);
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.prose .part + p { font-size: 1.05rem; margin-top: 1.1rem; }
+.prose .part ~ h2:first-of-type { margin-top: 2rem; }

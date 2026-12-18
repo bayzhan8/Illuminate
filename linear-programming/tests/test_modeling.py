@@ -347,44 +347,33 @@ def test_chapter_four_and_five_prose_numbers_and_figure_paths():
         assert (ROOT / relative).is_file()
 
 
-def test_chapter_headings_and_registered_folders_match_the_renumbering():
+def test_sections_keep_their_folders_and_old_anchors():
     from build import CHAPTERS
 
+    # (old chapter number, section label, folder, title), from 11 on
     expected = (
-        (12, "12-more-rows", "More rows from words"),
-        (13, "13-yes-or-no", "Yes-or-no decisions"),
-        (14, "14-buying-the-hours", "Someone buying the hours"),
-        (15, "15-one-more", "What one more hour is worth"),
-        (16, "16-separation", "A line between a point and a shape"),
-        (17, "17-shadows", "Eliminating a variable"),
-        (18, "18-plan-or-proof", "Either a plan or a proof"),
-        (19, "19-corners-by-algebra", "Corners by algebra"),
-        (20, "20-degeneracy", "Too many limits at one corner"),
-        (21, "21-corners-and-escape", "Corners and escape routes"),
-        (22, "22-simplex", "Walking from corner to corner"),
-        (23, "23-cycling", "Walking in circles, and the rule that stops it"),
-        (24, "24-dual-simplex", "Repairing a plan from the price side"),
-        (25, "25-sensitivity", "How far the answer holds"),
-        (26, "26-bounds", "A ceiling on one product"),
-        (27, "27-primal-dual", "Prices first, then a plan"),
-        (28, "28-strict", "The prices always exist"),
+        (11, "2.1", "11-writing-it-down", "Writing a problem down"),
+        (12, "2.2", "12-more-rows", "More rows from words"),
+        (13, "2.3", "13-yes-or-no", "Yes-or-no decisions"),
+        (14, "3.1", "14-buying-the-hours", "Someone buying the hours"),
+        (15, "3.2", "15-one-more", "What one more hour is worth"),
+        (16, "4.1", "16-separation", "A line between a point and a shape"),
+        (17, "4.2", "17-shadows", "Eliminating a variable"),
+        (18, "4.3", "18-plan-or-proof", "Either a plan or a proof"),
+        (19, "4.4", "19-corners-by-algebra", "Corners by algebra"),
+        (20, "4.5", "20-degeneracy", "Too many limits at one corner"),
+        (21, "4.6", "21-corners-and-escape", "Corners and escape routes"),
+        (28, "4.7", "28-strict", "The prices always exist"),
+        (22, "5.1", "22-simplex", "Walking from corner to corner"),
+        (23, "5.2", "23-cycling", "Walking in circles, and the rule that stops it"),
+        (24, "5.3", "24-dual-simplex", "Repairing a plan from the price side"),
+        (25, "5.4", "25-sensitivity", "How far the answer holds"),
+        (26, "5.5", "26-bounds", "A ceiling on one product"),
+        (27, "5.6", "27-primal-dual", "Prices first, then a plan"),
     )
-    assert tuple((chapter.number, chapter.folder, chapter.title)
-                 for chapter in CHAPTERS[12:]) == expected
-    assert "## 12 · More rows from words" in TEXT
-    assert "## 13 · Yes-or-no decisions" in TEXT
-    assert "## 14 · Someone buying the hours" in TEXT
-    assert "## 15 · What one more hour is worth" in TEXT
-    assert "## 16 · A line between a point and a shape" in TEXT
-    assert "## 17 · Eliminating a variable" in TEXT
-    assert "## 18 · Either a plan or a proof" in TEXT
-    assert "## 19 · Corners by algebra" in TEXT
-    assert "## 20 · Too many limits at one corner" in TEXT
-    assert "## 21 · Corners and escape routes" in TEXT
-    assert "## 22 · Walking from corner to corner" in TEXT
-    assert "## 23 · Walking in circles, and the rule that stops it" in TEXT
-    assert "## 24 · Repairing a plan from the price side" in TEXT
-    assert "## 25 · How far the answer holds" in TEXT
-    assert "## 26 · A ceiling on one product" in TEXT
-    assert "## 27 · Prices first, then a plan" in TEXT
-    assert "## 28 · The prices always exist" in TEXT
+    by_label = {chapter.label: chapter for chapter in CHAPTERS}
+    for old, label, folder, title in expected:
+        chapter = by_label[label]
+        assert (chapter.folder, chapter.title) == (folder, title)
+        assert chapter.aliases == (f"ch{old}",)
+        assert f"## {label} · {title}" in TEXT

@@ -17,7 +17,7 @@ Optimisation, drawn. Interactive guides to operations research.
 
 | Guide | Covers | |
 |---|---|---|
-| [Linear programming](https://bayzhan8.github.io/Illuminate/linear-programming/) | 29 chapters (00–28), from Kantorovich’s mill to strict complementarity | [Sandbox](https://bayzhan8.github.io/Illuminate/linear-programming/sandbox/) |
+| [Linear programming](https://bayzhan8.github.io/Illuminate/linear-programming/) | six chapters, from Kantorovich’s mill through duality and simplex to GPU solvers | [Sandbox](https://bayzhan8.github.io/Illuminate/linear-programming/sandbox/) |
 | [LP duality](https://bayzhan8.github.io/Illuminate/lp-duality/) | Shadow prices and sensitivity | [Sandbox](https://bayzhan8.github.io/Illuminate/lp-duality/sandbox/) |
 | [Corners vs. centre](https://bayzhan8.github.io/Illuminate/corners-vs-centre/) | Simplex, Klee–Minty and interior-point methods | [Sandbox](https://bayzhan8.github.io/Illuminate/corners-vs-centre/sandbox/) |
 | [LP on GPU](https://bayzhan8.github.io/Illuminate/lp-on-gpu/) | First-order methods for linear programming | [Sandbox](https://bayzhan8.github.io/Illuminate/lp-on-gpu/sandbox/) |

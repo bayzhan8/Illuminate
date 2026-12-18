@@ -41,6 +41,23 @@ class Chapter:
     number: int
     folder: str
     title: str
+    # Optional, for a guide grouped into parts: the section label shown to the
+    # reader ("3.1"), the part it opens or belongs to, the anchor it is linked
+    # by, and older anchors that should still land on it. A guide that sets
+    # none of these renders exactly as before.
+    label: str = ""
+    part: str = ""
+    anchor_id: str = ""
+    aliases: tuple[str, ...] = ()
+
+    @property
+    def mark(self) -> str:
+        """What the reader sees as this chapter's number."""
+        return self.label or str(self.number)
+
+    @property
+    def anchor(self) -> str:
+        return self.anchor_id or f"ch{self.number}"
 
 
 @dataclass
@@ -83,8 +100,15 @@ def split_lesson(topic: Topic) -> tuple[str, list[str], str]:
     """
     parts = re.split(r"\n---\n", topic.lesson.read_text())
     front, chapters, tail = parts[0], [], []
+    opening = None   # a "# Chapter N · Title" block, carried into its first chapter
     for part in parts[1:]:
-        (chapters if re.match(r"\s*## \d+ · ", part) else tail).append(part.strip())
+        if re.match(r"\s*# Chapter \d+ · ", part):
+            opening = part.strip()
+        elif re.match(r"\s*## \d+(?:\.\d+)? · ", part):
+            chapters.append(f"{opening}\n\n{part.strip()}" if opening else part.strip())
+            opening = None
+        else:
+            tail.append(part.strip())
     if len(chapters) != len(topic.chapters):
         raise SystemExit(f"{topic.slug}: lesson.md has {len(chapters)} chapters, "
                          f"build.py expects {len(topic.chapters)}")
@@ -97,7 +121,8 @@ def chapter_markdown(topic: Topic, index: int, body: str) -> str:
     chapter = topic.chapters[index]
     # images are addressed from the chapter's own folder, so drop the prefix
     body = body.replace(f"chapters/{chapter.folder}/", "")
-    nav = [f"Chapter {chapter.number} of {len(topic.chapters) - 1}", ""]
+    nav = [(f"Section {chapter.label}" if chapter.label else
+            f"Chapter {chapter.number} of {len(topic.chapters) - 1}"), ""]
     if index > 0:
         previous = topic.chapters[index - 1]
         nav.append(f"Previous: [{previous.title}](../{previous.folder}/README.md)  ")
@@ -156,7 +181,7 @@ PAGE = """<!doctype html>
 """
 
 
-def decorate(body: str) -> str:
+def decorate(body: str, topic: Topic | None = None) -> str:
     """Structural passes the Markdown itself should not have to carry."""
     # Every image becomes a bordered plate. The alt text stays alt text: it
     # describes the picture for someone who cannot see it, and repeating it as
@@ -167,10 +192,23 @@ def decorate(body: str) -> str:
                    f'<img src="{m.group(1)}" alt="{m.group(2)}" loading="lazy">'
                    f'</figure>'),
         body)
+    by_mark = {c.mark: c for c in topic.chapters} if topic else {}
+
+    def heading(m):
+        chapter = by_mark.get(m.group(1))
+        anchor = chapter.anchor if chapter else f"ch{m.group(1)}"
+        aliases = "".join(f'<span class="alias" id="{a}"></span>'
+                          for a in (chapter.aliases if chapter else ()))
+        return (f'<h2 id="{anchor}">{aliases}<span class="num">{m.group(1)}</span>'
+                f'{m.group(2)}</h2>')
+    body = re.sub(r'<h2>(\d+(?:\.\d+)?) · ([^<]+)</h2>', heading, body)
+    # A part opens with "# Chapter N · Title" and a short paragraph saying what
+    # the part is for; it reads as a divider, not as another chapter.
     body = re.sub(
-        r'<h2>(\d+) · ([^<]+)</h2>',
-        lambda m: (f'<h2 id="ch{m.group(1)}"><span class="num">{m.group(1)}</span>'
-                   f'{m.group(2)}</h2>'),
+        r'<h1>Chapter (\d+) · ([^<]+)</h1>',
+        lambda m: (f'<div class="part" id="chapter{m.group(1)}">'
+                   f'<p class="part-num">Chapter {m.group(1)}</p>'
+                   f'<p class="part-title">{m.group(2)}</p></div>'),
         body)
     # The glossary is linked from the prose, so it needs an anchor too.
     body = body.replace("<h2>Glossary</h2>", '<h2 id="glossary">Glossary</h2>')
@@ -194,19 +232,23 @@ def contents(topic: Topic) -> str:
     exist or miss one that does. The anchors are the ones `decorate` puts on
     the headings.
     """
-    items = "\n".join(
-        f'    <li><a href="#ch{c.number}">'
-        f'<span class="toc-num">{c.number}</span>'
-        f'<span class="toc-title">{html.escape(c.title)}</span></a></li>'
-        for c in topic.chapters)
-    return (f'<nav class="toc" aria-label="Chapters">\n'
+    rows = []
+    for c in topic.chapters:
+        if c.part:
+            rows.append(f'    <li class="toc-part">{html.escape(c.part)}</li>')
+        rows.append(f'    <li><a href="#{c.anchor}">'
+                    f'<span class="toc-num">{c.mark}</span>'
+                    f'<span class="toc-title">{html.escape(c.title)}</span></a></li>')
+    items = "\n".join(rows)
+    wide = " toc-sections" if any(c.label for c in topic.chapters) else ""
+    return (f'<nav class="toc{wide}" aria-label="Chapters">\n'
             f'  <p class="toc-label">Contents</p>\n'
             f'  <ol>\n{items}\n  </ol>\n</nav>')
 
 
 def build_page(topic: Topic) -> None:
     front, chapters, tail = split_lesson(topic)
-    body = decorate(renderer.render("\n\n".join([front] + chapters + [tail])))
+    body = decorate(renderer.render("\n\n".join([front] + chapters + [tail])), topic)
     (topic.root / "index.html").write_text(PAGE.format(
         title=html.escape(topic.title), blurb=html.escape(topic.blurb),
         body=body, site=SITE, repo=REPO, slug=topic.slug, boot=THEME_BOOT,
@@ -234,7 +276,7 @@ SANDBOX_PAGE = """<!doctype html>
   <button class="toggle" id="theme" type="button" aria-label="Switch colour scheme">DARK</button>
 </header>
 <main class="sandbox">
-  <a class="back" href="../index.html#ch{chapter}">← back to chapter {chapter}</a>
+  <a class="back" href="../index.html#{anchor}">← back to {where}</a>
   <h1>{title}</h1>
   <p class="lede">{lede}</p>
   <p class="try"><strong>Try this.</strong> {try_this}</p>
@@ -296,6 +338,7 @@ def build_sandbox(topic: Topic) -> None:
         return
     out_dir = topic.root / "sandbox"
     out_dir.mkdir(exist_ok=True)
+    home = {c.number: c for c in topic.chapters}
     for position, box in enumerate(topic.sandboxes):
         pager = []
         if position > 0:
@@ -306,14 +349,17 @@ def build_sandbox(topic: Topic) -> None:
             after = topic.sandboxes[position + 1]
             pager.append(f'<a href="{after.chapter:02d}.html">{after.title} →</a>')
         (out_dir / f"{box.chapter:02d}.html").write_text(SANDBOX_PAGE.format(
-            chapter=box.chapter, title=html.escape(box.title),
+            anchor=home[box.chapter].anchor,
+            where=(f"section {home[box.chapter].label}" if home[box.chapter].label
+                   else f"chapter {box.chapter}"),
+            title=html.escape(box.title),
             lede=html.escape(box.lede), try_this=html.escape(box.try_this),
             controls=box.controls, note=html.escape(box.note),
             pager=" · ".join(pager), maths=topic.maths, plot=PLOT,
             widget=box.widget, boot=THEME_BOOT))
 
     items = "\n".join(
-        f'<li><a href="{b.chapter:02d}.html"><span class="num">{b.chapter}</span>'
+        f'<li><a href="{b.chapter:02d}.html"><span class="num">{home[b.chapter].mark}</span>'
         f'{html.escape(b.title)}</a>'
         f'<span class="sub">{html.escape(b.lede)}</span></li>'
         for b in topic.sandboxes)

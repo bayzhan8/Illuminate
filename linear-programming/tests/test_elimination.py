@@ -326,7 +326,7 @@ def test_one_hundred_random_systems_preserve_certificates_and_feasibility():
 
 def test_prose_numbers_and_figure_paths_match_computations():
     lesson = (TOPIC / "lesson.md").read_text()
-    chapter = lesson.split("## 17 · Eliminating a variable", 1)[1]
+    chapter = lesson.split("## 4.2 · Eliminating a variable", 1)[1]
     chapter = re.split(r"\n## [^\n]+", chapter, maxsplit=1)[0]
     flat = re.sub(r"\s+", " ", chapter)
 
