@@ -51,11 +51,36 @@
 </nav>
 <main class="prose">
 <h1>Plans and prices</h1>
-<p>A small mill makes plywood in two grades, 3-ply and 5-ply, in batches. Every
-batch goes through a lathe and then a press. A batch of 3-ply takes an hour on
-each and sells for 3,000 roubles. A batch of 5-ply takes two hours on the lathe
-and one on the press, and sells for 5,000. This week the mill has 32 lathe
-hours and 20 press hours. How many batches of each should it make?</p>
+<p>In 1938 a plywood factory in Leningrad brought a practical question to a
+26-year-old mathematician. Its machines peeled logs into thin sheets of wood,
+and each machine worked through each kind of log at its own speed. How should
+the work be shared out so the factory made as much as possible?</p>
+<p>Leonid Kantorovich saw that the textbook method, working out every candidate
+plan and comparing them, was hopeless: even small problems had far too many
+candidates. So he looked for a shortcut. He gave every hour of every machine a
+price, chosen so carefully that the prices proved a plan was the best one
+without comparing it with anything else.</p>
+<p>Prices worked out by a mathematician were not a safe thing to publish in the
+Soviet Union of 1939. The work was attacked on ideological grounds, and one of
+his students later wrote that it threatened to bury its author &quot;in the most
+direct sense&quot;. Thirty-seven years later it won him a Nobel prize.</p>
+<p>This guide rebuilds his idea from nothing, on a factory small enough to check
+in your head, and then the methods that solve the same kind of problem with
+thousands of products.</p>
+<p>The factory's numbers are taken from section 6.2.1 of Craig Tovey's <em>Linear
+Optimization and Duality</em>, and the guide follows the first eight chapters of
+that book. Every number on the page is computed in exact fractions by the code
+beside it, and a test fails if the prose and the code disagree.</p>
+<h2 id="ch0"><span class="num">0</span>What this is</h2>
+<p>Our factory is a small plywood mill. Plywood is board made by gluing thin
+sheets of wood together, and it comes in grades by the number of sheets: 3-ply
+has three, 5-ply has five. A <strong>lathe</strong> peels the logs into sheets, and a
+<strong>press</strong> glues the sheets into boards. Every batch of plywood goes through
+both.</p>
+<p>A batch of 3-ply takes an hour on each machine and sells for 3,000 roubles. A
+batch of 5-ply takes two hours on the lathe and one on the press, and sells for
+5,000. This week the mill has 32 lathe hours and 20 press hours. How many
+batches of each should it make?</p>
 <p>The natural first answer is to make only 5-ply, since it sells for more. The
 lathe runs out after 16 batches. They are worth 80,000 roubles, and 4 press
 hours sit idle.</p>
@@ -64,68 +89,35 @@ hours it frees make two batches of 3-ply instead: 6,000 roubles in place of
 5,000, paid for with one of the idle press hours. Four such swaps use up the
 press, and the mill ends at 8 batches of 3-ply and 12 of 5-ply, worth 84,000
 roubles.</p>
-<p>Is 84,000 the most the mill can earn? Trying more plans will not settle it.
-Batches can be split, so there are infinitely many plans, and checking a
-million of them says nothing about the next one.</p>
-<p>Two numbers settle it. Suppose a buyer offered to take the mill's time off its
-hands at 2,000 roubles a lathe hour and 1,000 a press hour. At those rates a
-batch of 3-ply uses 2,000 + 1,000 = 3,000 roubles' worth of time, and a batch
-of 5-ply uses 4,000 + 1,000 = 5,000. Each grade sells for exactly what its
-hours would fetch. So whatever the mill makes is worth what the buyer would pay
-for the hours it uses, and the mill cannot use more than all of its hours,
-which would fetch 32 × 2,000 + 20 × 1,000 = 84,000 roubles. No plan can earn
-more than 84,000, and the plan above earns exactly that.</p>
-<p>Nothing in that argument compared the plan with any other. Where the two prices
-came from, why prices like them exist for every problem of this kind, and how
-to find them when there are thousands of products instead of two: that is what
-this guide is about.</p>
-<p>The first person to find such prices was Leonid Kantorovich, a 26-year-old
-professor at Leningrad University. In 1938 the Leningrad Plywood Trust asked
-him how to share work among its log-peeling machines, each of which handled
-each kind of log at its own speed. The textbook advice was to work out the
-value of every corner of the set of possible plans and compare them. That
-advice, he wrote later, &quot;lost its force since the vertices number was enormous
-even in very simple problems.&quot; So he looked instead for one number per
-resource that would prove a plan best without comparing it with anything, the
-way 2,000 and 1,000 prove 84,000 best above. He called them resolving
-multipliers.</p>
-<p>The work was attacked on ideological grounds soon after it appeared. Anatoly
-Vershik, who studied under him, wrote that it threatened to bury its author
-&quot;in the most direct sense&quot;. Open discussion of it was blocked until 1956. In 1975
-Kantorovich shared the Nobel prize in economics with Tjalling Koopmans for
-their work on allocating resources well.</p>
-<p>Our mill is far smaller than the Trust. Its numbers are taken from section
-6.2.1 of Craig Tovey's <em>Linear Optimization and Duality</em>, chosen so the
-arithmetic fits in your head. With thousands of rows instead of two, the same
-kind of problem schedules an airline's crews or blends a refinery's daily
-output.</p>
-<p>The guide follows the first eight chapters of Tovey's book, with that one mill
-almost the whole way through. Every number on the page is computed in exact
-fractions by the code beside it, and a test fails if the prose and the code
-disagree.</p>
-<h2 id="ch0"><span class="num">0</span>What this is</h2>
 <figure class="plate"><img src="chapters/00-what-this-is/walk.gif" alt="The mill's possible plans drawn as a shaded four-sided region. A dot starts at the corner where nothing is made. Step 1 moves it up the 5-ply axis until the lathe time runs out at 16 batches of 5-ply, 80,000 roubles; step 2 moves it along the lathe wall to 8 batches of 3-ply and 12 of 5-ply, 84,000 roubles, where it stops. A log records each corner reached and the value gained, and the readout shows the lathe and press hours used at every moment." loading="lazy"></figure>
-<p>The animation finds the mill's best plan the way a computer would, and it
-makes the same moves as the opening. The shaded region is every plan the
+<p>The animation makes the same two moves. The shaded region is every plan the
 mill can carry out. The dot starts at the plan that makes nothing and climbs
 to all 5-ply, until the lathe runs out. Then it trades 5-ply for 3-ply along
-the edge where the lathe is fully used, until the press runs out too, at 8
-batches of 3-ply and 12 of 5-ply.</p>
-<p>This is the <strong>simplex method</strong>. George Dantzig devised it in 1947 while
-planning for the US Air Force, knowing nothing of Kantorovich. It starts at a
-corner of the region, moves along an edge to a neighbouring corner worth more,
-and stops when no neighbour is better.</p>
-<p>That stopping rule should worry you. The walk only ever compares a corner with
-its neighbours. Why should a corner that beats its neighbours beat every plan,
-including ones on the far side of the region? Chapter 2 proves that it does
-for the mill, and chapter 14 for every problem of this kind. The two prices
-from the opening turn out to be the reason, and the walk produces them at its
-last step.</p>
-<p>Dantzig himself doubted the method. He pictured it the way the animation draws
-it, creeping round the outside of the region when a path through the middle
-looked shorter, and he set it aside. He tried it only after other people's
-methods had done badly. It was fast, and it has been in use ever since.</p>
-<p>The guide builds up to it one idea per chapter:</p>
+the edge where the lathe is fully used, until the press runs out too.</p>
+<p>This is the <strong>simplex method</strong>, the way a computer would solve the problem.
+George Dantzig devised it in 1947 while planning for the US Air Force, knowing
+nothing of Kantorovich. It starts at a corner of the region, moves along an
+edge to a neighbouring corner worth more, and stops when no neighbour is
+better. Dantzig himself doubted it. He pictured it creeping round the outside
+of the region when a path through the middle looked shorter, and he tried it
+only after other people's methods had done badly. It was fast, and it has been
+in use ever since.</p>
+<p>But is 84,000 really the most? The walk only compared corners with their
+neighbours, and trying more plans will not settle it: batches can be split, so
+there are infinitely many plans, and checking a million of them says nothing
+about the next one.</p>
+<p>Two numbers settle it, and they are Kantorovich's idea. Suppose a buyer offered
+to take the mill's time off its hands at 2,000 roubles a lathe hour and 1,000 a
+press hour. At those rates a batch of 3-ply uses 2,000 + 1,000 = 3,000 roubles'
+worth of time, and a batch of 5-ply uses 4,000 + 1,000 = 5,000. Each grade
+sells for exactly what its hours would fetch. So whatever the mill makes is
+worth what the buyer would pay for the hours it uses, and the mill cannot use
+more than all of its hours, which would fetch 32 × 2,000 + 20 × 1,000 = 84,000
+roubles. No plan can earn more than 84,000, and the plan above earns exactly
+that.</p>
+<p>Where those prices come from, why they exist for every problem of this kind,
+and how to find them when there are thousands of products is what the rest of
+the guide is about. It builds up one idea per chapter:</p>
 <ul>
 <li><strong>Chapters 1 to 7</strong> set up the problem: how a resource limit becomes a
 straight line in a picture, why the best plan is always at a corner, how to
@@ -148,7 +140,7 @@ what can happen when there is no best plan, and which prices fit it best.</li>
 something with a textbook name, the <a href="#glossary">glossary</a> at the end gives the
 name.</p>
 <h2 id="ch1"><span class="num">1</span>Plans as points</h2>
-<p>The opening tested plans one at a time, with arithmetic. To find the best plan
+<p>Chapter 0 tested plans one at a time, with arithmetic. To find the best plan
 among infinitely many, we need to see all of them at once. Here are the mill's
 numbers again:</p>
 <div class="overflow-x"><table>
@@ -370,7 +362,7 @@ proving it.</p>
 <p><strong>The one thing to remember.</strong> A row a·x ≤ b measures each plan's shadow on the arrow a; the plans with shadow exactly b ÷ |a| form a wall at right angles to a, and the allowed side is the side a points away from.</p>
 </blockquote>
 <h2 id="ch2"><span class="num">2</span>Why the best plan is a corner</h2>
-<p>In the opening, the obvious plan made only 5-ply. The lathe is gone after 16
+<p>In chapter 0, the obvious plan made only 5-ply. The lathe is gone after 16
 batches of 5-ply, and that plan is worth 80,000 roubles and leaves 4 press
 hours unused.
 Swapping one batch of 5-ply for two of 3-ply keeps the lathe time the same,
@@ -379,7 +371,7 @@ batches of 3-ply and 12 of 5-ply, worth 84,000 roubles.</p>
 <p>Both plans sit at corners of the region from chapter 1. So does the plan that
 makes nothing, and so does all 3-ply. Is that a coincidence of this mill, or
 does the best plan always sit at a corner? This chapter shows that it always
-can, and that the opening's two prices prove 8 and 12 best without comparing
+can, and that chapter 0's two prices prove 8 and 12 best without comparing
 it with any other corner.</p>
 <h3>Value is a dot product too</h3>
 <p>Value is 3 × t + 5 × f, which is c·x for the value arrow c = (3, 5).
@@ -591,7 +583,7 @@ clerks with hand-operated desk calculators took about 120 working days between
 them. The answer, $39.69 a year at 1939 prices, beat Stigler's own careful
 guess by 24 cents.</p>
 <h3>A proof that checks no other corner</h3>
-<p>The opening proved 84,000 best with two prices, 2,000 roubles a lathe hour and
+<p>Chapter 0 proved 84,000 best with two prices, 2,000 roubles a lathe hour and
 1,000 a press hour. Drawn as a picture, the
 same proof shows where the prices come from. At 8 batches of 3-ply and 12 of 5-ply the lathe and press
 hours are both used up. Take any other plan x and the move d = x − (8, 12) that gets there. The
@@ -605,7 +597,7 @@ press hours are never positive, since no move that stays in the region can use
 more of a resource that is already used up. Two times something no bigger than
 zero, plus one times something no bigger than zero, cannot be positive, so no
 plan has more value than 84,000 roubles.</p>
-<p>The multipliers 2 and 1 are the opening's prices, in thousands of roubles per
+<p>The multipliers 2 and 1 are chapter 0's prices, in thousands of roubles per
 hour. The value arrow c splits into the two tight rows' arrows, and the weights
 of the split are the prices. Chapter 6 picks them up again from the buyer's side.</p>
 <p>The argument needs both multipliers to be positive, which in the picture means

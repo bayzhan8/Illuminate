@@ -112,7 +112,7 @@ def test_every_chapter_reference_names_registered_chapters():
 
 def test_chapter_zero_roadmap_covers_every_chapter_without_gaps():
     roadmap = TEXT.split(
-        "The guide builds up to it one idea per chapter:", 1
+        "It builds up one idea per chapter:", 1
     )[1].split("\n\nEvery idea comes", 1)[0]
     maximum = max(chapter.number for chapter in build.CHAPTERS)
     covered = []
