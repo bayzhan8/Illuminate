@@ -315,6 +315,7 @@ def test_chapter_four_and_five_prose_numbers_and_figure_paths():
         "| week 1 | 8 | 12 | 8 | 4 |",
         "| week 2 | 0 | 10 | 14 | |",
         "130 thousand roubles",
+        "32 × 1 + 20 × 2 + 10 × 5 + 8 × 1 = 130",
         "84 − 3 × ¼ × 4 = 81",
         "80,000 roubles",
         "24 − 8√5 ≈ 6.11",
@@ -353,43 +354,37 @@ def test_chapter_headings_and_registered_folders_match_the_renumbering():
         (12, "12-more-rows", "More rows from words"),
         (13, "13-yes-or-no", "Yes-or-no decisions"),
         (14, "14-buying-the-hours", "Someone buying the hours"),
-        (15, "15-one-more", "What one more is worth"),
-        (16, "16-separation", "A wall between a point and a shape"),
-        (17, "17-shadows", "Shadows: eliminating a variable"),
+        (15, "15-one-more", "What one more hour is worth"),
+        (16, "16-separation", "A line between a point and a shape"),
+        (17, "17-shadows", "Eliminating a variable"),
         (18, "18-plan-or-proof", "Either a plan or a proof"),
         (19, "19-corners-by-algebra", "Corners by algebra"),
-        (20, "20-degeneracy", "Too many walls at one corner"),
+        (20, "20-degeneracy", "Too many limits at one corner"),
         (21, "21-corners-and-escape", "Corners and escape routes"),
-        (22, "22-simplex", "Walking the edges: the simplex method"),
+        (22, "22-simplex", "Walking from corner to corner"),
         (23, "23-cycling", "Walking in circles, and the rule that stops it"),
-        (24, "24-dual-simplex",
-         "Repairing a plan from the price side: the dual simplex"),
-        (25, "25-sensitivity", "Reading the last dictionary: sensitivity"),
-        (26, "26-bounds", "Ceilings without rows: bounded variables"),
-        (27, "27-primal-dual",
-         "Prices first, then plans: the primal–dual method"),
-        (28, "28-strict",
-         "Four outcomes, and the strictest kind of fit"),
+        (24, "24-dual-simplex", "Repairing a plan from the price side"),
+        (25, "25-sensitivity", "How far the answer holds"),
+        (26, "26-bounds", "A ceiling on one product"),
+        (27, "27-primal-dual", "Prices first, then a plan"),
+        (28, "28-strict", "The prices always exist"),
     )
     assert tuple((chapter.number, chapter.folder, chapter.title)
                  for chapter in CHAPTERS[12:]) == expected
     assert "## 12 · More rows from words" in TEXT
     assert "## 13 · Yes-or-no decisions" in TEXT
     assert "## 14 · Someone buying the hours" in TEXT
-    assert "## 15 · What one more is worth" in TEXT
-    assert "## 16 · A wall between a point and a shape" in TEXT
-    assert "## 17 · Shadows: eliminating a variable" in TEXT
+    assert "## 15 · What one more hour is worth" in TEXT
+    assert "## 16 · A line between a point and a shape" in TEXT
+    assert "## 17 · Eliminating a variable" in TEXT
     assert "## 18 · Either a plan or a proof" in TEXT
     assert "## 19 · Corners by algebra" in TEXT
-    assert "## 20 · Too many walls at one corner" in TEXT
+    assert "## 20 · Too many limits at one corner" in TEXT
     assert "## 21 · Corners and escape routes" in TEXT
-    assert "## 22 · Walking the edges: the simplex method" in TEXT
+    assert "## 22 · Walking from corner to corner" in TEXT
     assert "## 23 · Walking in circles, and the rule that stops it" in TEXT
-    assert (
-        "## 24 · Repairing a plan from the price side: the dual simplex"
-        in TEXT
-    )
-    assert "## 25 · Reading the last dictionary: sensitivity" in TEXT
-    assert "## 26 · Ceilings without rows: bounded variables" in TEXT
-    assert "## 27 · Prices first, then plans: the primal–dual method" in TEXT
-    assert "## 28 · Four outcomes, and the strictest kind of fit" in TEXT
+    assert "## 24 · Repairing a plan from the price side" in TEXT
+    assert "## 25 · How far the answer holds" in TEXT
+    assert "## 26 · A ceiling on one product" in TEXT
+    assert "## 27 · Prices first, then a plan" in TEXT
+    assert "## 28 · The prices always exist" in TEXT

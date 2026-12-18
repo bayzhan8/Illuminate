@@ -423,3 +423,26 @@ def test_chapter_numbers_figure_assets_and_all_frame_anchors():
         0, 2, 3, 5, 7
     )
     assert len(PIVOT_HOLDS) == 3 and len(PHASE_HOLDS) == 5
+
+
+def test_reduced_costs_at_all_five_ply_are_chapter_ten_multipliers_flipped():
+    # At (0, 16) the tight rows are the lathe, arrow (1, 2), and -t <= 0,
+    # arrow (-1, 0). Split c = (3, 5) = l * (1, 2) + m * (-1, 0).
+    lathe_multiplier = Q(5, 2)
+    sign_multiplier = lathe_multiplier - 3
+    assert (lathe_multiplier - sign_multiplier,
+            2 * lathe_multiplier) == (3, 5)
+    assert sign_multiplier == Q(-1, 2)
+    # The dictionary at (0, 16) has basis {f, s2}; its reduced costs on
+    # t (the slack of -t <= 0) and s1 (the lathe's slack) are the
+    # multipliers with their signs flipped.
+    middle = dictionary(MILL_A, MILL_B, MILL_C, (1, 3))
+    assert middle.reduced_costs[0] == -sign_multiplier == Q(1, 2)
+    assert middle.reduced_costs[2] == -lathe_multiplier == Q(-5, 2)
+    prose = " ".join((TOPIC / "lesson.md").read_text().split())
+    for phrase in (
+        "c = 2.5 × (1, 2) − 0.5 × (−1, 0): the lathe, and the row −t ≤ 0",
+        "The lathe's slack s₁ gets −5/2",
+        "and t gets +1/2",
+    ):
+        assert phrase in prose

@@ -93,7 +93,7 @@ def test_closedness_radii_are_derived_from_the_excess_and_row_norm():
     assert f"{too_large_minimum:.1f}" == "29.5"
     assert "1 ÷ √5" in FLAT
     assert "34 − 2√5 ≈ 29.5" in FLAT
-    assert "touches the wall at (5.6, 13.2)" in FLAT
+    assert "touches the line at (5.6, 13.2)" in FLAT
     assert "never falls below 33" in FLAT
 
 
@@ -141,7 +141,7 @@ def test_crossings_table_matches_all_six_exact_wall_intersections():
 
     section = TEXT.split("### Finding the corners", 1)[1]
     section = section.split("### A proof that checks no other corner", 1)[0]
-    table = re.search(r"(?m)(^\| walls that cross.*(?:\n\|.*)+)", section)
+    table = re.search(r"(?m)(^\| lines that cross.*(?:\n\|.*)+)", section)
     assert table is not None
     parsed = {}
     for line in table.group(1).splitlines()[2:]:

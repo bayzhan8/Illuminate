@@ -367,3 +367,14 @@ def test_chapter_seven_numbers_and_figure_paths_match_the_computation():
         relative = f"chapters/15-one-more/{name}"
         assert relative in referenced
         assert (ROOT / relative).is_file()
+
+
+def test_ten_more_lathe_hours_are_not_worth_ten_prices():
+    # Chapter 15: 2 a lathe hour holds only up to 40 hours, so 10 more add 16.
+    gained = (best_by_enumeration(lathe_lp(42))[1]
+              - best_by_enumeration(lathe_lp(32))[1])
+    assert gained == 16
+    assert lathe_formula(33) - lathe_formula(32) == 2
+    assert 40 - 42 == -2
+    assert "At 42 hours it would ask for −2 batches of 3-ply." in FLAT
+    assert "ten more hours, from 32 to 42, add 16 thousand roubles, not 20" in FLAT

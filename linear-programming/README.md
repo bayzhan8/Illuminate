@@ -26,20 +26,20 @@ Written for a reader with no background. 29 chapters, 0–28.
 | 12 | [More rows from words](https://bayzhan8.github.io/Illuminate/linear-programming/#ch12) | more kinds of request as limits |
 | 13 | [Yes-or-no decisions](https://bayzhan8.github.io/Illuminate/linear-programming/#ch13) | where linear programs stop and yes-or-no decisions begin |
 | 14 | [Someone buying the hours](https://bayzhan8.github.io/Illuminate/linear-programming/#ch14) | the buyer's problem: duality |
-| 15 | [What one more is worth](https://bayzhan8.github.io/Illuminate/linear-programming/#ch15) | what one more hour is worth |
-| 16 | [A wall between a point and a shape](https://bayzhan8.github.io/Illuminate/linear-programming/#ch16) | separating a point from a shape |
-| 17 | [Shadows: eliminating a variable](https://bayzhan8.github.io/Illuminate/linear-programming/#ch17) | Fourier–Motzkin elimination |
+| 15 | [What one more hour is worth](https://bayzhan8.github.io/Illuminate/linear-programming/#ch15) | what one more hour is worth |
+| 16 | [A line between a point and a shape](https://bayzhan8.github.io/Illuminate/linear-programming/#ch16) | separating a point from a shape |
+| 17 | [Eliminating a variable](https://bayzhan8.github.io/Illuminate/linear-programming/#ch17) | Fourier–Motzkin elimination |
 | 18 | [Either a plan or a proof](https://bayzhan8.github.io/Illuminate/linear-programming/#ch18) | Farkas: a plan or a proof that none exists |
 | 19 | [Corners by algebra](https://bayzhan8.github.io/Illuminate/linear-programming/#ch19) | corners as basic feasible solutions |
-| 20 | [Too many walls at one corner](https://bayzhan8.github.io/Illuminate/linear-programming/#ch20) | degeneracy |
+| 20 | [Too many limits at one corner](https://bayzhan8.github.io/Illuminate/linear-programming/#ch20) | degeneracy |
 | 21 | [Corners and escape routes](https://bayzhan8.github.io/Illuminate/linear-programming/#ch21) | extreme points and extreme rays |
-| 22 | [Walking the edges: the simplex method](https://bayzhan8.github.io/Illuminate/linear-programming/#ch22) | the simplex method |
+| 22 | [Walking from corner to corner](https://bayzhan8.github.io/Illuminate/linear-programming/#ch22) | the simplex method |
 | 23 | [Walking in circles, and the rule that stops it](https://bayzhan8.github.io/Illuminate/linear-programming/#ch23) | cycling, and Bland's rule |
-| 24 | [Repairing a plan from the price side: the dual simplex](https://bayzhan8.github.io/Illuminate/linear-programming/#ch24) | the dual simplex |
-| 25 | [Reading the last dictionary: sensitivity](https://bayzhan8.github.io/Illuminate/linear-programming/#ch25) | sensitivity |
-| 26 | [Ceilings without rows: bounded variables](https://bayzhan8.github.io/Illuminate/linear-programming/#ch26) | bounded variables |
-| 27 | [Prices first, then plans: the primal–dual method](https://bayzhan8.github.io/Illuminate/linear-programming/#ch27) | the primal–dual method |
-| 28 | [Four outcomes, and the strictest kind of fit](https://bayzhan8.github.io/Illuminate/linear-programming/#ch28) | strong duality and strict complementarity |
+| 24 | [Repairing a plan from the price side](https://bayzhan8.github.io/Illuminate/linear-programming/#ch24) | the dual simplex |
+| 25 | [How far the answer holds](https://bayzhan8.github.io/Illuminate/linear-programming/#ch25) | sensitivity |
+| 26 | [A ceiling on one product](https://bayzhan8.github.io/Illuminate/linear-programming/#ch26) | bounded variables |
+| 27 | [Prices first, then a plan](https://bayzhan8.github.io/Illuminate/linear-programming/#ch27) | the primal–dual method |
+| 28 | [The prices always exist](https://bayzhan8.github.io/Illuminate/linear-programming/#ch28) | strong duality and strict complementarity |
 
 Every number is computed in exact fractions by `src/linprog/`. Tests check the
 maths two independent ways (simplex vs corner enumeration, prices vs the dual
