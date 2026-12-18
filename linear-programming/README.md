@@ -4,7 +4,7 @@
 
 Linear programming from Kantorovich's 1938 plywood mill, following Craig
 Tovey's *Linear Optimization and Duality*, chapters 1–8.
-Written for a reader with no background. In progress: chapters 0–2.
+Written for a reader with no background. 21 chapters, 0–20.
 
 **[Read it as one page →](https://bayzhan8.github.io/Illuminate/linear-programming/)**
 · **[Play with it →](https://bayzhan8.github.io/Illuminate/linear-programming/sandbox/)**
