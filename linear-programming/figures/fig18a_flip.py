@@ -93,7 +93,7 @@ SUBTITLES = (
     "start at (0, 0), with 5-ply rising from its floor",
     "lathe, press and ceiling limits compete as f rises",
     "bound flip: no basis change, basis still s₁, s₂",
-    "the plan runs along the cap until the press wall goes tight",
+    "the plan runs along the cap until the press line goes tight",
     "at (10, 10), the press costs 3 and the cap costs 2",
 )
 START_HOLD = 15

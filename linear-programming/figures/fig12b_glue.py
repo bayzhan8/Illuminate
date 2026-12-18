@@ -167,9 +167,9 @@ def glue_gif():
                     markersize=8 if is_best else 4.5, zorder=7)
 
         for label, anchor, text_position in (
-                ("lathe wall", LATHE_LABEL_ANCHOR, (0.6, 18)),
-                ("glue wall", glue_label_anchor(stock), (13, 14)),
-                ("press wall", PRESS_LABEL_ANCHOR, (16.5, 2))):
+                ("lathe line", LATHE_LABEL_ANCHOR, (0.6, 18)),
+                ("glue line", glue_label_anchor(stock), (13, 14)),
+                ("press line", PRESS_LABEL_ANCHOR, (16.5, 2))):
             color = TEXT_DIM
             ax.annotate(
                 label, xy=tuple(float(value) for value in anchor),

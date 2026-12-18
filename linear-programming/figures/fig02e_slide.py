@@ -18,7 +18,7 @@ S_TO_LATHE = f.MILL.slack(0, START) / LATHE_RATE
 MID = tuple(START[i] - S_TO_LATHE * D[i] for i in range(2))
 VALUE = sum((c * x for c, x in zip(C, START)), Fraction(0))
 STAGES = Stages((0, 12), (36, 12), (48, 14))
-SUBS = ["±d along the press wall: press change 0, value change 0",
+SUBS = ["±d along the press line: press change 0, value change 0",
         "slide to (8, 12): lathe hours 26 → 32, value stays 20,000 roubles",
         "continue along the edge to (20, 0)"]
 TITLE = "an edge-best plan can slide to a best corner"
@@ -53,8 +53,8 @@ def slide_gif():
         ax.set_xlim(-1, 23)
         ax.set_ylim(-1, 19)
         draw_region(ax)
-        draw_wall(ax, 0, "lathe wall", at=3, color=TEXT_DIM)
-        draw_wall(ax, 1, "press wall", at=3.5, color=TEXT_DIM)
+        draw_wall(ax, 0, "lathe line", at=3, color=TEXT_DIM)
+        draw_wall(ax, 1, "press line", at=3.5, color=TEXT_DIM)
         if k == 0:
             arrow(ax, start, (2 * d[0], 2 * d[1]), TEXT, "+d", dx=0.2, dy=-0.45)
             arrow(ax, start, (-2 * d[0], -2 * d[1]), TEXT, "−d",

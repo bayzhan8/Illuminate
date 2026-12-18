@@ -35,11 +35,11 @@ STAGES = Stages(*SPECS)
 LATHE_LABEL_T = Fraction(6)
 PRESS_LABEL_T = Fraction(16)
 SUBTITLES = (
-    "The lathe starts short. The press wall stays fixed.",
+    "The lathe starts short. The press line stays fixed.",
     "Until the press is full, each extra lathe hour makes one more 3-ply batch.",
-    "The two walls meet at the best plan. Watch it climb the press wall.",
+    "The two lines meet at the best plan. Watch it climb the press line.",
     "The best plan shifts toward 5-ply until the press is the only limit.",
-    "The lathe wall keeps moving, but the best plan and the value stay put.",
+    "The lathe line keeps moving, but the best plan and the value stay put.",
 )
 
 
@@ -99,7 +99,7 @@ def lathe_slide():
     fig, ax = figure(11.6, 6.1)
     ax.set_position([0.09, 0.23, 0.38, 0.55])
     curve = fig.add_axes([0.57, 0.23, 0.35, 0.55])
-    fig.text(0.09, 0.95, "One moving wall, one moving corner, one changing price",
+    fig.text(0.09, 0.95, "One moving line, one moving corner, one changing price",
              color=TEXT, fontsize=14, weight="semibold")
     subtitle = fig.text(0.09, 0.895, "", color=TEXT_DIM, fontsize=10.5)
     note = fig.text(0.09, 0.09, "", color=PLAN, fontsize=10.5)
@@ -153,8 +153,8 @@ def lathe_slide():
 
         lathe_anchor, press_anchor = wall_label_anchors(b)
         for label, anchor, offset, ha, va, color in (
-            ("lathe wall", lathe_anchor, (-8, -8), "right", "top", PRICE),
-            ("press wall", press_anchor, (8, 8), "left", "bottom", TEXT_DIM),
+            ("lathe line", lathe_anchor, (-8, -8), "right", "top", PRICE),
+            ("press line", press_anchor, (8, 8), "left", "bottom", TEXT_DIM),
         ):
             ax.annotate(
                 label,

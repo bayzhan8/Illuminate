@@ -35,7 +35,7 @@ CAPTIONS = (
     "Every fair offer puts a ceiling on what the mill can earn.",
     "Lower the fair bill; then improve the plan to meet it.",
     "The plan earns more as the fair bill falls.",
-    "Both walls are tight, and both products are priced at their value.",
+    "Both rows are tight, and both products are priced at their value.",
 )
 
 

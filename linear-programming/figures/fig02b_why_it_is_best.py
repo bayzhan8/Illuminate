@@ -23,7 +23,7 @@ END = math.degrees(math.atan2(ALONG_PRESS[1], ALONG_PRESS[0])) % 360
 REACH = 3.5
 STAGES = Stages((0, 10), (12, 10), (12, 10), (10, 14), (44, 0))
 TITLE = "why nothing beats 8 batches of 3-ply and 12 of 5-ply"
-SUBS = ["both walls meet here: lathe arrow (1, 2), press arrow (1, 1)",
+SUBS = ["both lines meet here: lathe arrow (1, 2), press arrow (1, 1)",
         "step 1 · 2 × the lathe arrow (1, 2) = (2, 4)",
         "step 2 · plus 1 × the press arrow (1, 1) = (3, 5)",
         "step 3 · that is exactly the value arrow c = (3, 5)",
@@ -48,8 +48,8 @@ def why_gif():
         draw_axes(ax)
         ax.set_xlim(2, 16)
         ax.set_ylim(6, 18.5)
-        draw_wall(ax, 0, "lathe wall", at=14.5, color=TEXT_DIM)
-        draw_wall(ax, 1, "press wall", at=4.2, color=TEXT_DIM)
+        draw_wall(ax, 0, "lathe line", at=14.5, color=TEXT_DIM)
+        draw_wall(ax, 1, "press line", at=4.2, color=TEXT_DIM)
         draw_region(ax)
         lines = ["c = 2 × (1, 2) + 1 × (1, 1)"]
         if k >= 1:
@@ -69,7 +69,7 @@ def why_gif():
             ax.text(O[0] + C[0] + 0.3, O[1] + C[1] + 0.3, "c = (3, 5)", color=PLAN, alpha=a,
                     fontsize=10, zorder=8)
         if k == 4:
-            for e, lab in ((ALONG_LATHE, "along the lathe wall"), (ALONG_PRESS, "along the press wall")):
+            for e, lab in ((ALONG_LATHE, "along the lathe line"), (ALONG_PRESS, "along the press line")):
                 ax.plot([O[0], O[0] + 5 * e[0]], [O[1], O[1] + 5 * e[1]], color=TEXT_DIM, lw=0.9,
                         dashes=(2, 2), zorder=4)
             ang = math.radians(START + s * (END - START))

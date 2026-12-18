@@ -123,7 +123,7 @@ def rank_figure():
     fig.delaxes(axes)
     panels = [fig.add_axes((left, 0.25, 0.28, 0.56))
               for left in (0.04, 0.36, 0.68)]
-    headings = ("(A) Two independent walls",
+    headings = ("(A) Two independent lines",
                 "(B) One free direction",
                 "(C) Every direction is free")
     for ax, title, point in zip(panels, headings, RANK_POINTS):
@@ -137,8 +137,8 @@ def rank_figure():
             ((16, -20), (-16, 16)), ("left", "right")):
         _arrow(first, CORNER, end, WARN, label, offset, ha=ha, leader=True)
     for anchor, label, offset, ha in (
-            (WALL_LABEL_ANCHORS[0], "lathe wall", (8, 5), "left"),
-            (WALL_LABEL_ANCHORS[1], "press wall", (-8, 8), "right")):
+            (WALL_LABEL_ANCHORS[0], "lathe line", (8, 5), "left"),
+            (WALL_LABEL_ANCHORS[1], "press line", (-8, 8), "right")):
         first.annotate(
             label, xy=tuple(map(float, anchor)), xytext=offset,
             textcoords="offset points", color=TEXT_DIM, fontsize=7,

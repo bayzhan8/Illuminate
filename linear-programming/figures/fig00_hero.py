@@ -34,8 +34,8 @@ def hero_gif():
             s = 1.0
         ax.clear()
         draw_axes(ax)
-        draw_wall(ax, 0, "lathe wall", at=18.5, color=TEXT_DIM)
-        draw_wall(ax, 1, "press wall", at=4.5, color=TEXT_DIM)
+        draw_wall(ax, 0, "lathe line", at=18.5, color=TEXT_DIM)
+        draw_wall(ax, 1, "press line", at=4.5, color=TEXT_DIM)
         draw_region(ax)
         leg, t = (max(k - 1, 0), s if k else 0.0)
         a, b = C[leg], C[leg + 1]

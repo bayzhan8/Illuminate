@@ -26,8 +26,8 @@ FIRST_PIVOT, SECOND_PIVOT = (
 TITLE = "Each pivot trades one tight row for another"
 SUBTITLES = (
     "start at (0, 0): f has the largest reduced cost, +5",
-    "f enters; the ratio test stops at the lathe wall",
-    "at (0, 16), t earns +1/2 along the lathe wall",
+    "f enters; the ratio test stops at the lathe line",
+    "at (0, 16), t earns +1/2 along the lathe line",
     "t enters; the press runs out first",
     "at (8, 12), both reduced costs are non-positive",
 )

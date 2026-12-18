@@ -30,7 +30,7 @@ MAX_PLAN_VALUE = max(
 )
 ORDER_VALUE = sum((a * b for a, b in zip(NORMAL, ORDER)), Fraction(0))
 STAGES = Stages((18, 0), (0, 18), (24, 0), (18, 8))
-TITLE = "the nearest plan draws a wall the order cannot cross"
+TITLE = "the nearest plan draws a line the order cannot cross"
 
 
 def display(value):
@@ -203,7 +203,7 @@ def closest_gif():
         if final:
             note.set_text(
                 f"nearest plan {display_point(CORNER)}, "
-                f"distance {display(distance)}\nwall: {wall_equation_label()}"
+                f"distance {display(distance)}\nline: {wall_equation_label()}"
             )
         else:
             note.set_text(f"distance from x to probe = {distance:.2f}")

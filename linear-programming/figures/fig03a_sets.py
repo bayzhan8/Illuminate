@@ -15,7 +15,7 @@ STAGES = Stages((24, 12), (24, 12), (12, 12), (12, 18))
 TITLE = "the most complete sets is 10"
 SUBS = (
     "raise the required number of complete sets from 0 to 5",
-    "raise it from 5 to 10: the press wall is next",
+    "raise it from 5 to 10: the press line is next",
     "11 sets: the tip (11, 11) needs 22 press hours",
     "",
 )

@@ -187,7 +187,7 @@ def strict_gif():
     fig.text(0.49, 0.79, "Same resources, changing dual prices", fontsize=11,
              color=PRICE, weight="semibold")
     plan = ", ".join(map(fraction_text, RESULT.x))
-    fig.text(0.07, 0.14, f"Plan ({plan}): all three walls are tight.",
+    fig.text(0.07, 0.14, f"Plan ({plan}): all three rows are tight.",
              fontsize=10, color=PLAN)
     status = fig.text(0.49, 0.30, "", fontsize=10, weight="semibold")
     bill = fig.text(0.49, 0.063, "", fontsize=10, color=PRICE)

@@ -116,7 +116,7 @@ def sandwich_still():
                  color=PLAN, fontsize=11, ha="center")
         fig.text(x, 0.12, f"{price} thousand per hour × {stock} = {price * stock}",
                  color=PRICE, fontsize=10, ha="center")
-    fig.text(0.5, 0.052, "both walls are tight: the bill buys no idle hours",
+    fig.text(0.5, 0.052, "both rows are tight: the bill buys no idle hours",
              color=TEXT_DIM, fontsize=10, ha="center")
     return save(fig, OUT / "sandwich.png", tight=False)
 

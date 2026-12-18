@@ -26,9 +26,9 @@ def best_of(c):
 def turns_png():
     fig, ax = figure(10.5, 5.8)
     ax.set_position((0.085, 0.16, 0.53, 0.63))
-    fig.text(0.07, 0.94, "When the value line lies on a wall, the whole edge ties",
+    fig.text(0.07, 0.94, "When the value line lies along an edge, the whole edge ties",
              fontsize=14, weight="semibold", color=TEXT)
-    fig.text(0.07, 0.87, "At c = (1, 1), the highest value line is the press wall.",
+    fig.text(0.07, 0.87, "At c = (1, 1), the highest value line is the press line.",
              fontsize=10, color=TEXT_DIM)
 
     c = GALLERY[2]

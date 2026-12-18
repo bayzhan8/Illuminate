@@ -20,7 +20,7 @@ STAGES = Stages((24, 0), (0, 18), (48, 0), (0, 36))
 TITLE = "the order penalty changes the best plan"
 SUBTITLES = (
     "raise q to the point where one lost batch of value is exactly repaid",
-    "at q = 1, every point on the lathe-wall segment ties",
+    "at q = 1, every point on the lathe-line segment ties",
     "above q = 1, filling the order is worth the lost plywood value",
     "",
 )

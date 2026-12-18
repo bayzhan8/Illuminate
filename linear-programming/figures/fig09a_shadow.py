@@ -317,7 +317,7 @@ def shadow_gif():
         subtitle.set_text((
             "Start with all plans under the value roof.",
             "Fix f and v. Trace the possible t values along one fibre.",
-            "Cast the fibre straight along the t axis onto the shadow wall.",
+            "Cast the fibre straight along the t axis onto the shadow plane.",
             "Look along t: the whole fibre collapses to one point.",
             "The shadow keeps (f, v), not the t values behind it.",
         )[stage])

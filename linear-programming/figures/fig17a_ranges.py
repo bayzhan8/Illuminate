@@ -46,9 +46,9 @@ VALUE_RAYS = (
 )
 TITLE = "The last dictionary contains the ranges"
 SUBTITLES = (
-    "at both lower limits, the 3-ply ray and lathe wall tie",
+    "at both lower limits, the 3-ply ray and lathe line tie",
     "move the stock and value data while the same basis stays optimal",
-    "at both upper limits, the 5-ply ray and press wall tie",
+    "at both upper limits, the 5-ply ray and press line tie",
 )
 START_HOLD = 18
 MOVE_FRAMES = 21
