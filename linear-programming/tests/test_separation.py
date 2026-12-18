@@ -230,7 +230,7 @@ def test_chapter_numbers_and_figure_paths_match_the_code():
         "3t + 4f = 1 × (t + 2f) + 2 × (t + f) ≤ 32 + 2 × 20 = 72",
         "3 × 9.5 + 4 × 14 = 84.5",
         "π = (−3, −4) and π0 = −84.5",
-        "at (12, 8), the foot on the press wall, at distance 2√2",
+        "at (12, 8), the foot on the press line, at distance 2√2",
         "t + f = 22",
         "at or below 0",
         "(20, 0) and (4, 14)",
