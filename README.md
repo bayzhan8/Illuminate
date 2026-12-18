@@ -10,14 +10,14 @@ Optimisation, drawn. Interactive guides to operations research.
 
 | | |
 |:---:|:---:|
-| ![Mill plan and prices converge on a shared scale](linear-programming/chapters/06-buying-the-hours/offer.gif)<br>**Duality** — The mill’s best plan meets the buyer’s lowest bill. | ![A simplex pivot links movement on an edge to a changing dictionary](linear-programming/chapters/14-simplex/pivot.gif)<br>**Simplex** — One pivot, in the polygon and the equations. |
-| ![A target leaves the cone and a separating line appears](linear-programming/chapters/10-plan-or-proof/cone.gif)<br>**Farkas’ lemma** — A line separates an unreachable target. | ![The assignment graph gains edges as slacks reach zero](linear-programming/chapters/19-primal-dual/hungarian.gif)<br>**Assignment** — Zero slacks reveal a perfect matching. |
+| ![Mill plan and prices converge on a shared scale](linear-programming/chapters/14-buying-the-hours/offer.gif)<br>**Duality** — The mill’s best plan meets the buyer’s lowest bill. | ![A simplex pivot links movement on an edge to a changing dictionary](linear-programming/chapters/22-simplex/pivot.gif)<br>**Simplex** — One pivot, in the polygon and the equations. |
+| ![A target leaves the cone and a separating line appears](linear-programming/chapters/18-plan-or-proof/cone.gif)<br>**Farkas’ lemma** — A line separates an unreachable target. | ![The assignment graph gains edges as slacks reach zero](linear-programming/chapters/27-primal-dual/hungarian.gif)<br>**Assignment** — Zero slacks reveal a perfect matching. |
 
 ## Topics
 
 | Guide | Covers | |
 |---|---|---|
-| [Linear programming](https://bayzhan8.github.io/Illuminate/linear-programming/) | 21 chapters (00–20), from Kantorovich’s mill to strict complementarity | [Sandbox](https://bayzhan8.github.io/Illuminate/linear-programming/sandbox/) |
+| [Linear programming](https://bayzhan8.github.io/Illuminate/linear-programming/) | 29 chapters (00–28), from Kantorovich’s mill to strict complementarity | [Sandbox](https://bayzhan8.github.io/Illuminate/linear-programming/sandbox/) |
 | [LP duality](https://bayzhan8.github.io/Illuminate/lp-duality/) | Shadow prices and sensitivity | [Sandbox](https://bayzhan8.github.io/Illuminate/lp-duality/sandbox/) |
 | [Corners vs. centre](https://bayzhan8.github.io/Illuminate/corners-vs-centre/) | Simplex, Klee–Minty and interior-point methods | [Sandbox](https://bayzhan8.github.io/Illuminate/corners-vs-centre/sandbox/) |
 | [LP on GPU](https://bayzhan8.github.io/Illuminate/lp-on-gpu/) | First-order methods for linear programming | [Sandbox](https://bayzhan8.github.io/Illuminate/lp-on-gpu/sandbox/) |

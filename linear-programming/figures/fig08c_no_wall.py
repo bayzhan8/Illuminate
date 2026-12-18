@@ -12,7 +12,7 @@ if __package__:
 else:
     from scene import WINDOW, draw_axes, line_where, ordered
 
-OUT = chapter_dir("08-separation")
+OUT = chapter_dir("16-separation")
 CAP_LP = LP.build((0, 0), mill.MILL.A + ((0, -1),),
                   mill.MILL.b + (Fraction(-14),))
 CAP_CORNERS = vertices(CAP_LP)

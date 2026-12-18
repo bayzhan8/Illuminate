@@ -13,7 +13,7 @@ if __package__:
 else:
     from scene import claim
 
-OUT = chapter_dir("06-buying-the-hours")
+OUT = chapter_dir("14-buying-the-hours")
 BEST_OFFER, BEST_BILL = dual_by_enumeration(f.MILL)
 
 

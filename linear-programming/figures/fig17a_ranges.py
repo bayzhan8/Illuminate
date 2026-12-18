@@ -11,7 +11,7 @@ from linprog.sensitivity import (
 )
 from linprog.simplex import dictionary
 
-OUT = chapter_dir("17-sensitivity")
+OUT = chapter_dir("25-sensitivity")
 MILL_A = (
     (Q(1), Q(2), Q(1), Q(0)),
     (Q(1), Q(1), Q(0), Q(1)),

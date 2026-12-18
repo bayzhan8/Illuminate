@@ -14,7 +14,7 @@ if __package__:
 else:
     from scene import Stages, claim, draw_axes, line_where, ordered, right_angle
 
-OUT = chapter_dir("08-separation")
+OUT = chapter_dir("16-separation")
 ORDER = (Fraction(11), Fraction(16))
 POLYGON_A = mill.MILL.A + ((Fraction(-1), Fraction(0)),
                            (Fraction(0), Fraction(-1)))

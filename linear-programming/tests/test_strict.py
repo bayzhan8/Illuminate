@@ -454,7 +454,7 @@ def test_random_strict_pairs_are_exactly_complementary_including_redundant_rows(
 
 def test_chapter_20_proofs_numbers_and_figure_anchor():
     prose = (TOPIC / "lesson.md").read_text()
-    asset = "chapters/20-strict/strict.gif"
+    asset = "chapters/28-strict/strict.gif"
     for phrase in (
         "Theorem.** If the mill's LP",
         "For any ε > 0, no plan reaches z* + ε",

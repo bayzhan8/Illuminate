@@ -10,7 +10,7 @@ from illuminate.draw import (HAIRLINE, PLAN, PRICE, SURFACE, TEXT, TEXT_DIM,
 from linprog.lp import LP, vertices
 from linprog.simplex import bounded_simplex, dictionary
 
-OUT = chapter_dir("18-bounds")
+OUT = chapter_dir("26-bounds")
 VARIABLES = ("t", "f", "s₁", "s₂")
 MILL_A = (
     (Q(1), Q(2), Q(1), Q(0)),

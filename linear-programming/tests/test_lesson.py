@@ -112,7 +112,7 @@ def test_every_chapter_reference_names_registered_chapters():
 
 def test_chapter_zero_roadmap_covers_every_chapter_without_gaps():
     roadmap = TEXT.split(
-        "It builds up one idea per chapter:", 1
+        "The guide builds\neverything one idea per chapter:", 1
     )[1].split("\n\nEvery idea comes", 1)[0]
     maximum = max(chapter.number for chapter in build.CHAPTERS)
     covered = []
@@ -244,3 +244,23 @@ def test_chapter_headings_match_the_registered_titles():
     headings = re.findall(r"^## (\d+) · (.+)$", TEXT, flags=re.MULTILINE)
     assert [(int(n), title) for n, title in headings] == [
         (c.number, c.title) for c in build.CHAPTERS]
+
+
+def test_the_new_basics_numbers_are_computed():
+    lathe, press = f.MILL.A
+    used = lambda row, p: row[0] * p[0] + row[1] * p[1]
+    # chapter 1: an impossible point, and adding and halving plans
+    assert used(lathe, (20, 20)) == 60 and "(20, 20) would need 20 + 40 = 60 lathe hours" in FLAT
+    assert "(6 + 8, 8 + 12) = (14, 20)" in FLAT and "Half of the plan (8, 12) is (4, 6)" in FLAT
+    # chapter 2: four plans on the lathe line, three tested against it
+    for p in ((0, 16), (8, 12), (6, 13), (20, 6)):
+        assert used(lathe, p) == f.STOCK[0]
+    assert "(0, 16), (8, 12), (6, 13) and (20, 6)" in FLAT
+    assert used(lathe, (6, 8)) == 22 and "(6, 8) needs 6 + 16 = 22 hours" in FLAT
+    assert used(lathe, (6, 14)) == 34
+    assert {(20, 0), (0, 20)} == {p for p in ((20, 0), (0, 20)) if used(press, p) == f.STOCK[1]}
+    # chapter 4: three plans of equal value, and the trade that keeps it
+    for p in ((20, 0), (0, 12), (10, 6)):
+        assert f.MILL.value(p) == 60
+    assert "(20, 0), (0, 12) and (10, 6) are each worth 60,000 roubles" in FLAT
+    assert 5 * f.VALUE[0] == 3 * f.VALUE[1] == 15

@@ -273,6 +273,6 @@ def test_chapter_six_numbers_and_figure_paths_match_the_computation():
         assert phrase in FLAT
 
     for image in ("offer.gif", "sandwich.png", "signs.png"):
-        relative = f"chapters/06-buying-the-hours/{image}"
+        relative = f"chapters/14-buying-the-hours/{image}"
         assert relative in TEXT
         assert (ROOT / relative).is_file()

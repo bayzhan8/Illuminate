@@ -9,7 +9,7 @@ from illuminate.draw import (HAIRLINE, PLAN, PLAN_FILL, SURFACE, TEXT, TEXT_DIM,
                              WARN, animate, chapter_dir, figure, style)
 from linprog.simplex import simplex
 
-OUT = chapter_dir("15-cycling")
+OUT = chapter_dir("23-cycling")
 
 A = (
     (Q(1, 2), Q(-11, 2), Q(-5, 2), Q(9), Q(1), Q(0), Q(0)),

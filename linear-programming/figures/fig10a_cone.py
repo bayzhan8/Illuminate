@@ -8,7 +8,7 @@ from matplotlib.patches import Polygon
 from illuminate.draw import (PLAN, PRICE, SURFACE, TEXT, TEXT_DIM,
                              animate, figure, style)
 
-OUT = Path(__file__).resolve().parents[1] / "chapters/10-plan-or-proof"
+OUT = Path(__file__).resolve().parents[1] / "chapters/18-plan-or-proof"
 
 COLUMN_T = (Q(1), Q(1))
 COLUMN_F = (Q(2), Q(1))

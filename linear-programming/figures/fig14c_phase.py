@@ -10,7 +10,7 @@ from illuminate.draw import (PLAN, PRICE, SURFACE, TEXT, TEXT_DIM, WARN,
 from linprog.lp import LP, vertices
 from linprog.simplex import two_phase
 
-OUT = chapter_dir("14-simplex")
+OUT = chapter_dir("22-simplex")
 VARIABLES = ("t", "f", "s₁", "s₂", "e")
 PHASE1_VARIABLES = VARIABLES + ("a",)
 A = (

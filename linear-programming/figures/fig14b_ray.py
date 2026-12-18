@@ -10,7 +10,7 @@ from illuminate.draw import (PLAN, PRICE, SURFACE, TEXT, TEXT_DIM, save,
 from linprog.lp import LP, vertices
 from linprog.simplex import simplex
 
-OUT = chapter_dir("14-simplex")
+OUT = chapter_dir("22-simplex")
 TITLE = "A positive reduced cost with no limiting row"
 VARIABLES = ("t", "f", "s")
 A = ((Q(-1), Q(1), Q(1)),)

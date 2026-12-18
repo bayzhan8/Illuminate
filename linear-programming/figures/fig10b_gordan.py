@@ -8,7 +8,7 @@ from matplotlib.patches import Polygon
 from illuminate.draw import (HAIRLINE, PLAN, PRICE, SURFACE, TEXT, TEXT_DIM,
                              figure, save, style)
 
-OUT = Path(__file__).resolve().parents[1] / "chapters/10-plan-or-proof"
+OUT = Path(__file__).resolve().parents[1] / "chapters/18-plan-or-proof"
 
 ROWS = ((Q(1), Q(2)), (Q(1), Q(1)), (Q(-3), Q(-5)))
 WEIGHTS = (Q(2), Q(1), Q(1))

@@ -10,7 +10,7 @@ from illuminate.draw import (PLAN, PLAN_FILL, PRICE, PRICE_FILL, SURFACE,
 from linprog import mill as f
 from scene import claim, draw_axes, draw_region, draw_wall, norm, unit
 
-OUT = chapter_dir("04-more-rows")
+OUT = chapter_dir("12-more-rows")
 LATHE = tuple(float(v) for v in f.MILL.A[0])
 PRESS = tuple(float(v) for v in f.MILL.A[1])
 LATHE_LIMIT = float(f.MILL.b[0])

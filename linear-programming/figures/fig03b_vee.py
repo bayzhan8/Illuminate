@@ -6,7 +6,7 @@ from illuminate.draw import (HAIRLINE, PLAN, PLAN_FILL, SURFACE, TEXT, TEXT_DIM,
                              tag)
 from scene import claim, clip, fill
 
-OUT = Path(__file__).resolve().parents[1] / "chapters" / "03-writing-it-down"
+OUT = Path(__file__).resolve().parents[1] / "chapters" / "11-writing-it-down"
 WINDOW = (-3.0, 3.0, -0.6, 3.4)
 WINDOW_POLY = [(WINDOW[0], WINDOW[2]), (WINDOW[1], WINDOW[2]),
                (WINDOW[1], WINDOW[3]), (WINDOW[0], WINDOW[3])]

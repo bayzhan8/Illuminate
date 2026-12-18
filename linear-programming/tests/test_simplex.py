@@ -373,9 +373,9 @@ def test_random_unbounded_rays_and_infeasible_phase_one_optima():
 
 def test_chapter_numbers_figure_assets_and_all_frame_anchors():
     assets = (
-        "chapters/14-simplex/pivot.gif",
-        "chapters/14-simplex/ray.png",
-        "chapters/14-simplex/phase.gif",
+        "chapters/22-simplex/pivot.gif",
+        "chapters/22-simplex/ray.png",
+        "chapters/22-simplex/phase.gif",
     )
     prose = (TOPIC / "lesson.md").read_text()
     for phrase in (

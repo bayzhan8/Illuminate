@@ -9,7 +9,7 @@ from linprog.modeling import (CHEAP_OVERTIME_PRICE, DEAR_OVERTIME_PRICE,
                               OVERTIME_TIER_WIDTH, overtime_cost)
 from scene import claim
 
-OUT = chapter_dir("04-more-rows")
+OUT = chapter_dir("12-more-rows")
 
 
 def tiers():

@@ -9,7 +9,7 @@ from linprog.lp import best_by_enumeration
 from linprog.modeling import ratio
 from scene import claim, clip, draw_axes, draw_wall, fill, line_where, ordered
 
-OUT = chapter_dir("04-more-rows")
+OUT = chapter_dir("12-more-rows")
 
 
 def mark(ax, point, label, color, dx, dy, marker="o"):

@@ -449,8 +449,8 @@ def test_chapter_ten_prose_numbers_and_figure_paths_match_the_code():
     assert all(phrase in flat for phrase in expected)
 
     for relative in (
-        "chapters/10-plan-or-proof/cone.gif",
-        "chapters/10-plan-or-proof/gordan.png",
+        "chapters/18-plan-or-proof/cone.gif",
+        "chapters/18-plan-or-proof/gordan.png",
     ):
         assert f"({relative})" in lesson
         assert (TOPIC / relative).is_file()

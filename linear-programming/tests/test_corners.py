@@ -204,11 +204,11 @@ def test_buyer_directions_are_exactly_nonnegative():
 
 
 def test_prose_figures_and_label_anchors():
-    assert "## 11 · Corners by algebra" in LESSON
+    assert "## 19 · Corners by algebra" in LESSON
     for phrase in ("(8, 12)", "(4, 14)", "(4, 6)", "(5/3, 5/3)",
                    "260/3", "(3, 0)", "12 ≤ t + f ≤ 20"):
         assert phrase in LESSON
-    chapter = TOPIC / "chapters/11-corners-by-algebra"
+    chapter = TOPIC / "chapters/19-corners-by-algebra"
     for name in ("rank.png", "lines.png", "crash.gif"):
         assert (chapter / name).is_file()
 

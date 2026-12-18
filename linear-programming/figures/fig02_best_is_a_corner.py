@@ -9,7 +9,7 @@ from linprog import mill as f
 from scene import (Stages, arrow, claim, clip, direction_line, draw_axes, draw_region, draw_wall, fill,
                    iso_value, mark, norm, ordered, roubles)
 
-OUT = chapter_dir("02-best-is-a-corner")
+OUT = chapter_dir("04-value-has-a-direction")
 C = tuple(float(v) for v in f.VALUE)
 NC = norm(C)
 MID = float(f.ALL_FIVE_VALUE)

@@ -6,7 +6,7 @@ from illuminate.draw import PLAN, TEXT, TEXT_DIM, animate, chapter_dir, figure, 
 from linprog import mill as f
 from scene import Stages, arrow, claim, draw_axes, draw_region, draw_wall, mark
 
-OUT = chapter_dir("02-best-is-a-corner")
+OUT = chapter_dir("09-best-is-a-corner")
 C = (Fraction(1), Fraction(1))
 D = (Fraction(1), Fraction(-1))
 END_PLUS = max(f.CORNERS, key=lambda p: p[0])

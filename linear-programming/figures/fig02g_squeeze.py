@@ -11,7 +11,7 @@ from illuminate.draw import (HAIRLINE, PLAN, TEXT, TEXT_DIM, animate, chapter_di
 from linprog import mill as f
 from scene import Stages, claim
 
-OUT = chapter_dir("02-best-is-a-corner")
+OUT = chapter_dir("08-is-there-a-best-plan")
 N = 5_000
 CUTS = 5
 SIDE = f.MILL.b[1]

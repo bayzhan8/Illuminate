@@ -11,7 +11,7 @@ from illuminate.draw import PLAN, TEXT, TEXT_DIM, animate, chapter_dir, figure, 
 from linprog import mill as f
 from scene import (Stages, arrow, claim, dot, draw_axes, draw_region, draw_wall, mark, signed, unit)
 
-OUT = chapter_dir("02-best-is-a-corner")
+OUT = chapter_dir("10-two-prices")
 O = tuple(float(v) for v in f.BEST)
 LATHE, PRESS = (tuple(float(v) for v in r) for r in f.MILL.A)
 Y = [float(v) for v in f.PRICES]

@@ -7,7 +7,7 @@ from linprog import mill as f
 from linprog.lp import solve_square
 from scene import Stages, claim, draw_axes, mark, right_angle, unit
 
-OUT = chapter_dir("01-inside-the-walls")
+OUT = chapter_dir("07-how-far-from-a-limit")
 A = f.MILL.A[0]
 B = f.MILL.b[0]
 X = (Fraction(6), Fraction(14))

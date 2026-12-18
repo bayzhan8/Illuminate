@@ -253,7 +253,7 @@ def test_chapter_fifteen_prose_numbers_and_cycle_figure_file():
         "Every ratio test returned θ = 0",
         "x₁ and x₆ both have positive reduced cost",
         "z = 1, at x = (1, 0, 1, 0)",
-        "chapters/15-cycling/cycle.gif",
+        "chapters/23-cycling/cycle.gif",
     ):
         assert phrase in flat
-    assert (ROOT / "chapters/15-cycling/cycle.gif").is_file()
+    assert (ROOT / "chapters/23-cycling/cycle.gif").is_file()

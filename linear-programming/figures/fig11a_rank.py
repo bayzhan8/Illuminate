@@ -12,7 +12,7 @@ from linprog import mill
 from linprog.corners import rank, tight
 from linprog.lp import vertices
 
-OUT = Path(__file__).resolve().parents[1] / "chapters/11-corners-by-algebra"
+OUT = Path(__file__).resolve().parents[1] / "chapters/19-corners-by-algebra"
 MILL_A = tuple(mill.MILL.A) + ((Q(-1), Q(0)), (Q(0), Q(-1)))
 MILL_B = tuple(mill.MILL.b) + (Q(0), Q(0))
 MILL_VERTICES = tuple(vertices(mill.MILL))

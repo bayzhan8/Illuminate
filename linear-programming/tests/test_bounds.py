@@ -305,7 +305,7 @@ def test_two_hundred_random_bounded_lps_match_explicit_upper_rows():
 
 def test_chapter_18_prose_numbers_figure_and_frame_anchors():
     prose = (TOPIC / "lesson.md").read_text()
-    asset = "chapters/18-bounds/flip.gif"
+    asset = "chapters/26-bounds/flip.gif"
     assert asset in prose
     assert (TOPIC / asset).is_file()
     for phrase in (

@@ -11,7 +11,7 @@ from illuminate.draw import (HAIRLINE, PLAN, TEXT, TEXT_DIM, WARN, animate,
 from linprog import mill as f
 from scene import Stages, claim, draw_axes, mark
 
-OUT = chapter_dir("01-inside-the-walls")
+OUT = chapter_dir("07-how-far-from-a-limit")
 A = f.MILL.A[0]
 B = f.MILL.b[0]
 X = (Fraction(6), Fraction(14))
