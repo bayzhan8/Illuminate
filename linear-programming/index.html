@@ -125,7 +125,7 @@ lathe hours it frees make two batches of 3-ply instead: 6,000 roubles in place
 of 5,000, paid for with one of the idle press hours. Four such swaps use up the
 press, and the factory ends at 8 batches of 3-ply and 12 of 5-ply, worth
 84,000 roubles.</p>
-<figure class="plate"><img src="chapters/00-what-this-is/walk.gif" alt="The mill's possible plans drawn as a shaded four-sided region. A dot starts at the corner where nothing is made. Step 1 moves it up the 5-ply axis until the lathe time runs out at 16 batches of 5-ply, 80,000 roubles; step 2 moves it along the lathe wall to 8 batches of 3-ply and 12 of 5-ply, 84,000 roubles, where it stops. A log records each corner reached and the value gained, and the readout shows the lathe and press hours used at every moment." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/00-what-this-is/walk.gif" alt="The mill's possible plans drawn as a shaded four-sided region. A dot starts at the corner where nothing is made. Step 1 moves it up the 5-ply axis until the lathe time runs out at 16 batches of 5-ply, 80,000 roubles; step 2 moves it along the lathe line to 8 batches of 3-ply and 12 of 5-ply, 84,000 roubles, where it stops. A log records each corner reached and the value gained, and the readout shows the lathe and press hours used at every moment." loading="lazy"></figure>
 <p>The animation makes the same two moves, on a picture that the next few
 chapters build piece by piece. Each point of the shaded region is a plan the
 factory can carry out. The dot starts at the plan that makes nothing, climbs to
@@ -272,11 +272,10 @@ are, which is allowed. It also needs 6 + 28 = 34 lathe hours, two more than the
 mill has, and the point lies just past the lathe line. Checking any plan is now
 a matter of looking at where its point falls.</p>
 <p>We will call the shaded part the <strong>region of possible plans</strong>. Its edges are
-pieces of the four lines, and in flat pictures like these it helps to have a
-short name for them: the <strong>walls</strong> of the region, as in the lathe wall and the
-press wall. The figures use that name. A wall is where a resource runs out
-exactly, or where production of one product is zero.</p>
-<p>The region has four <strong>corners</strong>, where two walls meet: (0, 0), (20, 0),
+pieces of the four lines: the <strong>lathe line</strong>, where the lathe is used exactly;
+the <strong>press line</strong>, where the press is; and the two axes, where one product is
+not made at all.</p>
+<p>The region has four <strong>corners</strong>, where two of these lines meet: (0, 0), (20, 0),
 (0, 16) and (8, 12). The plans chapter 0's walk passed through, nothing, only
 5-ply, and (8, 12), are three of them.</p>
 <p>One more property of the region will matter in later chapters. Take any two
@@ -390,7 +389,7 @@ the two together and the line has a new description, which says where it sits
 and which way it faces.</p>
 <p>Slide the line outwards, from 0 lathe hours to 40, and watch which plans it
 passes.</p>
-<figure class="plate"><img src="chapters/06-one-shadow-one-line/levels.gif" alt="The line through a = (1, 2) drawn from the origin. A solid line at right angles to it starts at the origin and slides outwards as the allowed lathe hours b grows from 0 to 40, leaving faint copies at 8, 16, 24, 32 and 40, evenly spaced along a. The side towards the origin is shaded and labelled a·x &lt; b, the far side a·x &gt; b. Three fixed plans report their lathe hours, 22, 32 and 40, and each is labelled more, on the line, or less as the line reaches and passes it. The line comes back to b = 32 and stays there, labelled the lathe wall." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/06-one-shadow-one-line/levels.gif" alt="The line through a = (1, 2) drawn from the origin. A solid line at right angles to it starts at the origin and slides outwards as the allowed lathe hours b grows from 0 to 40, leaving faint copies at 8, 16, 24, 32 and 40, evenly spaced along a. The side towards the origin is shaded and labelled a·x &lt; b, the far side a·x &gt; b. Three fixed plans report their lathe hours, 22, 32 and 40, and each is labelled more, on the line, or less as the line reaches and passes it. The line comes back to b = 32 and stays there, labelled the lathe line." loading="lazy"></figure>
 <p>The line never turns: whatever b is, a·x = b stays at right angles to a. A
 dot sits on the line exactly when b equals the lathe time that plan uses;
 before the line reaches it the plan uses more than b, and once the line has
@@ -407,7 +406,7 @@ lathe line is y plus every move at right angles to a. In the plane those moves
 are the multiples of (2, −1), a line. With n products, a·d = 0 is one equation
 in n unknowns, so its solutions fill a flat of n − 1 dimensions. That is a
 <strong>hyperplane</strong>.</p>
-<figure class="plate"><img src="chapters/06-one-shadow-one-line/shadow.gif" alt="The lathe wall and the arrow a = (1, 2), with a tick on the line through a at 32 ÷ √5 = 14.3. Step 1: a plan slides along the wall from all 5-ply to 19 batches of 3-ply and 6.5 of 5-ply; its shadow, the blue bar, stays exactly at the tick and the readout stays at 32 hours. Step 2: the plan steps away from the origin, the bar grows past the tick and turns amber, and the plan is labelled over the lathe hours at 42 hours. Step 3: it steps back inside, the bar shrinks below the tick, and the plan is labelled lathe time to spare." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/06-one-shadow-one-line/shadow.gif" alt="The lathe line and the arrow a = (1, 2), with a tick on the line through a at 32 ÷ √5 = 14.3. Step 1: a plan slides along the line from all 5-ply to 19 batches of 3-ply and 6.5 of 5-ply; its shadow, the blue bar, stays exactly at the tick and the readout stays at 32 hours. Step 2: the plan steps away from the origin, the bar grows past the tick and turns amber, and the plan is labelled over the lathe hours at 42 hours. Step 3: it steps back inside, the bar shrinks below the tick, and the plan is labelled lathe time to spare." loading="lazy"></figure>
 <p>While the plan slides along the line the bar stays put at the tick, though the
 plan travels a long way. The bar moves only when the plan moves along a, and
 the lathe readout moves with it.</p>
@@ -438,7 +437,7 @@ on the page, from the nearest plan that keeps the limit? Not 2: hours and
 distances are different units, and the faint copies in chapter 6's animation,
 8 hours apart, sat only 8 ÷ √5 apart on the page. The √5 is |a|, and this
 chapter shows why it converts one into the other.</p>
-<figure class="plate"><img src="chapters/07-how-far-from-a-limit/nearest.gif" alt="The plan x = (6, 14), 2 lathe hours over, just past the lathe wall. A probe point y slides along the wall from all 5-ply towards all 3-ply, with a dashed segment from x to y and a readout of its length. The length falls to its smallest value, 2 ÷ √5 ≈ 0.89, when y reaches (5.6, 13.2), where the segment meets the wall at a right angle and points straight back along a; then it grows again. The final frame holds y at (5.6, 13.2) with a right-angle mark." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/07-how-far-from-a-limit/nearest.gif" alt="The plan x = (6, 14), 2 lathe hours over, just past the lathe line. A probe point y slides along the line from all 5-ply towards all 3-ply, with a dashed segment from x to y and a readout of its length. The length falls to its smallest value, 2 ÷ √5 ≈ 0.89, when y reaches (5.6, 13.2), where the segment meets the line at a right angle and points straight back along a; then it grows again. The final frame holds y at (5.6, 13.2) with a right-angle mark." loading="lazy"></figure>
 <blockquote class="proof">
 <p><strong>Theorem (distance to a line).</strong> Let g = a·x − b be how far a plan x is over the line a·y = b, counted in hours. The point of the line nearest to x is x − (g ÷ |a|²) a, and the distance is |g| ÷ |a|.</p>
 <p><strong>Proof.</strong> The point y* = x − (g ÷ |a|²) a is on the line, since a·y* = a·x − (g ÷ |a|²)(a·a) = a·x − g = b. Its distance from x is |g| |a| ÷ |a|² = |g| ÷ |a|. Any point y of the line has a·(x − y) = a·x − b = g, so Cauchy–Schwarz gives |g| ≤ |a| |x − y|, that is |x − y| ≥ |g| ÷ |a|. No point of the line is closer than y*. ∎</p>
@@ -456,7 +455,7 @@ region contains its edge. The distance above lets us say that precisely, in a
 form the next chapter can use: every point outside the region has a small disc
 around it that lies entirely outside. A set whose outside behaves like this is
 called <strong>closed</strong>.</p>
-<figure class="plate"><img src="chapters/07-how-far-from-a-limit/ball.gif" alt="A close-up of the lathe wall near the plan x = (6, 14), which is 2 lathe hours over. Step 1 draws a disc of radius 2 around x, the excess in hours: it crosses the wall, and the part inside the region is shaded amber. Step 2 shrinks the disc to radius 2 ÷ √5 ≈ 0.89, the true distance: it touches the wall at (5.6, 13.2), which uses exactly 32 hours. Step 3 shrinks it to half that, 1 ÷ √5 ≈ 0.45, and a probe runs round its edge with a readout of the lathe hours it uses, which never falls below 33. The final frame reads: every point of the disc is over the lathe hours, so the outside is open." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/07-how-far-from-a-limit/ball.gif" alt="A close-up of the lathe line near the plan x = (6, 14), which is 2 lathe hours over. Step 1 draws a disc of radius 2 around x, the excess in hours: it crosses the line, and the part inside the region is shaded amber. Step 2 shrinks the disc to radius 2 ÷ √5 ≈ 0.89, the true distance: it touches the line at (5.6, 13.2), which uses exactly 32 hours. Step 3 shrinks it to half that, 1 ÷ √5 ≈ 0.45, and a probe runs round its edge with a readout of the lathe hours it uses, which never falls below 33. The final frame reads: every point of the disc is over the lathe hours, so the outside is open." loading="lazy"></figure>
 <blockquote class="proof">
 <p><strong>Proposition.</strong> Every polyhedron is closed.</p>
 <p><strong>Proof.</strong> Take a point x outside. It breaks at least one row: a·x &gt; b. Let ε = a·x − b &gt; 0 be how far over it is, in hours, and let r = ε ÷ (2 |a|). Every point of the disc of radius r around x is x + r d for some d with |d| ≤ 1. By Cauchy–Schwarz, a·d ≥ −|a| |d| ≥ −|a|, so</p>
@@ -556,7 +555,7 @@ there is room to move.</p>
 <p><strong>Lemma.</strong> If a plan x is not a corner, some move d ≠ 0 keeps every row that is tight at x tight: a·d = 0 for each such row.</p>
 <p><strong>Proof.</strong> x is the midpoint of two different plans, x + d and x − d, so d ≠ 0. For a row tight at x, a·x = b, so a·(x + d) ≤ b and a·(x − d) ≤ b say a·d ≤ 0 and −a·d ≤ 0. So a·d = 0. ∎</p>
 </blockquote>
-<figure class="plate"><img src="chapters/09-best-is-a-corner/slide.gif" alt="The mill with value arrow c = (1, 1), whose lines of equal value lie along the press wall, so every plan on the press edge is worth 20,000 roubles. A best plan x* = (14, 6) sits in the middle of that edge, where only the press wall is tight. Step 1 draws the move d = (1, −1) along the edge both ways, with readouts: press change 0, value change 0. Step 2 slides the plan one way: the lathe hours climb from 26 to 32 while the value stays at 20,000 roubles, and it stops at (8, 12), where the lathe wall is tight too. Step 3 slides the other way to (20, 0), where the axis f = 0 becomes tight. The final frame reads: a best plan that is not a corner slides, without losing value, to one that is." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/09-best-is-a-corner/slide.gif" alt="The mill with value arrow c = (1, 1), whose lines of equal value lie along the press line, so every plan on the press edge is worth 20,000 roubles. A best plan x* = (14, 6) sits in the middle of that edge, where only the press line is tight. Step 1 draws the move d = (1, −1) along the edge both ways, with readouts: press change 0, value change 0. Step 2 slides the plan one way: the lathe hours climb from 26 to 32 while the value stays at 20,000 roubles, and it stops at (8, 12), where the lathe line is tight too. Step 3 slides the other way to (20, 0), where the axis f = 0 becomes tight. The final frame reads: a best plan that is not a corner slides, without losing value, to one that is." loading="lazy"></figure>
 <blockquote class="proof">
 <p><strong>Theorem.</strong> If the mill has a best plan, some corner is a best plan.</p>
 <p><strong>Proof.</strong> Let x* be a best plan. If it is a corner there is nothing to do. If not, the lemma gives a move d ≠ 0 with a·d = 0 for every row tight at x*.</p>
@@ -574,7 +573,7 @@ That is the closedness proof run the other way, inside instead of outside.</p>
 crossing point of two of the four lines: lathe, press, t = 0 and f = 0. No two
 of their arrows are parallel, so each of the 4 × 3 ÷ 2 = 6 pairs crosses
 exactly once. Not every crossing is a plan.</p>
-<figure class="plate"><img src="chapters/09-best-is-a-corner/crossings.png" alt="The mill's four walls drawn as full lines, lathe, press and the two axes, on a wider window. Their six crossing points are marked. Four of them, (0, 0), (20, 0), (0, 16) and (8, 12), are blue corners of the shaded region. Two are amber crosses outside it: (32, 0), where the lathe wall meets f = 0, uses 32 press hours, and (0, 20), where the press wall meets t = 0, uses 40 lathe hours." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/09-best-is-a-corner/crossings.png" alt="The mill's four limits drawn as full lines, lathe, press and the two axes, on a wider window. Their six crossing points are marked. Four of them, (0, 0), (20, 0), (0, 16) and (8, 12), are blue corners of the shaded region. Two are amber crosses outside it: (32, 0), where the lathe line meets f = 0, uses 32 press hours, and (0, 20), where the press line meets t = 0, uses 40 lathe hours." loading="lazy"></figure>
 <div class="overflow-x"><table>
 <thead>
 <tr>
@@ -705,7 +704,7 @@ fetch 32 × 2,000 + 20 × 1,000 = 84,000 roubles. No plan can earn more than
 up. Take any other plan x and the move d = x − (8, 12) that gets there. The
 move cannot use extra lathe time, since there is none, so (1, 2)·d ≤ 0; for
 the same reason (1, 1)·d ≤ 0. What does that say about the value?</p>
-<figure class="plate"><img src="chapters/10-two-prices/why_best.gif" alt="A close-up of the corner with 8 batches of 3-ply and 12 of 5-ply, where the lathe and press walls cross. Step 1 grows the arrow 2 × (1, 2) from the corner; step 2 adds 1 × (1, 1) from its tip; step 3 shows the value arrow c = (3, 5) ending at exactly the same point. Step 4 swings a move d through every direction that stays in the region, from along the lathe wall to along the press wall, while the readout gives the extra lathe hours (1, 2)·d, the extra press hours (1, 1)·d, and the extra value 2 × lathe + 1 × press, which never rises above zero." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/10-two-prices/why_best.gif" alt="A close-up of the corner with 8 batches of 3-ply and 12 of 5-ply, where the lathe and press lines cross. Step 1 grows the arrow 2 × (1, 2) from the corner; step 2 adds 1 × (1, 1) from its tip; step 3 shows the value arrow c = (3, 5) ending at exactly the same point. Step 4 swings a move d through every direction that stays in the region, from along the lathe line to along the press line, while the readout gives the extra lathe hours (1, 2)·d, the extra press hours (1, 1)·d, and the extra value 2 × lathe + 1 × press, which never rises above zero." loading="lazy"></figure>
 <p>Steps 1 to 3 show that c = 2 × (1, 2) + 1 × (1, 1). So for any move d,
 c·d = 2 × ((1, 2)·d) + 1 × ((1, 1)·d): the extra value of a move is twice its
 extra lathe hours plus its extra press hours. In step 4 the extra lathe and
@@ -734,7 +733,7 @@ builds it from exactly this test.</p>
 <h3>Turn the arrow and the corner moves</h3>
 <p>What if 5-ply were worth much more, or much less? Before looking, guess where
 the best plan goes.</p>
-<figure class="plate"><img src="chapters/10-two-prices/turns.png" alt="Four copies of the mill's region, each with a different value arrow c and the line of equal value through its best plan. c = (1, 3): the best plan is all 5-ply, 48,000 roubles. c = (3, 5): 8 batches of 3-ply and 12 of 5-ply, 84,000 roubles. c = (1, 1): the line lies flat along the press wall and the whole edge from 8 batches of 3-ply and 12 of 5-ply to all 3-ply ties at 20,000 roubles. c = (3, 1): all 3-ply, 60,000 roubles." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/10-two-prices/turns.png" alt="Four copies of the mill's region, each with a different value arrow c and the line of equal value through its best plan. c = (1, 3): the best plan is all 5-ply, 48,000 roubles. c = (3, 5): 8 batches of 3-ply and 12 of 5-ply, 84,000 roubles. c = (1, 1): the line lies flat along the press line and the whole edge from 8 batches of 3-ply and 12 of 5-ply to all 3-ply ties at 20,000 roubles. c = (3, 1): all 3-ply, 60,000 roubles." loading="lazy"></figure>
 <p>Left to right, top to bottom, c turns from steep to flat, and the best corner
 moves the same way, from all 5-ply to all 3-ply. In between, c = (1, 1) is the
 press row's own arrow, so the line of equal value lies flat along the press
@@ -880,7 +879,7 @@ r |a| hours. With the mill's four rows, the question becomes a linear program
 in t, f and r:</p>
 <p>maximize r subject to t + 2f + √5 r ≤ 32, t + f + √2 r ≤ 20, r ≤ t, r ≤ f.</p>
 <p>√5 and √2 are only numbers, so every row is linear.</p>
-<figure class="plate"><img src="chapters/11-writing-it-down/disc.gif" alt="The mill's region with a disc whose centre (r, r) climbs the diagonal from the origin, so it always touches both axes while its radius r grows. The readout gives the press row t + f + √2 r and the lathe row t + 2f + √5 r at the current disc. At r = 20 − 10√2 ≈ 5.86 the press row reaches 20 and the disc touches the press wall; the lathe row is 30.67, short of 32, and the disc stays 0.59 away from the lathe wall. The final frame reads: the largest disc touches the press wall and both axes, not the lathe wall." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/11-writing-it-down/disc.gif" alt="The mill's region with a disc whose centre (r, r) climbs the diagonal from the origin, so it always touches both axes while its radius r grows. The readout gives the press row t + f + √2 r and the lathe row t + 2f + √5 r at the current disc. At r = 20 − 10√2 ≈ 5.86 the press row reaches 20 and the disc touches the press line; the lathe row is 30.67, short of 32, and the disc stays 0.59 away from the lathe line. The final frame reads: the largest disc touches the press line and both axes, not the lathe line." loading="lazy"></figure>
 <p>The largest disc has centre (r, r) with r = 20 − 10√2 ≈ 5.86. It touches both
 axes and the press line, and misses the lathe line by 0.59. Chapter 10's move
 proves nothing larger fits. Take multipliers 1, 1, 1 on the press row and the
@@ -966,7 +965,7 @@ penalty. So the penalty changes the plan only when it is more than 1:</p>
 83,000;</li>
 <li>at q = 3 it moves to (4, 14), fills the order, and keeps 82,000.</li>
 </ul>
-<figure class="plate"><img src="chapters/12-more-rows/shortfall.gif" alt="The mill's region and the order line f = 14, with the penalty q rising from 0 to 3 thousand roubles per missing batch. The readout shows q, the best plan, its plywood value, the penalty and what the mill keeps. For q below 1 the best plan stays at (8, 12), two batches short, and the penalty bar grows. At q = 1 the whole stretch of the lathe wall from (8, 12) to (4, 14) is drawn as tied. Above 1 the best plan jumps to (4, 14) and the penalty is 0. The final frame holds at q = 3: (4, 14), 82,000 roubles kept." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/12-more-rows/shortfall.gif" alt="The mill's region and the order line f = 14, with the penalty q rising from 0 to 3 thousand roubles per missing batch. The readout shows q, the best plan, its plywood value, the penalty and what the mill keeps. For q below 1 the best plan stays at (8, 12), two batches short, and the penalty bar grows. At q = 1 the whole stretch of the lathe line from (8, 12) to (4, 14) is drawn as tied. Above 1 the best plan jumps to (4, 14) and the penalty is 0. The final frame holds at q = 3: (4, 14), 82,000 roubles kept." loading="lazy"></figure>
 <p>At q = 3 the move of chapter 10 proves the claim. Take the lathe row with
 multiplier 3 and the order row, −f − u ≤ −14, with multiplier 1:</p>
 <p>3(t + 2f) + (−f − u) = 3t + 5f − u ≤ 3 × 32 − 14 = 82.</p>
@@ -990,7 +989,7 @@ and t + f, so the ratio does not change, and every rule about proportions
 gives a line through (0, 0). The same rows describe blending in general: if
 ingredient i has quality qi and the mixture must average at least q̄, then
 Σ qi xi ÷ Σ xi ≥ q̄ becomes Σ (qi − q̄) xi ≥ 0.</p>
-<figure class="plate"><img src="chapters/12-more-rows/ratio.png" alt="The mill's region with the proportion wall 3f = 2t drawn through the origin. The part of the region above it, where more than two batches in five are 5-ply, is hatched out. The remaining region has corners (0, 0), (20, 0) and (12, 8). The best corner (12, 8) is marked with its value, 76, and the old best corner (8, 12), value 84, is marked as cut off. A small note at the origin reads &quot;0 of 0: passes the row, ratio undefined&quot;." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/12-more-rows/ratio.png" alt="The mill's region with the proportion line 3f = 2t drawn through the origin. The part of the region above it, where more than two batches in five are 5-ply, is hatched out. The remaining region has corners (0, 0), (20, 0) and (12, 8). The best corner (12, 8) is marked with its value, 76, and the old best corner (8, 12), value 84, is marked as cut off. A small note at the origin reads &quot;0 of 0: passes the row, ratio undefined&quot;." loading="lazy"></figure>
 <p>The best plan is now (12, 8), worth 76,000 roubles, so the rule costs 8,000.
 Multipliers 19/5 on the press row and 2/5 on the proportion row prove it,
 since (19/5)(t + f) + (2/5)(3f − 2t) = 3t + 5f, so 3t + 5f ≤ (19/5) × 20 = 76.</p>
@@ -1094,7 +1093,7 @@ r ≥ (a·x − b) ÷ |a| and r ≥ (b − a·x) ÷ |a|, and the objective is
 line, a·x − b = −32, and the first row alone would allow r = 0, a disc of no
 size nowhere near the line. The second row is the one that says
 r ≥ 32 ÷ √5.</p>
-<figure class="plate"><img src="chapters/12-more-rows/two_discs.png" alt="Two discs in the mill's region. The blue disc of chapter 11, radius 20 − 10√2 ≈ 5.86, sits inside and touches both axes and the press wall. The rust disc, radius 24 − 8√5 ≈ 6.11, is centred at (6.11, 6.11). It touches both axes and the lathe wall, and the press wall cuts through it, 5.50 from its centre. Each touching point is marked, and the labels name which disc must avoid which wall and which disc must reach it." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/12-more-rows/two_discs.png" alt="Two discs in the mill's region. The blue disc of chapter 11, radius 20 − 10√2 ≈ 5.86, sits inside and touches both axes and the press line. The rust disc, radius 24 − 8√5 ≈ 6.11, is centred at (6.11, 6.11). It touches both axes and the lathe line, and the press line cuts through it, 5.50 from its centre. Each touching point is marked, and the labels name which disc must avoid which line and which disc must reach it." loading="lazy"></figure>
 <p>The best disc touches both axes, so its centre is (r, r), and it just reaches
 the lathe line:</p>
 <p>(32 − r − 2r) ÷ √5 = r,  so  r = 32 ÷ (3 + √5) = 24 − 8√5 ≈ 6.11.</p>
@@ -1663,7 +1662,7 @@ order's shadow is shorter than every plan's.</p>
 <li><strong>Not convex.</strong> Take chapter 13's set of plans with f = 0 or f ≥ 14, and the point (12, 7), the midpoint of the allowed plans (20, 0) and (4, 14). A line with π·(20, 0) &gt; π0 and π·(4, 14) &gt; π0 would have π·(12, 7) &gt; π0 as well, since π·(12, 7) is the average of the two. No line separates the midpoint from the set, even though the midpoint is not in it. Step 2 is where this breaks: the walk from s* towards another plan leaves the set.</li>
 <li><strong>Not closed.</strong> Take chapter 8's mill with the press edge removed, so t + f &lt; 20, and the point (10, 10) on the missing edge. A line π·z = π0 with π·(10, 10) &lt; π0 fails for plans just inside the edge: they come as close to (10, 10) as you like, so π·s comes as close to π·(10, 10) as you like, and no π0 fits strictly between them. Step 1 is where this breaks: there is no nearest point, only nearer and nearer ones.</li>
 </ul>
-<figure class="plate"><img src="chapters/16-separation/no_wall.png" alt="Two panels. Left: chapter 13's set f = 0 or f ≥ 14 in blue, with (20, 0) and (4, 14) joined by a dashed segment and the midpoint (12, 7) marked in amber. Three trial lines through the gap are drawn, and each one has (20, 0) or (4, 14) on the wrong side, marked with an amber cross. Caption: &quot;not convex: the midpoint cannot be cut off&quot;. Right: the mill with the press edge dashed (left out) and the point (10, 10) on it in amber. Plans (9.9, 9.9), (9.99, 9.99) and so on approach it from inside. Caption: &quot;not closed: no nearest point, no strict wall&quot;." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/16-separation/no_wall.png" alt="Two panels. Left: chapter 13's set f = 0 or f ≥ 14 in blue, with (20, 0) and (4, 14) joined by a dashed segment and the midpoint (12, 7) marked in amber. Three trial lines through the gap are drawn, and each one has (20, 0) or (4, 14) on the wrong side, marked with an amber cross. Caption: &quot;not convex: the midpoint cannot be cut off&quot;. Right: the mill with the press edge dashed (left out) and the point (10, 10) on it in amber. Plans (9.9, 9.9), (9.99, 9.99) and so on approach it from inside. Caption: &quot;not closed: no nearest point, no strict line&quot;." loading="lazy"></figure>
 <blockquote class="aside">
 <p><strong>History.</strong> The geometry of convex sets, and with it the plane that touches a convex body without cutting it, was Hermann Minkowski's. He developed it for his geometry of numbers, starting in 1896, and his systematic paper on convex bodies appeared in 1911, two years after his death. He is better known for the four-dimensional geometry of special relativity. Linear programming took over his separating planes whole: every certificate in this guide, from Kantorovich's multipliers on, is a line or a hyperplane between something wanted and what is possible.</p>
 </blockquote>
@@ -2027,7 +2026,7 @@ points, one per choice of n independent rows, here C(4, 2) = 6.</p>
 can absorb a move only up to s_j ÷ |A_j d|. At (4, 14) with d = (2, −1), the
 press row has slack 2 and (1, 1)·d = 1, so ε = 2: (8, 12) and (0, 16) are both
 plans, and (4, 14) is their midpoint.</p>
-<figure class="plate"><img src="chapters/19-corners-by-algebra/rank.png" alt="Three panels on the mill's region. Left, at (8, 12): both walls are tight, the rank readout says 2, and two arrows along the walls each break the other wall, drawn amber; the caption reads &quot;rank 2: no free direction, a corner&quot;. Middle, at (4, 14): only the lathe wall is tight, rank 1, and the free direction d = (2, −1) is drawn both ways along the wall, reaching (8, 12) and (0, 16) at ε = 2; caption &quot;rank 1: midpoint of (0, 16) and (8, 12)&quot;. Right, at (4, 6): no tight rows, rank 0, a small disc of moves all inside; caption &quot;rank 0: every direction is free&quot;." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/19-corners-by-algebra/rank.png" alt="Three panels on the mill's region. Left, at (8, 12): both rows are tight, the rank readout says 2, and two arrows along the lines each break the other line, drawn amber; the caption reads &quot;rank 2: no free direction, a corner&quot;. Middle, at (4, 14): only the lathe line is tight, rank 1, and the free direction d = (2, −1) is drawn both ways along the line, reaching (8, 12) and (0, 16) at ε = 2; caption &quot;rank 1: midpoint of (0, 16) and (8, 12)&quot;. Right, at (4, 6): no tight rows, rank 0, a small disc of moves all inside; caption &quot;rank 0: every direction is free&quot;." loading="lazy"></figure>
 <h3>Directions and lines</h3>
 <p>The buyer's region of chapter 14, unlike the mill's, is unbounded:</p>
 <p>y₁ + y₂ ≥ 3,  2y₁ + y₂ ≥ 5,  y ≥ 0.</p>
@@ -2063,7 +2062,7 @@ at the fair offer (4, 4), with a bill of 208.</p>
 <li>One row is tight, of rank 1. Its nullspace is spanned by (1, −2), and the bill changes by 32 − 40 = −8 per unit along it, so move that way. The 3-ply row goes tight after 1/3, at (2, 1), with a bill of 84.</li>
 <li>Two independent tight rows, rank 2: a corner.</li>
 </ol>
-<figure class="plate"><img src="chapters/19-corners-by-algebra/crash.gif" alt="The buyer's region, unbounded up and to the right, with the bill's level lines in rust. The point starts at (4, 4) with the readout &quot;tight rows: none, rank 0, bill 208&quot;. It moves along (−1, −1) to (5/3, 5/3), where the 5-ply wall lights up: &quot;tight: 5-ply, rank 1, bill 86.67&quot;. It then slides along that wall in direction (1, −2) to (2, 1), where the 3-ply wall lights up too: &quot;tight: 3-ply and 5-ply, rank 2, bill 84&quot;. The final frame marks the corner." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/19-corners-by-algebra/crash.gif" alt="The buyer's region, unbounded up and to the right, with the bill's level lines in rust. The point starts at (4, 4) with the readout &quot;tight rows: none, rank 0, bill 208&quot;. It moves along (−1, −1) to (5/3, 5/3), where the 5-ply line lights up: &quot;tight: 5-ply, rank 1, bill 86.67&quot;. It then slides along that line in direction (1, −2) to (2, 1), where the 3-ply line lights up too: &quot;tight: 3-ply and 5-ply, rank 2, bill 84&quot;. The final frame marks the corner." loading="lazy"></figure>
 <p>Crashing guarantees a corner no worse than the start, not the best one. From
 (4, 4) with d = (0, −1) and then (−1, 0), it stops at the corner (3, 0), with a
 bill of 96. Finding the best corner is the simplex method's job (chapter 22).
@@ -2233,7 +2232,7 @@ shows what happens:</p>
 <li><strong>Glue above 52:</strong> the glue line moves off the corner and no longer touches the region. The corner is not degenerate, and the prices are (2, 1, 0).</li>
 <li><strong>Glue 52 − δ:</strong> the glue line cuts the corner off. In its place are two corners that are not degenerate: lathe ∩ glue at (8 − 2δ, 12 + δ), worth 84 − δ, and press ∩ glue at (8 + δ, 12 − δ), worth 84 − 2δ. The best is the first, with prices (1, 0, 1).</li>
 </ul>
-<figure class="plate"><img src="chapters/20-degeneracy/glue.gif" alt="The mill's region with the glue wall 2t + 3f = g sliding as g goes from 56 down to 50. At 56 the wall is outside the region, with the readout &quot;glue slack, 2 tight rows at (8, 12)&quot;. At 52 it touches the corner, which turns amber: &quot;3 tight rows: degenerate&quot;. At 50 it cuts a small triangle off the corner, leaving two corners (4, 14) worth 82 and (10, 10) worth 80, each with two tight rows. The best corner is marked at every frame." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/20-degeneracy/glue.gif" alt="The mill's region with the glue line 2t + 3f = g sliding as g goes from 56 down to 50. At 56 the line is outside the region, with the readout &quot;glue slack, 2 tight rows at (8, 12)&quot;. At 52 it touches the corner, which turns amber: &quot;3 tight rows: degenerate&quot;. At 50 it cuts a small triangle off the corner, leaving two corners (4, 14) worth 82 and (10, 10) worth 80, each with two tight rows. The best corner is marked at every frame." loading="lazy"></figure>
 <p>A degenerate corner is what two ordinary corners become at the moment they
 merge into one point, each bringing its own basis. That is why a tiny nudge
 removes degeneracy, and why the answer it gives is within δ of the true one.</p>
@@ -2868,7 +2867,7 @@ leaving 2 press hours idle. In chapter 22 the plan was always one the mill
 could make, and the prices became fair only at the end. Here the prices are
 fair at every step, and the plan becomes one the mill can make only at the
 end.</p>
-<figure class="plate"><img src="chapters/24-dual-simplex/repair.gif" alt="Left: the mill's region, with the glue wall 2t + 3f = 50 cutting off the corner (8, 12), which is marked amber &quot;52 tonnes of glue, 2 over&quot;. Right: the dual ratio test drawn as two bars, &quot;idle lathe: 2 per tonne&quot; and &quot;idle press: 1 per tonne ← enters&quot;. The point slides from (8, 12) along the lathe wall to (4, 14), with a readout showing glue 52 → 50 and value 84 → 82. The final frame shows the prices (1, 0, 1) in rust and the bill 32 + 50 = 82." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/24-dual-simplex/repair.gif" alt="Left: the mill's region, with the glue line 2t + 3f = 50 cutting off the corner (8, 12), which is marked amber &quot;52 tonnes of glue, 2 over&quot;. Right: the dual ratio test drawn as two bars, &quot;idle lathe: 2 per tonne&quot; and &quot;idle press: 1 per tonne ← enters&quot;. The point slides from (8, 12) along the lathe line to (4, 14), with a readout showing glue 52 → 50 and value 84 → 82. The final frame shows the prices (1, 0, 1) in rust and the bill 32 + 50 = 82." loading="lazy"></figure>
 <h3>The method in general</h3>
 <p>Write the dictionary as x_B = b̄ − Σ ā_j x_j, one row per basic variable, with
 z = v + Σ c̄_j x_j and every c̄_j ≤ 0 throughout.</p>
@@ -3097,7 +3096,7 @@ for one of 5-ply on the press, and gains 5 − 3.</li>
 <p>The bill is 20·3 + 10·2 = 80, the plan's value. With the cap written as a row,
 the same walk would carry a 3 × 3 basis. Here it took one bound flip and one
 ordinary pivot, and B stayed 2 × 2.</p>
-<figure class="plate"><img src="chapters/26-bounds/flip.gif" alt="The mill's region with the cap f = 10 drawn as a dashed neutral line. The plan starts at (0, 0). In the first stage it rises along the f-axis, and three bars show the limits: lathe 16, press 20, and its own ceiling 10, marked blue &quot;← flips&quot;. The plan stops at (0, 10), and the subtitle reads &quot;bound flip: no basis change, basis still s₁, s₂&quot;. In the second stage it runs along the cap to (10, 10) as the press wall goes tight. The final frame shows the dictionary z = 80 − 3s₂ − 2f̄ and, in rust, the prices &quot;press 3, cap 2, bill 80&quot;." loading="lazy"></figure>
+<figure class="plate"><img src="chapters/26-bounds/flip.gif" alt="The mill's region with the cap f = 10 drawn as a dashed neutral line. The plan starts at (0, 0). In the first stage it rises along the f-axis, and three bars show the limits: lathe 16, press 20, and its own ceiling 10, marked blue &quot;← flips&quot;. The plan stops at (0, 10), and the subtitle reads &quot;bound flip: no basis change, basis still s₁, s₂&quot;. In the second stage it runs along the cap to (10, 10) as the press line goes tight. The final frame shows the dictionary z = 80 − 3s₂ − 2f̄ and, in rust, the prices &quot;press 3, cap 2, bill 80&quot;." loading="lazy"></figure>
 <p>On the picture the cap is a line like any other. The difference is that the
 method knows exactly where this line is without asking B⁻¹, because it
 concerns one variable alone.</p>
@@ -3470,7 +3469,7 @@ integer methods bound with, and what decides which column enters next.</p>
 <td>feasible region</td>
 </tr>
 <tr>
-<td>wall</td>
+<td>the lathe line, the press line</td>
 <td>constraint, or the hyperplane where it holds with equality</td>
 </tr>
 <tr>

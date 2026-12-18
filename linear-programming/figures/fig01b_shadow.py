@@ -17,12 +17,12 @@ B = float(f.MILL.b[0])
 PATH = [(0.0, 16.0), (19.0, 6.5), (21.0, 10.5), (17.0, 2.5), (8.0, 4.0)]
 STAGES = Stages((0, 10), (28, 12), (14, 12), (16, 0), (14, 0))
 TITLE = "lathe hours = |a| × (shadow of the plan on a) = √5 × shadow"
-SUBS = ["start on the wall: a plan that uses exactly 32 lathe hours",
-        "step 1 · slide along the wall: the shadow stays 14.3, lathe time stays 32",
+SUBS = ["start on the line: a plan that uses exactly 32 lathe hours",
+        "step 1 · slide along the line: the shadow stays 14.3, lathe time stays 32",
         "step 2 · step away from the origin: shadow past 14.3, more than 32",
         "step 3 · step back inside: a shorter shadow, lathe time to spare",
         "step 3 · step back inside: a shorter shadow, lathe time to spare"]
-END = "the wall is exactly the plans whose shadow on a is 32 ÷ √5"
+END = "the line is exactly the plans whose shadow on a is 32 ÷ √5"
 
 
 def shadow_gif():
@@ -45,7 +45,7 @@ def shadow_gif():
             x = (x0 + s * (x1 - x0), y0 + s * (y1 - y0))
         ax.clear()
         draw_axes(ax)
-        draw_wall(ax, 0, "lathe wall", at=21, color=TEXT_DIM)
+        draw_wall(ax, 0, "lathe line", at=21, color=TEXT_DIM)
         direction_line(ax, A, TEXT_DIM, None, reach=20.5)
         arrow(ax, (0, 0), A, TEXT, "a = (1, 2)", dx=0.5, dy=-0.4)
         p = foot(x, A)
@@ -60,7 +60,7 @@ def shadow_gif():
         ax.plot([x[0], p[0]], [x[1], p[1]], color=TEXT_DIM, lw=1.0, dashes=(3, 2), zorder=5)
         if norm((x[0] - p[0], x[1] - p[1])) > 0.8:
             right_angle(ax, p, (-U[0], -U[1]), unit((x[0] - p[0], x[1] - p[1])))
-        verdict = "over the lathe hours" if over else ("on the wall" if abs(used - B) < 0.05 else "lathe time to spare")
+        verdict = "over the lathe hours" if over else ("on the line" if abs(used - B) < 0.05 else "lathe time to spare")
         label_right = abs(used - B) < 0.05 and x[0] > 15
         mark(ax, x, verdict, color=WARN if over else PLAN, size=10,
              dx=0.6 if label_right else (-0.5 if x[0] > 15 else 0.5), dy=0.8,
@@ -68,7 +68,7 @@ def shadow_gif():
         claim(ax, TITLE, END if i == frames - 1 else SUBS[k])
         note.set_text(f"a·x = {A[0]:g} × {x[0]:4.1f} + {A[1]:g} × {x[1]:4.1f} = {used:4.1f} lathe hours"
                       f"  (the mill has {B:g})\n"
-                      f"shadow = a·x ÷ √5 = {used / NA:4.1f}    the wall is at {wall_len:4.1f}")
+                      f"shadow = a·x ÷ √5 = {used / NA:4.1f}    the line is at {wall_len:4.1f}")
         return []
 
     animate(fig, update, frames, OUT / "shadow.gif", fps=12, hold=3.5)

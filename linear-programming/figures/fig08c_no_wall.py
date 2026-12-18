@@ -254,7 +254,7 @@ def no_wall_figure():
         spine.set_linewidth(0.6)
     inset.set_title(f"zoom: s_n → {display_point(order)}", fontsize=6.8,
                     color=TEXT_DIM, pad=2)
-    right.text(0.02, -0.22, "not closed: no nearest point, no strict wall",
+    right.text(0.02, -0.22, "not closed: no nearest point, no strict line",
                transform=right.transAxes, fontsize=8.6, color=TEXT,
                ha="left", va="top")
 

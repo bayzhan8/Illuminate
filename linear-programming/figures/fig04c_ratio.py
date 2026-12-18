@@ -58,7 +58,7 @@ def ratio_still():
     ax.plot([0], [0], "o", color=TEXT_DIM, markersize=5.5, zorder=7)
     tag(ax, 1.1, 2.5, "0 of 0: passes; ratio undefined", color=TEXT_DIM, size=8.2)
 
-    claim(ax, "the proportion wall cuts off the old best plan",
+    claim(ax, "the proportion line cuts off the old best plan",
           "at least three in five must be 3-ply")
     note = margin_note(fig, y=0.025, size=9.0)
     note.set_text(f"3f − 2t ≤ 0     best value = {value}")

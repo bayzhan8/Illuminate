@@ -57,7 +57,7 @@ TITLE = "Keep the prices fair; repair the plan"
 SUBTITLES = (
     "the new glue row breaks the old optimum by 2 tonnes",
     "idle press costs 1 per tonne freed, so s₂ enters and s₃ leaves",
-    "the plan slides up the lathe wall toward the glue limit",
+    "the plan slides up the lathe line toward the glue limit",
     "at (4, 14) the plan is feasible and the prices are (1, 0, 1)",
 )
 START_HOLD = 18

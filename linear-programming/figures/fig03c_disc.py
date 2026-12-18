@@ -18,13 +18,13 @@ LATHE_NORM = norm(LATHE)
 PRESS_NORM = norm(PRESS)
 R_STAR = PRESS_LIMIT / (sum(PRESS) + PRESS_NORM)
 STAGES = Stages((28, 12), (28, 12), (0, 18))
-TITLE = "the largest disc touches the press wall first"
+TITLE = "the largest disc touches the press line first"
 SUBS = (
     "grow a disc around (r, r), touching both axes",
-    "the press wall stops the radius at r = 20 − 10√2",
+    "the press line stops the radius at r = 20 − 10√2",
     "",
 )
-FINAL = "the largest disc touches the press wall and both axes, not the lathe wall"
+FINAL = "the largest disc touches the press line and both axes, not the lathe line"
 
 
 def disc_gif():
@@ -51,8 +51,8 @@ def disc_gif():
         draw_region(ax, alpha=0.11)
         draw_wall(ax, 0, color=TEXT_DIM, lw=1.3)
         draw_wall(ax, 1, color=TEXT_DIM, lw=1.3)
-        tag(ax, 20.4, 6.25, "lathe wall", color=TEXT_DIM, size=9.2)
-        tag(ax, 2.0, 18.05, "press wall", color=TEXT_DIM, size=9.2)
+        tag(ax, 20.4, 6.25, "lathe line", color=TEXT_DIM, size=9.2)
+        tag(ax, 2.0, 18.05, "press line", color=TEXT_DIM, size=9.2)
         ax.add_patch(Circle(center, radius, facecolor=PLAN_FILL, edgecolor=PLAN,
                             linewidth=1.8, zorder=5))
         ax.plot([center[0]], [center[1]], "o", color=PLAN, markersize=4.5, zorder=7)

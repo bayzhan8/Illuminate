@@ -23,10 +23,10 @@ WINDOW_EXACT = (Fraction(5, 2), Fraction(19, 2),
                 Fraction(21, 2), Fraction(33, 2))
 STAGES = Stages((0, 12), (0, 12), (48, 12))
 plt.rcParams["font.family"] = [plt.rcParams["font.family"][0], "DejaVu Sans Mono"]
-SUBS = ["radius 2 = ε in hours: the disc crosses the lathe wall",
+SUBS = ["radius 2 = ε in hours: the disc crosses the lathe line",
         "radius 2 ÷ √5: it touches at the nearest point",
         "radius 1 ÷ √5: a probe circles the edge"]
-TITLE = "a sufficiently small disc stays over the wall"
+TITLE = "a sufficiently small disc stays over the line"
 FINAL = "every point of the disc is over the lathe hours, so the outside is open"
 
 
@@ -92,7 +92,7 @@ def ball_gif():
         ax.plot(xlim, ys, color=TEXT, lw=1.45, zorder=2)
         label_t = Fraction(14, 5)
         label_f = (B - A[0] * label_t) / A[1]
-        ax.text(float(label_t), float(label_f), "lathe wall", color=TEXT,
+        ax.text(float(label_t), float(label_f), "lathe line", color=TEXT,
                 fontsize=9.2, ha="left", va="center", zorder=6,
                 bbox=dict(boxstyle="square,pad=0.18", facecolor="#fffff8",
                           edgecolor="none"))
@@ -133,7 +133,7 @@ def ball_gif():
                           f"inside disc reaches {farthest_inside:.1f} lathe hours")
         else:
             note.set_text(f"radius = 2 ÷ √5 ≈ {radii[1]:.2f} batches\n"
-                          f"the disc touches the lathe wall at 32 hours")
+                          f"the disc touches the lathe line at 32 hours")
         if i == frames - 1:
             claim(ax, TITLE)
             ax.text(0, 1.025, FINAL, transform=ax.transAxes, fontsize=8.2,

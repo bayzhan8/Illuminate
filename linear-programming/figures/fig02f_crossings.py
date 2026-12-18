@@ -94,8 +94,8 @@ def crossings_still():
                 bbox=dict(boxstyle="square,pad=0.18", facecolor="#fffff8",
                           edgecolor="none"), zorder=9)
 
-    claim(ax, "six wall crossings; four are feasible corners",
-          "the lathe, press and two axes give exactly four walls")
+    claim(ax, "six line crossings; four are feasible corners",
+          "the lathe, press and two axes give exactly four lines")
     note.set_text("Blue dots are plans. Amber crosses break a resource limit.")
     return save(fig, OUT / "crossings.png", tight=False)
 

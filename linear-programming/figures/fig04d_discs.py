@@ -34,8 +34,8 @@ def discs_still():
     draw_region(ax, alpha=0.08)
     draw_wall(ax, 0, color=TEXT_DIM, lw=1.3)
     draw_wall(ax, 1, color=TEXT_DIM, lw=1.3)
-    tag(ax, 20.4, 6.25, "lathe wall", color=TEXT_DIM, size=8.8)
-    tag(ax, 2.0, 18.05, "press wall", color=TEXT_DIM, size=8.8)
+    tag(ax, 20.4, 6.25, "lathe line", color=TEXT_DIM, size=8.8)
+    tag(ax, 2.0, 18.05, "press line", color=TEXT_DIM, size=8.8)
 
     inside_center = (INSIDE_RADIUS, INSIDE_RADIUS)
     outside_center = (OUTSIDE_RADIUS, OUTSIDE_RADIUS)
@@ -92,10 +92,10 @@ def discs_still():
     tag(ax, 13.0, 10.3, "inside disc touches press", color=PLAN, size=8.0)
     tag(ax, 13.0, 12.1, "reaching disc touches lathe", color=PRICE, size=8.0)
 
-    claim(ax, "the inside and outside discs stop at different walls",
-          "one must avoid every wall; the other must reach every wall")
+    claim(ax, "the inside and outside discs stop at different lines",
+          "one must avoid every line; the other must reach every line")
     note = margin_note(fig, y=0.025, size=8.9)
-    note.set_text("blue: largest disc inside     rust: smallest disc reaching all four walls")
+    note.set_text("blue: largest disc inside     rust: smallest disc reaching all four lines")
     return save(fig, OUT / "two_discs.png", tight=False)
 
 

@@ -20,7 +20,7 @@ STAGES = Stages((38, 10), (32, 10), (38, 12))
 SUBS = ["from all 5-ply towards all 3-ply: the distance falls",
         "past the nearest point: the distance grows again",
         "return to the minimum and hold at a right angle"]
-TITLE = "the perpendicular point is nearest to the wall"
+TITLE = "the perpendicular point is nearest to the line"
 
 
 def nearest_gif():
@@ -56,7 +56,7 @@ def nearest_gif():
         wall_x = (-1.0, 34.0)
         ax.plot(wall_x, [(b - a[0] * t) / a[1] for t in wall_x],
                 color=TEXT, lw=1.6, zorder=2)
-        ax.text(15.5, (b - a[0] * 15.5) / a[1] + 0.55, "lathe wall",
+        ax.text(15.5, (b - a[0] * 15.5) / a[1] + 0.55, "lathe line",
                 color=TEXT, fontsize=9.5, ha="center", zorder=6,
                 bbox=dict(boxstyle="square,pad=0.2", facecolor="#fffff8",
                           edgecolor="none"))
@@ -74,7 +74,7 @@ def nearest_gif():
             ax.text(y[0] - 0.7, y[1] - 0.65, "(5.6, 13.2)", color=PLAN,
                     fontsize=9.2, ha="right", va="top", zorder=8)
         distance = ((x[0] - y[0]) ** 2 + (x[1] - y[1]) ** 2) ** 0.5
-        claim(ax, TITLE, "the point y slides along the lathe wall" if k == 0
+        claim(ax, TITLE, "the point y slides along the lathe line" if k == 0
               else SUBS[k])
         note.set_text(f"distance from x to y = {distance:.2f} batches\n"
                       f"minimum = 2 ÷ √5 ≈ {2 / float(AA) ** 0.5:.2f} batches")

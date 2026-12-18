@@ -171,7 +171,7 @@ def test_the_generated_chapter_files_are_up_to_date():
 
 def test_every_invented_phrase_has_its_real_name():
     glossary = TEXT.split("## Glossary")[1]
-    for phrase in ("plan", "region of possible plans", "wall", "line of equal value", "corner"):
+    for phrase in ("plan", "region of possible plans", "lathe line", "line of equal value", "corner"):
         assert f"| {phrase}" in glossary or f"| the {phrase}" in glossary
 
 

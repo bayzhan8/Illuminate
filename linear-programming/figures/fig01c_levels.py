@@ -53,7 +53,7 @@ def levels_gif():
             ax.plot([0, tip[0]], [0, tip[1]], color=PLAN, lw=6, alpha=0.35, solid_capstyle="butt", zorder=3)
             line_where(ax, A, b, color=TEXT, linewidth=2.0 if done else 1.6)
             right_angle(ax, tip, (-U[0], -U[1]), V)
-            ax.text(tip[0] + 0.5, tip[1] - 0.1, ("lathe wall  a·x = 32" if done else f"a·x = {b:.0f}"),
+            ax.text(tip[0] + 0.5, tip[1] - 0.1, ("lathe line  a·x = 32" if done else f"a·x = {b:.0f}"),
                     color=TEXT, fontsize=10, zorder=7, fontweight="semibold" if done else "normal")
         if b >= 12:
             lo = (tip[0] - 2.4 * U[0] + 4.6 * V[0], tip[1] - 2.4 * U[1] + 4.6 * V[1])
@@ -69,7 +69,7 @@ def levels_gif():
             else:
                 mark(ax, w, f"uses {use:g}: more", color=TEXT_DIM, size=8)
         if done:
-            sub = "b = 32 is the lathe wall: on it exactly 32, behind it less, beyond more"
+            sub = "b = 32 is the lathe line: on it exactly 32, behind it less, beyond more"
         elif k == 0:
             sub = "a = (1, 2) holds lathe hours per batch of 3-ply and 5-ply"
         elif k == 1:
