@@ -172,6 +172,8 @@ def decorate(body: str) -> str:
         lambda m: (f'<h2 id="ch{m.group(1)}"><span class="num">{m.group(1)}</span>'
                    f'{m.group(2)}</h2>'),
         body)
+    # The glossary is linked from the prose, so it needs an anchor too.
+    body = body.replace("<h2>Glossary</h2>", '<h2 id="glossary">Glossary</h2>')
     body = body.replace("<table>", '<div class="overflow-x"><table>')
     body = body.replace("</table>", "</table></div>")
     body = body.replace("<blockquote>", '<blockquote class="aside">')

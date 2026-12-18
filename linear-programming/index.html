@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Corners, walls and prices: linear programming</title>
+<title>Plans and prices: linear programming</title>
 <meta name="description" content="Linear programming from Kantorovich&#x27;s plywood mill, following Tovey&#x27;s Linear Optimization and Duality, with every number checked by code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,82 +50,107 @@
   </ol>
 </nav>
 <main class="prose">
-<h1>Corners, walls and prices</h1>
-<p>In 1938 the laboratory of the Leningrad Plywood Trust brought a question to the
-university's mathematicians. The Trust peeled logs into veneer on several kinds
-of machine, and each machine handled each kind of log at its own speed. The
-plan fixed the mix of products. How should the work be shared out so the
-machines turned out as much as possible?</p>
-<p>The man they asked was Leonid Kantorovich, 26 and already a professor. He saw
-that the question was easy to state and awkward to answer. The possible plans
-form a many-sided shape, the best plan sits at one of its corners, and the
-standard advice was to work out the value at every corner and compare. That
+<h1>Plans and prices</h1>
+<p>A small mill makes plywood in two grades, 3-ply and 5-ply, in batches. Every
+batch goes through a lathe and then a press. A batch of 3-ply takes an hour on
+each and sells for 3,000 roubles. A batch of 5-ply takes two hours on the lathe
+and one on the press, and sells for 5,000. This week the mill has 32 lathe
+hours and 20 press hours. How many batches of each should it make?</p>
+<p>The natural first answer is to make only 5-ply, since it sells for more. The
+lathe runs out after 16 batches. They are worth 80,000 roubles, and 4 press
+hours sit idle.</p>
+<p>Those idle hours are a clue. Give up one batch of 5-ply, and the two lathe
+hours it frees make two batches of 3-ply instead: 6,000 roubles in place of
+5,000, paid for with one of the idle press hours. Four such swaps use up the
+press, and the mill ends at 8 batches of 3-ply and 12 of 5-ply, worth 84,000
+roubles.</p>
+<p>Is 84,000 the most the mill can earn? Trying more plans will not settle it.
+Batches can be split, so there are infinitely many plans, and checking a
+million of them says nothing about the next one.</p>
+<p>Two numbers settle it. Suppose a buyer offered to take the mill's time off its
+hands at 2,000 roubles a lathe hour and 1,000 a press hour. At those rates a
+batch of 3-ply uses 2,000 + 1,000 = 3,000 roubles' worth of time, and a batch
+of 5-ply uses 4,000 + 1,000 = 5,000. Each grade sells for exactly what its
+hours would fetch. So whatever the mill makes is worth what the buyer would pay
+for the hours it uses, and the mill cannot use more than all of its hours,
+which would fetch 32 × 2,000 + 20 × 1,000 = 84,000 roubles. No plan can earn
+more than 84,000, and the plan above earns exactly that.</p>
+<p>Nothing in that argument compared the plan with any other. Where the two prices
+came from, why prices like them exist for every problem of this kind, and how
+to find them when there are thousands of products instead of two: that is what
+this guide is about.</p>
+<p>The first person to find such prices was Leonid Kantorovich, a 26-year-old
+professor at Leningrad University. In 1938 the Leningrad Plywood Trust asked
+him how to share work among its log-peeling machines, each of which handled
+each kind of log at its own speed. The textbook advice was to work out the
+value of every corner of the set of possible plans and compare them. That
 advice, he wrote later, &quot;lost its force since the vertices number was enormous
-even in very simple problems.&quot;</p>
-<p>So he stopped looking at corners. He looked for one number per resource, an
-exchange rate between machine time and output, that would prove a plan was
-best without comparing it to anything else. He called them resolving
-multipliers. They are the prices this guide keeps coming back to. Soviet
-officials attacked the work soon after it appeared; Anatoly Vershik, who
-studied under him, wrote that it threatened to bury its author &quot;in the most
-direct sense&quot;.</p>
-<p>Our mill is smaller than his. It makes two kinds of sheet, 3-ply and 5-ply,
-from 32 hours of lathe time and 20 hours of press time. The numbers are taken
-from section 6.2.1 of Craig Tovey's <em>Linear Optimization and Duality</em>,
-chosen so the arithmetic fits in your head; the question is Kantorovich's. Give
-it thousands of rows instead of two and it is an airline's crew schedule or a
-refinery's daily blend.</p>
-<p>The guide follows the first eight chapters of Tovey's book, with that one
-mill almost the whole way through. Every number on the page is computed in exact
+even in very simple problems.&quot; So he looked instead for one number per
+resource that would prove a plan best without comparing it with anything, the
+way 2,000 and 1,000 prove 84,000 best above. He called them resolving
+multipliers.</p>
+<p>The work was attacked on ideological grounds soon after it appeared. Anatoly
+Vershik, who studied under him, wrote that it threatened to bury its author
+&quot;in the most direct sense&quot;. Open discussion of it was blocked until 1956. In 1975
+Kantorovich shared the Nobel prize in economics with Tjalling Koopmans for
+their work on allocating resources well.</p>
+<p>Our mill is far smaller than the Trust. Its numbers are taken from section
+6.2.1 of Craig Tovey's <em>Linear Optimization and Duality</em>, chosen so the
+arithmetic fits in your head. With thousands of rows instead of two, the same
+kind of problem schedules an airline's crews or blends a refinery's daily
+output.</p>
+<p>The guide follows the first eight chapters of Tovey's book, with that one mill
+almost the whole way through. Every number on the page is computed in exact
 fractions by the code beside it, and a test fails if the prose and the code
 disagree.</p>
 <h2 id="ch0"><span class="num">0</span>What this is</h2>
 <figure class="plate"><img src="chapters/00-what-this-is/walk.gif" alt="The mill's possible plans drawn as a shaded four-sided region. A dot starts at the corner where nothing is made. Step 1 moves it up the 5-ply axis until the lathe time runs out at 16 batches of 5-ply, 80,000 roubles; step 2 moves it along the lathe wall to 8 batches of 3-ply and 12 of 5-ply, 84,000 roubles, where it stops. A log records each corner reached and the value gained, and the readout shows the lathe and press hours used at every moment." loading="lazy"></figure>
-<p>That walk is the simplex method. George Dantzig devised it in 1947 while
+<p>The animation finds the mill's best plan the way a computer would, and it
+makes the same moves as the opening. The shaded region is every plan the
+mill can carry out. The dot starts at the plan that makes nothing and climbs
+to all 5-ply, until the lathe runs out. Then it trades 5-ply for 3-ply along
+the edge where the lathe is fully used, until the press runs out too, at 8
+batches of 3-ply and 12 of 5-ply.</p>
+<p>This is the <strong>simplex method</strong>. George Dantzig devised it in 1947 while
 planning for the US Air Force, knowing nothing of Kantorovich. It starts at a
-corner of the shape, moves along an edge to a neighbouring corner worth more,
-and stops when no neighbour is better. Here it takes two steps: from nothing
-made, to all 5-ply, to 8 batches of 3-ply and 12 of 5-ply.</p>
-<p>Stopping there is a claim, not an observation. The walk compares a corner only
-with its neighbours, never with plans further away. That a corner which beats
-its neighbours beats every plan is a theorem, proved for this mill in chapter 2
-and in general in chapter 14.</p>
-<p>Dantzig did not expect it to work. He pictured it as the animation draws it,
-crawling round the outside of the shape when a path through the middle looked
-shorter, and he set it aside. He tested it only after other people's methods
-had done badly. It was fast, and it has been a workhorse of the subject ever
-since.</p>
-<p>Watch the readout under the picture. In step 1 the lathe hours climb to 32 and
-stop climbing: the dot has hit the lathe wall. In step 2 the lathe stays at 32
-while the press hours climb to 20: the dot slides along the lathe wall until it
-hits the press wall as well. Each step ends when one more resource runs out.</p>
-<p>Getting there takes a few ideas, and each chapter adds one:</p>
+corner of the region, moves along an edge to a neighbouring corner worth more,
+and stops when no neighbour is better.</p>
+<p>That stopping rule should worry you. The walk only ever compares a corner with
+its neighbours. Why should a corner that beats its neighbours beat every plan,
+including ones on the far side of the region? Chapter 2 proves that it does
+for the mill, and chapter 14 for every problem of this kind. The two prices
+from the opening turn out to be the reason, and the walk produces them at its
+last step.</p>
+<p>Dantzig himself doubted the method. He pictured it the way the animation draws
+it, creeping round the outside of the region when a path through the middle
+looked shorter, and he set it aside. He tried it only after other people's
+methods had done badly. It was fast, and it has been in use ever since.</p>
+<p>The guide builds up to it one idea per chapter:</p>
 <ul>
-<li><strong>Chapters 1 to 7</strong> set the problem up: what the shape is, why the answer
-sits on a corner, how to turn a story into a problem, where linear programs
-stop and yes-or-no decisions begin, and Kantorovich's multipliers, the
-second problem hiding behind every linear program.</li>
-<li><strong>Chapters 8 to 13</strong> are about the shape itself: walls that separate,
-shadows, the either-or of Farkas, corners by algebra, and what goes wrong
-when too many walls meet at one point.</li>
-<li><strong>Chapters 14 to 19</strong> are the walks: Dantzig's along the edges, the rule
-that keeps it from walking in circles, the walk that repairs a plan from
-the price side, how far its answer can be trusted, ceilings that need no
-row, and the walk that starts from the prices.</li>
-<li><strong>Chapter 20</strong> comes back to the multipliers: why a best plan always has
-them, what happens when it does not exist, and which of them fit best.
-In 1975 Kantorovich shared the Nobel prize in economics with Tjalling
-Koopmans, not with Dantzig.</li>
+<li><strong>Chapters 1 to 7</strong> set up the problem: how a resource limit becomes a
+straight line in a picture, why the best plan is always at a corner, how to
+turn a description in words into a problem a computer can solve, where these
+problems end and yes-or-no decisions begin, and the second problem, about
+prices, hiding behind every one of them.</li>
+<li><strong>Chapters 8 to 13</strong> study the shape of the set of possible plans: how to
+separate a point from a shape, how to eliminate a variable, why there is
+always either a plan or a short proof that none exists, how to find corners
+by algebra, and what goes wrong when too many limits meet at one point.</li>
+<li><strong>Chapters 14 to 19</strong> are the algorithms: Dantzig's walk, the rule that stops
+it going round in circles, a walk that repairs a plan from the price side,
+how far its answer can be trusted when the numbers change, limits on a
+single product handled without extra rows, and a method that starts from the
+prices.</li>
+<li><strong>Chapter 20</strong> comes back to the prices: why a best plan always has them,
+what can happen when there is no best plan, and which prices fit it best.</li>
 </ul>
-<p>Each idea comes as a picture first and a sentence second. The
-<a href="#glossary">glossary</a> at the end gives the textbook name for every plain word
-used here.</p>
-<h2 id="ch1"><span class="num">1</span>A plan inside the walls</h2>
-<p>By the end of this page you will be able to look at one row of a linear
-program, such as 1 × t + 2 × f ≤ 32, and see an arrow, a wall at right angles
-to it, and which side of the wall is allowed.</p>
-<p>The mill makes two kinds of sheet in batches. Each batch uses lathe and press
-hours, and has a fixed value:</p>
+<p>Every idea comes as a picture first. Where the guide uses a plain word for
+something with a textbook name, the <a href="#glossary">glossary</a> at the end gives the
+name.</p>
+<h2 id="ch1"><span class="num">1</span>Plans as points</h2>
+<p>The opening tested plans one at a time, with arithmetic. To find the best plan
+among infinitely many, we need to see all of them at once. Here are the mill's
+numbers again:</p>
 <div class="overflow-x"><table>
 <thead>
 <tr>
@@ -157,45 +182,49 @@ hours, and has a fixed value:</p>
 </tbody>
 </table></div>
 <p>A plan is two numbers: t batches of 3-ply and f batches of 5-ply. So every
-plan is a point on a sheet of paper, with 3-ply across and 5-ply up.</p>
+plan is a point on a sheet of paper, with 3-ply across and 5-ply up, and the
+question &quot;can the mill carry this plan out?&quot; becomes a question about where the
+point is.</p>
 <figure class="plate"><img src="chapters/01-inside-the-walls/region.png" alt="The plane of plans with 3-ply batches t across and 5-ply batches f up. Two black lines mark where lathe and press hours run out; the region under both and above the axes is shaded blue. Three test plans: 6 batches of 3-ply and 8 of 5-ply sits inside and fits; 6 and 14 sits above the lathe line and is over the lathe hours; 14 and 9 sits above the press line and uses too many press hours." loading="lazy"></figure>
 <p>Each resource draws one straight line. Below the lathe line are the plans that
-use at most 32 lathe hours; on the line itself the lathe time runs out exactly.
-The same goes for the press. Making a negative number of batches is not
-allowed, so the two axes are walls as well. The shaded region is what is left:
-every plan the mill can actually carry out.</p>
-<p>Take 6 batches of 3-ply and 14 of 5-ply. That uses 20 press hours, all the
-press time there is, which is fine. It also needs 6 + 28 = 34 lathe hours, two
-more than the mill has. The point lies just past the lathe line, and that is
-the whole check. The rest of this page explains why the line is straight, why
-it sits where it does, and why the allowed side is the origin's side.</p>
+use at most 32 lathe hours, and on the line itself the lathe time runs out
+exactly. The press line works the same way. Batches cannot be negative, so the
+two axes fence the plans in as well. What is left, the shaded region, is every
+plan the mill can carry out. While the pictures are flat we will call its four
+edge lines <strong>walls</strong>: the lathe wall, the press wall, and the two axes.</p>
+<p>Take 6 batches of 3-ply and 14 of 5-ply. It needs 20 press hours, all there
+are, which is allowed. It also needs 6 + 28 = 34 lathe hours, two more than the
+mill has, and the point lies just past the lathe wall. Checking a plan is now a
+matter of looking. Three things about the picture still need explaining: why
+the lathe line is straight, why it sits where it does, and why the allowed side
+is the one with the origin on it. A single idea, the dot product, answers all
+three.</p>
 <h3>One row is a dot product</h3>
 <p>A plan of t batches of 3-ply and f batches of 5-ply uses 1 × t + 2 × f lathe
 hours. Put the lathe time each sheet needs per batch into an arrow a = (1, 2),
 and the plan into an arrow x = (t, f). Multiplying matching entries and adding
-is the <strong>dot product</strong>, written a·x. Every row of a linear program is one dot
-product, and its arrow is the row of numbers in front of the variables.</p>
-<p>The dot product has a second meaning, and it is the picture behind every wall.
-If θ is the angle between the two arrows, a·x = |a| |x| cos θ. The part
+is the <strong>dot product</strong>, written a·x. Every limit of this kind is one dot
+product: an arrow of numbers, one per product, dotted with the plan. We will
+call each such limit a <strong>row</strong>, since in a table of the problem that is what it
+is.</p>
+<p>The dot product also has a geometric meaning. If θ is the angle between the two arrows, a·x = |a| |x| cos θ. The part
 |x| cos θ is the length of x's <strong>shadow</strong> on a: drop a line from the tip of x
 at right angles onto the line through a, and measure from the origin to where
 it lands.</p>
 <figure class="plate"><img src="chapters/01-inside-the-walls/dot.gif" alt="A plan x of length 14 drawn from the origin swings from the 3-ply axis, through the direction of the lathe arrow a = (1, 2), up to the 5-ply axis. Its shadow on the line through a is a thick blue bar, the dashed drop from the tip of x meets that line at a right angle, and an arc marks the angle θ between x and a. Under the picture, 1 × t + 2 × f and |a| × |x| × cos θ give the same number at every moment: 14.0 on the 3-ply axis, 31.3 when x points along a, 28.0 on the 5-ply axis." loading="lazy"></figure>
-<p>Watch the two readouts under the picture.</p>
-<ul>
-<li>They agree in every frame. Multiply-and-add is the arithmetic, and
-length × length × cos θ is the same number seen as a picture.</li>
-<li>x never changes length, yet the lathe time it needs runs from 14.0 up to 31.3 and
-back down to 28.0. Its direction alone decides that.</li>
-<li>The shadow is longest, all 14 of x, when x points straight along a. Then
-θ = 0 and cos θ = 1.</li>
-</ul>
+<p>The two readouts under the picture agree in every frame, one computed by
+multiplying and adding, the other by length × length × cos θ. Meanwhile x never
+changes length, yet the lathe time it needs runs from 14.0 up to 31.3 and back
+down to 28.0, so its direction alone decides how much lathe time it uses. The
+most comes when x points straight along a: then θ = 0, cos θ = 1, and the
+whole of x, all 14 of it, is shadow.</p>
 <p>So a·x = |a| × (the shadow of x on a). Since |a| = √5 never changes, the
 lathe time a plan uses is its shadow on a, times √5.</p>
 <h3>Why the two meanings agree</h3>
 <figure class="plate"><img src="chapters/01-inside-the-walls/cosine.png" alt="The arrows a = (1, 2) and x = (6, 8) drawn from the origin, with an arc marking the angle θ between them and the third side of the triangle, from the tip of a to the tip of x, labelled x − a. A dashed drop from the tip of x meets the line through a at a right angle, at the point p = (4.4, 8.8), and the thick bar from the origin to p is the shadow of x on a, of length 22 ÷ √5 ≈ 9.8." loading="lazy"></figure>
-<p>The two meanings are one fact, and the proof is the triangle in the picture.
-Its sides are a, x, and the arrow x − a from the tip of a to the tip of x.</p>
+<p>Why should multiplying and adding have anything to do with angles? The
+triangle in the picture answers it. Its sides are a, x, and the arrow x − a
+from the tip of a to the tip of x.</p>
 <blockquote class="proof">
 <p><strong>Proof that a·x = |a| |x| cos θ.</strong> The law of cosines for this triangle says</p>
 <p>|x − a|² = |a|² + |x|² − 2 |a| |x| cos θ.</p>
@@ -212,51 +241,51 @@ length is |p| = a·x ÷ |a| = 22 ÷ √5 ≈ 9.8, and that is |x| cos θ = 10 co
 <p>With three sheet types there is still a triangle, lying in the flat sheet
 through 0, a and x, and the proof is unchanged. With fifty there is no
 protractor, so the formula is turned round to define the angle:
-cos θ = a·x ÷ (|a| |x|). That is an honest cosine only if it lies between −1
-and 1, and that is the first basic theorem this guide needs.</p>
+cos θ = a·x ÷ (|a| |x|). For that to be an honest cosine it has to lie between
+−1 and 1, and the first theorem this guide needs says it always does.</p>
 <blockquote class="proof">
 <p><strong>Theorem (Cauchy–Schwarz).</strong> For any two arrows, |a·x| ≤ |a| |x|, with equality exactly when one is a multiple of the other.</p>
 <p><strong>Proof.</strong> If a = 0 both sides are 0. Otherwise let p = s a be the foot of the drop from x, with s = a·x ÷ |a|² as above. The drop x − p is at right angles to p, so Pythagoras splits x into two perpendicular pieces:</p>
 <p>|x|² = |p|² + |x − p|² ≥ |p|² = (a·x)² ÷ |a|².</p>
 <p>Multiply by |a|² and take square roots: |a·x| ≤ |a| |x|. Equality needs |x − p| = 0, which means x = s a. ∎</p>
 </blockquote>
-<p>In words: a shadow is never longer than the arrow that casts it. Every time this
-guide turns a dot product into a distance, this is the step that does it.</p>
-<h3>A wall is every plan with the same shadow</h3>
+<p>In words: a shadow is never longer than the arrow that casts it. We will use
+it every time a dot product has to become a distance, starting in a few
+paragraphs.</p>
+<h3>A row's line is every plan with the same shadow</h3>
+<p>Now the lathe line itself. Slide it outwards, from 0 lathe hours to 40, and
+watch which plans it passes.</p>
 <figure class="plate"><img src="chapters/01-inside-the-walls/levels.gif" alt="The line through a = (1, 2) drawn from the origin. A solid line at right angles to it starts at the origin and slides outwards as the allowed lathe hours b grows from 0 to 40, leaving faint copies at 8, 16, 24, 32 and 40, evenly spaced along a. The side towards the origin is shaded and labelled a·x &lt; b, the far side a·x &gt; b. Three fixed plans report their lathe hours, 22, 32 and 40, and each is labelled more, on the line, or less as the line reaches and passes it. The line comes back to b = 32 and stays there, labelled the lathe wall." loading="lazy"></figure>
-<p>Watch the moving line and the three dots.</p>
-<ul>
-<li>The line never turns. Every line a·x = b is at right angles to a, whatever
-b is.</li>
-<li>A dot is on the line exactly when b equals the lathe time that plan uses. Before
-the line reaches it the dot uses more than b; after the line passes it, less.</li>
-<li>The faint copies are evenly spaced: each extra 8 lathe hours moves the
-line 8 ÷ √5 ≈ 3.6 further along a.</li>
-</ul>
+<p>The line never turns: whatever b is, a·x = b stays at right angles to a. A
+dot sits on the line exactly when b equals the lathe time that plan uses;
+before the line reaches it the plan uses more than b, and once the line has
+passed it, less. And the faint copies are evenly spaced, each extra 8 lathe
+hours moving the line 8 ÷ √5 ≈ 3.6 further along a.</p>
 <p>Why at right angles? Two plans on the same line use the same lathe time, so the
 move d from one to the other has a·d = 0. A dot product is zero only when
 cos θ = 0, so d is at right angles to a.</p>
-<p>That is half of the claim: moves inside the wall are at right angles to a. The
-other half is that every such move stays inside the wall, so the wall is the
-whole line and not some smaller set inside it. Take a plan y on the wall and
-any move d with a·d = 0. Then a·(y + d) = a·y + a·d = 32 + 0 = 32, so y + d is
-on the wall too. Together: the wall is exactly y plus every move at right
-angles to a. In the plane those moves are the multiples of (2, −1), a line.
+<p>So every move along the line is at right angles to a. The converse holds
+too, and it is what makes the set a whole line rather than some smaller piece
+of one. Take a plan y on the lathe wall and any move d with a·d = 0. Then
+a·(y + d) = a·y + a·d = 32 + 0 = 32, so y + d is on the wall as well. The lathe
+wall is y plus every move at right angles to a. In the plane those moves are the multiples of (2, −1), a line.
 With n sheet types, a·d = 0 is one equation in n unknowns, so its solutions
 fill a flat of n − 1 dimensions. That is a hyperplane.</p>
 <figure class="plate"><img src="chapters/01-inside-the-walls/shadow.gif" alt="The lathe wall and the arrow a = (1, 2), with a tick on the line through a at 32 ÷ √5 = 14.3. Step 1: a plan slides along the wall from all 5-ply to 19 batches of 3-ply and 6.5 of 5-ply; its shadow, the blue bar, stays exactly at the tick and the readout stays at 32 hours. Step 2: the plan steps away from the origin, the bar grows past the tick and turns amber, and the plan is labelled over the lathe hours at 42 hours. Step 3: it steps back inside, the bar shrinks below the tick, and the plan is labelled lathe time to spare." loading="lazy"></figure>
-<p>Watch the bar and the tick. While the plan stays on the wall the bar does not
-move, though the plan travels a long way. The bar moves only when the plan
-moves along a, and the lathe readout moves with it.</p>
+<p>While the plan slides along the wall the bar stays put at the tick, though
+the plan travels a long way. The bar moves only when the plan moves along a,
+and the lathe readout moves with it.</p>
 <p>So the lathe wall a·x = 32 is every plan whose shadow on a is
 32 ÷ √5 ≈ 14.3. It cuts the sheet into two halves: a·x &lt; 32 on the origin's
 side and a·x &gt; 32 on the far side. The arrow a points towards the side that
 uses more lathe time: a step s along a changes the lathe hours by
 a·(s a) = s |a|² = 5s, which is positive for every s &gt; 0.</p>
 <h3>How far a plan is from a wall</h3>
-<p>The faint copies in the moving-line animation sit 8 ÷ √5 apart, not 8, and the
-lathe wall sits 32 ÷ √5 from the origin, not 32. Hours and distances are
-different units, and |a| converts one into the other.</p>
+<p>The faint copies in the moving-line animation sat 8 ÷ √5 apart, and the lathe
+wall sits 32 ÷ √5 from the origin. Where does the √5 come from? Hours and
+distances are different units, and |a| converts one into the other. The
+cleanest way to see it is to ask how far a plan that breaks the lathe limit is
+from the nearest plan that keeps it.</p>
 <figure class="plate"><img src="chapters/01-inside-the-walls/nearest.gif" alt="The plan x = (6, 14), 2 lathe hours over, just past the lathe wall. A probe point y slides along the wall from all 5-ply towards all 3-ply, with a dashed segment from x to y and a readout of its length. The length falls to its smallest value, 2 ÷ √5 ≈ 0.89, when y reaches (5.6, 13.2), where the segment meets the wall at a right angle and points straight back along a; then it grows again. The final frame holds y at (5.6, 13.2) with a right-angle mark." loading="lazy"></figure>
 <blockquote class="proof">
 <p><strong>Theorem (distance to a wall).</strong> Let g = a·x − b be how far a plan x is over the wall a·y = b, counted in hours. The point of the wall nearest to x is x − (g ÷ |a|²) a, and the distance is |g| ÷ |a|.</p>
@@ -264,19 +293,19 @@ different units, and |a| converts one into the other.</p>
 </blockquote>
 <p>For x = (6, 14): g = 34 − 32 = 2 hours, the nearest point of the wall is
 (6, 14) − (2 ÷ 5) × (1, 2) = (5.6, 13.2), and the distance is 2 ÷ √5 ≈ 0.89.</p>
-<p>The proof says more than the formula. A step of length r changes the lathe
-hours by a·(step), which is at most |a| r by Cauchy–Schwarz, and exactly |a| r
-when the step points along a. So |a| = √5 is the most lathe time one unit of
-distance can add, and a is the direction that adds it fastest. That is why
-8 extra hours move the line 8 ÷ √5 along a, and why 32 hours put the wall
-32 ÷ √5 from the origin.</p>
-<p>The press is the same with the arrow (1, 1), and its wall sits where the shadow
-is 20 ÷ √2 ≈ 14.1. More sheet types change only the number of entries in the
-arrows. With three products, a·x = 32 is a flat plane at right angles to a;
-with any number of products it is called a <strong>hyperplane</strong>, and each side of it
-a <strong>half-space</strong>. The region of possible plans is where all the half-spaces
-overlap.</p>
-<p>The walls are flat because of two assumptions. A second batch of 5-ply uses
+<p>The proof also explains the √5. A step of length r changes the lathe hours by
+a·(step), which is at most |a| r by Cauchy–Schwarz, and exactly |a| r when the
+step points along a. So one unit of distance can add at most √5 lathe hours,
+and a is the direction that adds them fastest. Eight extra hours therefore move
+the line 8 ÷ √5 along a, and 32 hours put the wall 32 ÷ √5 from the origin.</p>
+<p>The press works the same way with the arrow (1, 1), and its wall sits where
+the shadow is 20 ÷ √2 ≈ 14.1. More sheet types change only the number of
+entries in the arrows. With three products, a·x = 32 is a flat plane at right
+angles to a, and with any number of products it is called a <strong>hyperplane</strong>,
+with a <strong>half-space</strong> on each side. The region of possible plans is where the
+allowed half-spaces of all the rows overlap. Once the pictures leave the
+flat page, these are the better names.</p>
+<p>Why are the rows straight at all? Two assumptions make them so. A second batch of 5-ply uses
 exactly as much lathe time as the first, and the hours used by the two sheet
 types simply add up. Problems with those two properties are called <strong>linear
 programs</strong>. If later 5-ply batches needed less lathe time than earlier ones,
@@ -288,21 +317,22 @@ stood up: &quot;But we all know the world is nonlinear.&quot; John von Neumann a
 on Dantzig's behalf. The speaker had called his talk linear programming and
 carefully stated his axioms. &quot;If you have an application that satisfies the
 axioms, well use it. If it does not, then don't.&quot; The two assumptions above
-are those axioms. Our mill satisfies them by construction. A real one satisfies
-them roughly, and much of the craft is knowing when roughly is enough.</p>
+are those axioms. Our mill satisfies them by construction. A real mill
+satisfies them only roughly, and much of the craft of using linear programs is
+knowing when roughly is enough.</p>
 <h3>Two facts about the whole region</h3>
-<p>Count the axes as rows too: t ≥ 0 is −t ≤ 0, with arrow (−1, 0), and f ≥ 0 is
-−f ≤ 0, with arrow (0, −1). Then the region is the set of plans x with a·x ≤ b
-for each of its four rows. A set cut out by finitely many rows like this is a
-<strong>polyhedron</strong>. Two facts about polyhedra carry the next chapter.</p>
+<p>Chapter 2 will look for the best plan in the region, and before it can, it
+needs two facts about the region as a whole. Count the axes as rows too:
+t ≥ 0 is −t ≤ 0, with arrow (−1, 0), and f ≥ 0 is −f ≤ 0, with arrow (0, −1).
+Then the region is the set of plans x with a·x ≤ b for each of its four rows. A
+set cut out by finitely many rows like this is a <strong>polyhedron</strong>.</p>
 <p><strong>Convex: the segment between two plans is made of plans.</strong></p>
 <blockquote class="proof">
 <p><strong>Proposition.</strong> If x and y are in a polyhedron, so is every point (1 − s) x + s y with 0 ≤ s ≤ 1.</p>
 <p><strong>Proof.</strong> For each row, a·((1 − s) x + s y) = (1 − s)(a·x) + s (a·y) ≤ (1 − s) b + s b = b. The step that keeps ≤ multiplies a·x ≤ b by 1 − s and a·y ≤ b by s, which is allowed because neither weight is negative. ∎</p>
 </blockquote>
-<p>For example, halfway between 6 batches of 3-ply and 8 of 5-ply, and 8 and 12,
-is the plan (7, 10). It uses 27 lathe hours and 17 press hours, so it is a
-plan, as promised.</p>
+<p>Halfway between 6 batches of 3-ply and 8 of 5-ply, and 8 and 12, is the plan
+(7, 10). It uses 27 lathe hours and 17 press hours, so the mill can make it.</p>
 <p><strong>Closed: the region includes its own edge.</strong> A plan on the lathe wall uses
 exactly 32 hours, which is allowed. The precise way to say &quot;includes its edge&quot;
 is that the outside is open: every point outside has a small disc around it
@@ -314,8 +344,8 @@ that lies entirely outside.</p>
 <p>a·(x + r d) = a·x + r (a·d) ≥ a·x − r |a| = b + ε − ε ÷ 2 = b + ε ÷ 2 &gt; b.</p>
 <p>Every point of the disc breaks the same row, so the whole disc is outside. The outside is open, which is what closed means. ∎</p>
 </blockquote>
-<p>Each piece of r is there for a reason, and the animation shows what goes wrong
-without it.</p>
+<p>Why that particular radius? The animation tries the simpler choices first, and
+each one fails.</p>
 <ul>
 <li><strong>Why divide by |a|.</strong> ε is an excess in hours, and a radius is a distance.
 A step of length r can cut the lathe hours by up to |a| r, and cuts them by
@@ -333,50 +363,49 @@ uses 34 − 1 = 33 hours.</li>
 the disc only has to keep breaking that same row. The other rows play no
 part.</li>
 </ul>
-<p>Closed, together with bounded, is what guarantees in chapter 2 that a best plan
-exists at all.</p>
+<p>A region that is closed, and also bounded, always has a best plan in it.
+That sounds obvious, and chapter 2 shows two regions where it fails before
+proving it.</p>
 <blockquote class="aside">
 <p><strong>The one thing to remember.</strong> A row a·x ≤ b measures each plan's shadow on the arrow a; the plans with shadow exactly b ÷ |a| form a wall at right angles to a, and the allowed side is the side a points away from.</p>
 </blockquote>
-<h2 id="ch2"><span class="num">2</span>The best plan sits on a corner</h2>
-<p>By the end of this page you will see why, whenever a best plan exists, a
-corner is one of them, and you will have a proof that 8 batches of 3-ply and 12 of 5-ply are best which
-checks no other corner.</p>
-<p>A batch of 5-ply is worth 5,000 roubles, more than the 3,000 roubles for
-3-ply. The obvious plan is to make as much 5-ply as possible. A batch of 5-ply
-needs 2 lathe hours, so the lathe is gone after 16 batches of 5-ply. That plan
-is worth 80,000 roubles and leaves 4 press hours unused.</p>
-<p>It is not the best plan. Swap one batch of 5-ply for two batches of 3-ply: the
-lathe time stays the same, the press time used goes up by one hour, and the
-value goes up by 1,000 roubles. Keep swapping until the press time runs out,
-and the mill reaches 8 batches of 3-ply and 12 of 5-ply, worth 84,000 roubles.</p>
+<h2 id="ch2"><span class="num">2</span>Why the best plan is a corner</h2>
+<p>In the opening, the obvious plan made only 5-ply. The lathe is gone after 16
+batches of 5-ply, and that plan is worth 80,000 roubles and leaves 4 press
+hours unused.
+Swapping one batch of 5-ply for two of 3-ply keeps the lathe time the same,
+uses one more press hour, and adds 1,000 roubles, and four swaps reach 8
+batches of 3-ply and 12 of 5-ply, worth 84,000 roubles.</p>
+<p>Both plans sit at corners of the region from chapter 1. So does the plan that
+makes nothing, and so does all 3-ply. Is that a coincidence of this mill, or
+does the best plan always sit at a corner? This chapter shows that it always
+can, and that the opening's two prices prove 8 and 12 best without comparing
+it with any other corner.</p>
 <h3>Value is a dot product too</h3>
 <p>Value is 3 × t + 5 × f, which is c·x for the value arrow c = (3, 5).
 Everything chapter 1 showed for the lathe arrow holds for c. Plans with the
 same value have the same shadow on c, so they lie on one line at right angles
 to c, and more value means a longer shadow along c.</p>
 <figure class="plate"><img src="chapters/02-best-is-a-corner/sweep.gif" alt="The mill's region with the value arrow c = (3, 5) and a dashed line at right angles to it. The line starts at 0 roubles through the origin and slides out along c, and the part of the region beyond the line, the plans with more value, is shaded darker. It pauses at 80,000 roubles with all 5-ply on the line while a dark strip of the region still lies beyond it, then moves on until the dark part shrinks to a single point, the corner with 8 batches of 3-ply and 12 of 5-ply at 84,000 roubles." loading="lazy"></figure>
-<p>Watch the dark part of the region.</p>
-<ul>
-<li>At 80,000 roubles all 5-ply is on the line, but the dark strip beyond the
-line is still part of the region. Those plans have more value, so all 5-ply
-is not best.</li>
-<li>The dark part shrinks as the line moves out, and it disappears at the last
-point the line touches. That point is the best plan.</li>
-<li>The last point is a corner. The picture suggests why: a straight line
-leaving a region with straight edges leaves at a corner or along an edge.
-A picture is not a proof, and the next three sections give one.</li>
-</ul>
+<p>When the line reaches 80,000 roubles, all 5-ply is on it, but a dark strip of
+the region still lies beyond: plans worth more, so all 5-ply cannot be best.
+The dark part shrinks as the line moves out and vanishes at the last point the
+line touches, which is the best plan, and that last point is a corner. A
+straight line leaving a region with straight edges has to leave at a corner or
+along a whole edge.</p>
+<p>That is a picture, though, and it quietly assumed two things: that there is a
+last point to stop at, and that &quot;corner&quot; means something precise. The next
+three sections deal with each.</p>
 <h3>There is a best plan</h3>
-<p>The sweep took for granted that there is a last point to stop at. Some regions
-have none.</p>
+<p>Some regions have no last point.</p>
 <figure class="plate"><img src="chapters/02-best-is-a-corner/no_best.png" alt="Two regions where no plan is best. Left: a mill with no lathe or press limit, only t ≥ 0 and f ≥ 0; lines of equal value for c = (3, 5) at 20,000, 40,000 and 60,000 roubles move out without end. Right: the mill with its press edge drawn dashed, as if using exactly 20 press hours were forbidden, and the value arrow c = (1, 1); plans worth 19,000, 19,900 and 19,990 roubles approach the missing edge, where the value would be 20,000 roubles, and none reaches it." loading="lazy"></figure>
 <p>The left region is not bounded: 3t + 5f grows without end and every plan is
 beaten by another. The right region is not closed. With value t + f, which is
 just the press hours, every plan is worth less than 20,000 roubles and plans
 come as close to 20,000 as you like, but none is worth 20,000. Chapter 1's
 proposition that every polyhedron is closed is what rules this out.</p>
-<p>The proof needs two lemmas, and one fact about the real numbers that is
+<p>So a best plan needs the region to be closed and bounded. Proving that those
+two are enough takes two lemmas and one fact about the real numbers that is
 assumed rather than proved: <strong>completeness</strong>. Every set of real numbers with
 an upper bound has a least upper bound, a number with nothing in the set above
 it and members of the set as close below it as you like. It is what keeps
@@ -405,23 +434,26 @@ trust in this guide.</p>
 |c·x − c·y| = |c·(x − y)| ≤ |c| |x − y| = √34 |x − y|, by Cauchy–Schwarz.
 Nearby plans have nearby values.</li>
 </ul>
-<p>So the mill has a best plan. Weierstrass says nothing about where it is; the
-next two sections do.</p>
+<p>So the mill has a best plan. Weierstrass says nothing about where it is. For
+that we need to say exactly what a corner is.</p>
 <h3>What a corner is</h3>
-<p>So far &quot;corner&quot; has meant a point that looks pointed. The definition that
-proofs can use:</p>
+<p>So far &quot;corner&quot; has meant a point that looks pointed. A proof needs something
+sharper, and the useful version says that a corner cannot be the middle of
+anything:</p>
 <blockquote class="proof">
 <p><strong>Definition.</strong> A <strong>corner</strong> of the region is a plan that is not the midpoint of two different plans.</p>
 </blockquote>
 <p>(4, 14) is not a corner: it is halfway between all 5-ply, (0, 16), and (8, 12),
-both plans, along the lathe wall. (8, 12) is a corner, because of its two tight
-walls. Suppose (8, 12) were the midpoint of plans x and y. Both use at most 32
+both plans, along the lathe wall. (8, 12) is a corner, because both of its resources
+are used up. Call a row <strong>tight</strong> at a plan when the plan uses all of that
+resource, so that the plan sits on the row's wall. Suppose (8, 12) were the midpoint of plans x and y. Both use at most 32
 lathe hours and their average uses exactly 32, so both use exactly 32. The same
 goes for the press: both use exactly 20. But t + 2f = 32 and t + f = 20 have
 only one solution, (8, 12) itself, so x = y = (8, 12).</p>
-<p>That argument works at any plan where two walls with non-parallel arrows are
-tight: the two equations pin the plan down, so it cannot be the middle of
-anything. The next proof needs the other direction.</p>
+<p>The same argument works at any plan where two rows with non-parallel arrows
+are tight: the two equations pin the plan down, so it cannot be the middle of
+anything. The next proof needs the other direction: if a plan is not a corner,
+there is room to move.</p>
 <blockquote class="proof">
 <p><strong>Lemma.</strong> If a plan x is not a corner, some move d ≠ 0 keeps every wall that is tight at x tight: a·d = 0 for each such row.</p>
 <p><strong>Proof.</strong> x is the midpoint of two different plans, x + d and x − d, so d ≠ 0. For a row tight at x, a·x = b, so a·(x + d) ≤ b and a·(x − d) ≤ b say a·d ≤ 0 and −a·d ≤ 0. So a·d = 0. ∎</p>
@@ -439,9 +471,10 @@ anything. The next proof needs the other direction.</p>
 hours to spare at x* is σ ÷ |a| from its wall, by the distance theorem, and the
 step s d covers a distance s |d|. So any s up to σ ÷ (|a| |d|) is safe for that
 row. That is the closedness proof run the other way, inside instead of outside.</p>
-<p>Weierstrass gave the mill a best plan, and this theorem puts one at a corner.</p>
+<p>Weierstrass gave the mill a best plan, and this theorem puts one at a corner.
+So we only have to look at corners. How many are there?</p>
 <h3>Finding the corners</h3>
-<p>A corner has two tight walls with non-parallel arrows, so every corner is a
+<p>A corner has two tight rows with non-parallel arrows, so every corner is a
 crossing point of two of the four walls: lathe, press, t = 0 and f = 0. No two
 of their arrows are parallel, so each of the 4 × 3 ÷ 2 = 6 pairs crosses
 exactly once. Not every crossing is a plan.</p>
@@ -547,39 +580,37 @@ of them is best:</p>
 </tbody>
 </table></div>
 <p>So the question &quot;which of infinitely many plans is best?&quot; becomes &quot;which of
-four corners is best?&quot;. The count grows fast. With 50 sheet types and 100 walls, a
-crossing point is a choice of 50 walls out of 100, and there are up to
+four corners is best?&quot;. The count grows fast. With 50 sheet types and 100 rows, a
+crossing point is a choice of 50 rows out of 100, and there are up to
 C(100, 50) ≈ 1.01 × 10²⁹ of them to try. That is what the simplex method in
 chapter 14 is for.</p>
-<p>How large is too large showed up early. In the autumn of 1947 Jack Laderman at
+<p>Even small problems were already too large in practice. In the autumn of 1947 Jack Laderman at
 the National Bureau of Standards tried the new method on George Stigler's diet
 problem: the cheapest mix of 77 foods that meets nine nutritional needs. Nine
 clerks with hand-operated desk calculators took about 120 working days between
 them. The answer, $39.69 a year at 1939 prices, beat Stigler's own careful
 guess by 24 cents.</p>
 <h3>A proof that checks no other corner</h3>
-<p>At 8 batches of 3-ply and 12 of 5-ply the lathe and press hours are both used
-up. Take any other plan x and the move d = x − (8, 12) that gets there. The
+<p>The opening proved 84,000 best with two prices, 2,000 roubles a lathe hour and
+1,000 a press hour. Drawn as a picture, the
+same proof shows where the prices come from. At 8 batches of 3-ply and 12 of 5-ply the lathe and press
+hours are both used up. Take any other plan x and the move d = x − (8, 12) that gets there. The
 move cannot use extra lathe time, since there is none, so (1, 2)·d ≤ 0; for
 the same reason (1, 1)·d ≤ 0. The question is what that says about the value.</p>
 <figure class="plate"><img src="chapters/02-best-is-a-corner/why_best.gif" alt="A close-up of the corner with 8 batches of 3-ply and 12 of 5-ply, where the lathe and press walls cross. Step 1 grows the arrow 2 × (1, 2) from the corner; step 2 adds 1 × (1, 1) from its tip; step 3 shows the value arrow c = (3, 5) ending at exactly the same point. Step 4 swings a move d through every direction that stays in the region, from along the lathe wall to along the press wall, while the readout gives the extra lathe hours (1, 2)·d, the extra press hours (1, 1)·d, and the extra value 2 × lathe + 1 × press, which never rises above zero." loading="lazy"></figure>
 <p>Steps 1 to 3 show that c = 2 × (1, 2) + 1 × (1, 1). So for any move d,
-c·d = 2 × ((1, 2)·d) + 1 × ((1, 1)·d). Watch the readout in step 4.</p>
-<ul>
-<li>The extra lathe and press hours are never positive. Every move that stays
-in the region uses less of at least one and more of neither.</li>
-<li>The extra value comes from those two numbers alone: twice the extra lathe
-hours plus the extra press hour.</li>
-<li>Along the lathe wall the lathe change is 0 and the value change equals the
-press change. Along the press wall it is the other way round, with the lathe
-change counted twice.</li>
-</ul>
-<p>Two times something no bigger than zero, plus one times something no bigger
-than zero, cannot be positive, so no plan has more value than 84,000 roubles.
-This works because both multipliers, 2 and 1, are positive: in the picture,
-c points between the two walls' arrows. Those two numbers come back in
-chapter 6: 2,000 roubles per lathe hour and 1,000 per press hour.</p>
-<p>Why positive matters shows at all 5-ply, (0, 16). The tight walls there are the
+c·d = 2 × ((1, 2)·d) + 1 × ((1, 1)·d): the extra value of a move is twice its
+extra lathe hours plus its extra press hours. In step 4, the extra lathe and
+press hours are never positive, since no move that stays in the region can use
+more of a resource that is already used up. Two times something no bigger than
+zero, plus one times something no bigger than zero, cannot be positive, so no
+plan has more value than 84,000 roubles.</p>
+<p>The multipliers 2 and 1 are the opening's prices, in thousands of roubles per
+hour. The value arrow c splits into the two tight rows' arrows, and the weights
+of the split are the prices. Chapter 6 picks them up again from the buyer's side.</p>
+<p>The argument needs both multipliers to be positive, which in the picture means
+c points between the two tight rows' arrows. All 5-ply, (0, 16), shows what
+happens otherwise. The tight walls there are the
 lathe, arrow (1, 2), and the axis t = 0, arrow (−1, 0). The value arrow still
 splits along them, c = (3, 5) = 2.5 × (1, 2) − 0.5 × (−1, 0), but one
 multiplier is negative. A move that stays in the region makes (−1, 0)·d ≤ 0,
@@ -587,21 +618,22 @@ and −0.5 times a negative number is positive, so the argument fails. It fails
 for a real reason. The move d = (2, −1), two batches of 3-ply for one of 5-ply,
 changes the lathe hours by 0 and (−1, 0)·d by −2, and gains
 2.5 × 0 − 0.5 × (−2) = 1, that is 1,000 roubles. That is the swap from the
-start of this chapter. A negative multiplier marks the wall to step away from,
-and t = 0 is the wall the simplex walk in chapter 0 left on its second step.</p>
-<p>This is the move Kantorovich made in 1938. He did not line the Trust's best
-plan up against the others. He found one multiplier per resource that made
-every alternative visibly worse, and he called them resolving multipliers. The
-simplex walk of chapter 0 produces the same two numbers at its last corner, as
-chapter 14 will show.</p>
+start of this chapter. A negative multiplier marks the row to step away from, and
+t = 0 is the one the simplex walk in chapter 0 left on its second step. That is
+how the walk decides where to go next, and chapter 14 builds it from exactly
+this test.</p>
+<p>This was Kantorovich's move in 1938. He did not line the Trust's best plan up
+against the others. He found one multiplier per resource that made every
+alternative visibly worse.</p>
 <h3>Turn the arrow and the corner moves</h3>
 <figure class="plate"><img src="chapters/02-best-is-a-corner/turns.png" alt="Four copies of the mill's region, each with a different value arrow c and the line of equal value through its best plan. c = (1, 3): the best plan is all 5-ply, 48,000 roubles. c = (3, 5): 8 batches of 3-ply and 12 of 5-ply, 84,000 roubles. c = (1, 1): the line lies flat along the press wall and the whole edge from 8 batches of 3-ply and 12 of 5-ply to all 3-ply ties at 20,000 roubles. c = (3, 1): all 3-ply, 60,000 roubles." loading="lazy"></figure>
-<p>Read the panels left to right, top to bottom: c turns from steep to flat, and
-the best corner moves the same way, from all 5-ply to all 3-ply. In between,
-c = (1, 1) is the press wall's own arrow, so the line of equal value lies flat
-against the press wall and the whole edge ties. The best plans then fill an
-edge, but its two ends are still corners, so checking corners still finds the
-best value.</p>
+<p>What if 5-ply were worth much more, or much less? Before reading the panels,
+guess where the best plan goes. Left to right, top to bottom, c turns from
+steep to flat, and the best corner moves the same way, from all 5-ply to all
+3-ply. In between, c = (1, 1) is the press wall's own arrow, so the line of
+equal value lies flat against the press wall and the whole edge ties. The best
+plans then fill an edge, but its two ends are still corners, so checking
+corners still finds the best value.</p>
 <p><a href="sandbox/02.html">Change what each sheet is worth →</a></p>
 <blockquote class="aside">
 <p><strong>The one thing to remember.</strong> The best plan is the point of the region that reaches furthest along the value arrow c; when a best plan exists, one of the corners is best.</p>
@@ -2938,7 +2970,7 @@ that idea at full size.</p>
 <p>Kantorovich's resolving multipliers run through all three: the prices that
 prove a plan is best are also what the faster methods compute, what the
 integer methods bound with, and what decides which column enters next.</p>
-<h2>Glossary</h2>
+<h2 id="glossary">Glossary</h2>
 <div class="overflow-x"><table>
 <thead>
 <tr>

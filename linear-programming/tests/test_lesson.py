@@ -112,8 +112,8 @@ def test_every_chapter_reference_names_registered_chapters():
 
 def test_chapter_zero_roadmap_covers_every_chapter_without_gaps():
     roadmap = TEXT.split(
-        "Getting there takes a few ideas, and each chapter adds one:", 1
-    )[1].split("\n\nEach idea comes", 1)[0]
+        "The guide builds up to it one idea per chapter:", 1
+    )[1].split("\n\nEvery idea comes", 1)[0]
     maximum = max(chapter.number for chapter in build.CHAPTERS)
     covered = []
     for reference in ROADMAP_CHAPTER.finditer(roadmap):
@@ -215,3 +215,26 @@ def test_the_turned_arrow_gallery_is_quoted_as_computed():
         assert f"c = ({c[0]}, {c[1]})" in alt and f.money(top) in alt
         if len(best) == 1:
             assert f"c = ({c[0]}, {c[1]}): {'the best plan is ' if c == (1, 3) else ''}{names[best[0]]}" in alt
+
+
+def test_the_opening_arithmetic_is_the_computed_mill():
+    from fractions import Fraction
+    lathe, press = f.PRICES
+    assert (lathe, press) == (2, 1)
+    (t_lathe, t_press), (v_lathe, v_press) = f.USE["3-ply"], f.USE["5-ply"]
+    # one swap: a batch of 5-ply out, two of 3-ply in
+    assert 2 * t_lathe == v_lathe and 2 * f.VALUE[0] == 6 and f.VALUE[1] == 5
+    assert "6,000 roubles in place of 5,000" in FLAT
+    swaps = f.ALL_FIVE_IDLE_PRESS / (2 * t_press - v_press)
+    assert swaps == 4 and (f.ALL_FIVE[0] + 2 * swaps, f.ALL_FIVE[1] - swaps) == f.BEST
+    assert "Four such swaps use up the press" in FLAT
+    # each grade sells for exactly the hours it uses at the prices
+    assert lathe * t_lathe + press * t_press == f.VALUE[0]
+    assert lathe * v_lathe + press * v_press == f.VALUE[1]
+    assert (f"{lathe * t_lathe},000 + {press * t_press},000 = {f.VALUE[0]},000 "
+            f"roubles' worth of time") in FLAT
+    assert f"{lathe * v_lathe},000 + {press * v_press},000 = {f.VALUE[1]},000" in FLAT
+    bill = f.STOCK[0] * lathe + f.STOCK[1] * press
+    assert bill == f.BEST_VALUE == Fraction(84)
+    assert (f"{f.STOCK[0]} × {lathe},000 + {f.STOCK[1]} × {press},000 = "
+            f"{f.money(bill)}") in FLAT

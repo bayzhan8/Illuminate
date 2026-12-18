@@ -134,13 +134,13 @@ draw();
 TOPIC = Topic(
     slug="linear-programming",
     root=ROOT,
-    title="Corners, walls and prices: linear programming",
+    title="Plans and prices: linear programming",
     blurb=("Linear programming from Kantorovich's plywood mill, following Tovey's Linear "
            "Optimization and Duality, with every number checked by code."),
     chapters=CHAPTERS,
     sandboxes=SANDBOXES,
     maths=MATHS,
-    heading="# Corners, walls and prices",
+    heading="# Plans and prices",
 )
 
 if __name__ == "__main__":

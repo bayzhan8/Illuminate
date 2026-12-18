@@ -1,6 +1,6 @@
 # Linear programming
 
-*Corners, walls and prices.*
+*Plans and prices.*
 
 Linear programming from Kantorovich's 1938 plywood mill, following Craig
 Tovey's *Linear Optimization and Duality*, chapters 1–8.
@@ -12,8 +12,8 @@ Written for a reader with no background. 21 chapters, 0–20.
 | | | |
 |---|---|---|
 | 0 | [What this is](https://bayzhan8.github.io/Illuminate/linear-programming/#ch0) | the simplex walk, as a promise |
-| 1 | [A plan inside the walls](https://bayzhan8.github.io/Illuminate/linear-programming/#ch1) | plans are points, resources are walls |
-| 2 | [The best plan sits on a corner](https://bayzhan8.github.io/Illuminate/linear-programming/#ch2) | all 5-ply is worth 80,000 roubles; the corner is worth 84,000 roubles |
+| 1 | [Plans as points](https://bayzhan8.github.io/Illuminate/linear-programming/#ch1) | plans are points, resources are walls |
+| 2 | [Why the best plan is a corner](https://bayzhan8.github.io/Illuminate/linear-programming/#ch2) | all 5-ply is worth 80,000 roubles; the corner is worth 84,000 roubles |
 
 Every number is computed in exact fractions by `src/linprog/`. Tests check the
 maths two independent ways (simplex vs corner enumeration, prices vs the dual
