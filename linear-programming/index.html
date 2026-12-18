@@ -70,14 +70,15 @@ officials attacked the work soon after it appeared; Anatoly Vershik, who
 studied under him, wrote that it threatened to bury its author &quot;in the most
 direct sense&quot;.</p>
 <p>Our mill is smaller than his. It makes two kinds of sheet, 3-ply and 5-ply,
-from 32 hours of lathe time and 20 hours of press time. The figures are ours,
-chosen so the arithmetic fits in your head; the question is his. Give it
-thousands of rows instead of two and it is an airline's crew schedule or a
+from 32 hours of lathe time and 20 hours of press time. The numbers are taken
+from section 6.2.1 of Craig Tovey's <em>Linear Optimization and Duality</em>,
+chosen so the arithmetic fits in your head; the question is Kantorovich's. Give
+it thousands of rows instead of two and it is an airline's crew schedule or a
 refinery's daily blend.</p>
-<p>This guide follows the first eight chapters of Craig Tovey's <em>Linear
-Optimization and Duality</em>, with that one mill almost the whole way through.
-Every number on the page is computed in exact fractions by the code beside it,
-and a test fails if the prose and the code disagree.</p>
+<p>The guide follows the first eight chapters of Tovey's book, with that one
+mill almost the whole way through. Every number on the page is computed in exact
+fractions by the code beside it, and a test fails if the prose and the code
+disagree.</p>
 <h2 id="ch0"><span class="num">0</span>What this is</h2>
 <figure class="plate"><img src="chapters/00-what-this-is/walk.gif" alt="The mill's possible plans drawn as a shaded four-sided region. A dot starts at the corner where nothing is made. Step 1 moves it up the 5-ply axis until the lathe time runs out at 16 batches of 5-ply, 80,000 roubles; step 2 moves it along the lathe wall to 8 batches of 3-ply and 12 of 5-ply, 84,000 roubles, where it stops. A log records each corner reached and the value gained, and the readout shows the lathe and press hours used at every moment." loading="lazy"></figure>
 <p>That walk is the simplex method. George Dantzig devised it in 1947 while
@@ -3226,8 +3227,10 @@ integer methods bound with, and what decides which column enters next.</p>
 </table></div>
 <h2>Further reading</h2>
 <p>Craig A. Tovey, <em>Linear Optimization and Duality: A Modern Exposition</em>, CRC
-Press, 2021. Its chapters 1 to 8 cover the ground of this guide, with more
-examples and exercises.</p>
+Press, 2021. This guide follows its chapters 1 to 8 and adapts its section 6.2.1
+example as the running mill, along with the formulation advice and
+absolute-value counterexample in chapter 3 and the historical note from section
+5.5. The book covers the same ground with more examples and exercises.</p>
 <p>Vašek Chvátal, <em>Linear Programming</em>, Freeman, 1983. The cycling example of
 chapter 15 is his, and his dictionaries are the ones used here.</p>
 <p>Alexander Schrijver, <em>Theory of Linear and Integer Programming</em>, Wiley, 1986.
