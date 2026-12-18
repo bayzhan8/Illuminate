@@ -284,7 +284,7 @@ def test_zero_rhs_has_the_zero_plan_as_a_primal_dual_optimum():
 
 def test_chapter_19_prose_figure_and_frame_anchors():
     prose = (TOPIC / "lesson.md").read_text()
-    asset = "chapters/19-primal-dual/hungarian.gif"
+    asset = "chapters/27-primal-dual/hungarian.gif"
     for phrase in (
         "u = (2, 3, 4), v = (0, 0, 0)",
         "The bound is 9.",

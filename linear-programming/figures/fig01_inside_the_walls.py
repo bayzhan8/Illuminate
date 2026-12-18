@@ -8,7 +8,7 @@ from illuminate.draw import PLAN, PRICE, chapter_dir, figure, save, tag
 from linprog import mill as f
 from scene import draw_axes, draw_region, draw_wall, heading, mark
 
-OUT = chapter_dir("01-inside-the-walls")
+OUT = chapter_dir("03-every-limit-at-once")
 TESTS = [(6, 8), (6, 14), (14, 9)]
 
 

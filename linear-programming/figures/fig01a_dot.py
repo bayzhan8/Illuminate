@@ -16,7 +16,7 @@ from linprog import mill as f
 from scene import (Stages, arrow, claim, direction_line, dot, draw_axes, foot, norm,
                    right_angle, unit)
 
-OUT = chapter_dir("01-inside-the-walls")
+OUT = chapter_dir("05-the-dot-product")
 plt.rcParams["font.family"] = [plt.rcParams["font.family"][0], "DejaVu Sans Mono"]   # Plex Mono has no θ
 A = tuple(float(v) for v in f.MILL.A[0])
 NA = norm(A)

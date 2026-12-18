@@ -324,7 +324,7 @@ def test_chapter_16_prose_numbers_and_figure_file():
         "bill is 32·1 + 50·1 = 82",
         "At the glue pivot, s₂ entered at 2 > 0.",
         "Here it was −1 · 2 = −2, from 84 to 82.",
-        "chapters/16-dual-simplex/repair.gif",
+        "chapters/24-dual-simplex/repair.gif",
     ):
         assert phrase in flat
-    assert (ROOT / "chapters/16-dual-simplex/repair.gif").is_file()
+    assert (ROOT / "chapters/24-dual-simplex/repair.gif").is_file()

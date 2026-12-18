@@ -8,7 +8,7 @@ from illuminate.draw import (HAIRLINE, PLAN, PLAN_FILL, PRICE, SURFACE, TEXT,
                              TEXT_DIM, WARN, animate, chapter_dir, figure)
 from linprog.primal_dual import hungarian
 
-OUT = chapter_dir("19-primal-dual")
+OUT = chapter_dir("27-primal-dual")
 ORDERS = ("birch", "pine", "alder")
 COSTS = (
     (Q(4), Q(2), Q(5)),

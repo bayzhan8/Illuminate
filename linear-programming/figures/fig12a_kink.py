@@ -7,7 +7,7 @@ from illuminate.draw import (PRICE, SURFACE, TEXT, TEXT_DIM, chapter_dir,
                              figure, save, style)
 from linprog.lp import LP, best_by_enumeration
 
-OUT = chapter_dir("12-degeneracy")
+OUT = chapter_dir("20-degeneracy")
 OBJECTIVE = (Q(3), Q(5))
 LATHE_ROW = (Q(1), Q(2))
 PRESS_ROW = (Q(1), Q(1))

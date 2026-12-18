@@ -17,7 +17,7 @@ else:
     from fig12a_kink import (GLUE_ROW, LATHE_ROW, OBJECTIVE, PRESS_ROW,
                              chapter_lp, format_number)
 
-OUT = chapter_dir("12-degeneracy")
+OUT = chapter_dir("20-degeneracy")
 TITLE = "A perturbation splits the corner"
 HOLD_FRAMES = 24
 MOVE_FRAMES = 24

@@ -18,7 +18,7 @@ try:
 except ImportError:
     from scene import Stages
 
-OUT = Path(__file__).resolve().parents[1] / "chapters/09-shadows"
+OUT = Path(__file__).resolve().parents[1] / "chapters/17-shadows"
 TITLE = "A whole fibre casts one point"
 VALUE = tuple(mill.MILL.c)
 WALL_T = max(point[0] for point in vertices(mill.MILL)) + Q(3)

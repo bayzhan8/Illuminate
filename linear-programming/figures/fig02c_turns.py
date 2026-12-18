@@ -10,7 +10,7 @@ if __package__:
 else:
     from scene import arrow, draw_axes, draw_region, iso_value, mark, roubles, unit
 
-OUT = chapter_dir("02-best-is-a-corner")
+OUT = chapter_dir("10-two-prices")
 GALLERY = [(1, 3), (3, 5), (1, 1), (3, 1)]
 NAMES = {(0, 16): "all 5-ply", (8, 12): "8 3-ply, 12 5-ply",
          (20, 0): "all 3-ply", (0, 0): "nothing made"}

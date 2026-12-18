@@ -9,7 +9,7 @@ from illuminate.draw import PLAN, TEXT, TEXT_DIM, chapter_dir, figure, margin_no
 from linprog import mill as f
 from scene import arrow, claim, draw_axes, right_angle, unit
 
-OUT = chapter_dir("01-inside-the-walls")
+OUT = chapter_dir("05-the-dot-product")
 A = f.MILL.A[0]
 X = (Fraction(6), Fraction(8))
 AX = sum((u * v for u, v in zip(A, X)), Fraction(0))

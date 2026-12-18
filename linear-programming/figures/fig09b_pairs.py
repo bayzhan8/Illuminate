@@ -16,7 +16,7 @@ except ImportError:
                                V_FIXED, fibre_bounds, mark_tracked_point)
     from scene import Stages
 
-OUT = Path(__file__).resolve().parents[1] / "chapters/09-shadows"
+OUT = Path(__file__).resolve().parents[1] / "chapters/17-shadows"
 VALUE = tuple(mill.MILL.c)
 
 

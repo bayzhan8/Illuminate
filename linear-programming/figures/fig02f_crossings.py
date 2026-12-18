@@ -10,7 +10,7 @@ from linprog import mill as f
 from linprog.lp import solve_square
 from scene import claim, ordered
 
-OUT = chapter_dir("02-best-is-a-corner")
+OUT = chapter_dir("09-best-is-a-corner")
 ROWS = [
     ("lathe", f.MILL.A[0], f.MILL.b[0]),
     ("press", f.MILL.A[1], f.MILL.b[1]),

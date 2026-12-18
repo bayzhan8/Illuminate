@@ -326,7 +326,7 @@ def test_one_hundred_random_systems_preserve_certificates_and_feasibility():
 
 def test_prose_numbers_and_figure_paths_match_computations():
     lesson = (TOPIC / "lesson.md").read_text()
-    chapter = lesson.split("## 9 · Shadows: eliminating a variable", 1)[1]
+    chapter = lesson.split("## 17 · Shadows: eliminating a variable", 1)[1]
     chapter = re.split(r"\n## [^\n]+", chapter, maxsplit=1)[0]
     flat = re.sub(r"\s+", " ", chapter)
 
@@ -412,6 +412,6 @@ def test_prose_numbers_and_figure_paths_match_computations():
     assert "−1 ≤ x₁ ≤ 1" in flat
 
     for filename in ("shadow.gif", "pairs.gif"):
-        relative = f"chapters/09-shadows/{filename}"
+        relative = f"chapters/17-shadows/{filename}"
         assert relative in lesson
         assert (TOPIC / relative).is_file()

@@ -16,7 +16,7 @@ else:
                                     offer_line_table, slope, stock_lp, value_knots)
     from scene import Stages, draw_axes, draw_region, line_where
 
-OUT = chapter_dir("07-one-more")
+OUT = chapter_dir("15-one-more")
 START = Fraction(16)
 END = Fraction(44)
 FIRST_BEND = f.MILL.b[1]

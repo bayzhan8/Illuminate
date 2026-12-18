@@ -320,7 +320,7 @@ def test_sensitivity_figure_anchors_prose_and_generated_asset():
                  for index in ranges.HOLD_INDICES) == (0, 2)
     assert all(ranges.subtitle_for_frame(index).strip()
                for index in range(ranges.TOTAL_FRAMES))
-    assert (ROOT / "chapters/17-sensitivity/ranges.gif").is_file()
+    assert (ROOT / "chapters/25-sensitivity/ranges.gif").is_file()
 
     prose = (ROOT / "lesson.md").read_text()
     flat = " ".join(prose.split())
@@ -345,6 +345,6 @@ def test_sensitivity_figure_anchors_prose_and_generated_asset():
         "3/2 + 2 = 7/2 ≥ 3",
         "32·3/2 + 20·2 = 88",
         "worth adding exactly when its value is above 6",
-        "chapters/17-sensitivity/ranges.gif",
+        "chapters/25-sensitivity/ranges.gif",
     ):
         assert phrase in flat

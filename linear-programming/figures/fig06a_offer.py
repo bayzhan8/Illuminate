@@ -13,7 +13,7 @@ else:
     from fig06b_sandwich import BEST_OFFER, fair_offer_corners, stock_checks
     from scene import clip, draw_axes, draw_region, fill, line_where
 
-OUT = chapter_dir("06-buying-the-hours")
+OUT = chapter_dir("14-buying-the-hours")
 MILL = f.MILL
 PRODUCT_ROWS = tuple(zip(*MILL.A))
 FAIR_CORNERS = fair_offer_corners()

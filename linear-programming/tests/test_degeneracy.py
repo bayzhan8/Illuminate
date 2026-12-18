@@ -222,8 +222,8 @@ def test_chapter_twelve_prose_numbers_and_figure_files():
     assert "two corners (4, 14) worth 82 and (10, 10) worth 80" in flat
 
     images = (
-        "chapters/12-degeneracy/kink.png",
-        "chapters/12-degeneracy/glue.gif",
+        "chapters/20-degeneracy/kink.png",
+        "chapters/20-degeneracy/glue.gif",
     )
     for relative in images:
         assert relative in text

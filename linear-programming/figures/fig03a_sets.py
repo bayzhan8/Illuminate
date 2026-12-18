@@ -5,7 +5,7 @@ from illuminate.draw import (PLAN, PLAN_FILL, SURFACE, TEXT_DIM, WARN, animate, 
 from linprog import mill as f
 from scene import WINDOW, WINDOW_POLY, Stages, claim, clip, draw_axes, draw_region, fill
 
-OUT = chapter_dir("03-writing-it-down")
+OUT = chapter_dir("11-writing-it-down")
 LATHE = f.MILL.A[0]
 PRESS = f.MILL.A[1]
 LATHE_HOURS = float(f.MILL.b[0])

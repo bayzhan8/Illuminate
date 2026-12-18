@@ -17,30 +17,38 @@ from illuminate.site import (Chapter, Sandbox, Topic, chapter_markdown,  # noqa:
 ROOT = Path(__file__).resolve().parent
 
 CHAPTERS = [
-    Chapter(0, "00-what-this-is", "What this is"),
-    Chapter(1, "01-inside-the-walls", "A plan inside the walls"),
-    Chapter(2, "02-best-is-a-corner", "The best plan sits on a corner"),
-    Chapter(3, "03-writing-it-down", "Writing a problem down"),
-    Chapter(4, "04-more-rows", "More rows from words"),
-    Chapter(5, "05-yes-or-no", "Yes-or-no decisions"),
-    Chapter(6, "06-buying-the-hours", "Someone buying the hours"),
-    Chapter(7, "07-one-more", "What one more is worth"),
-    Chapter(8, "08-separation", "A wall between a point and a shape"),
-    Chapter(9, "09-shadows", "Shadows: eliminating a variable"),
-    Chapter(10, "10-plan-or-proof", "Either a plan or a proof"),
-    Chapter(11, "11-corners-by-algebra", "Corners by algebra"),
-    Chapter(12, "12-degeneracy", "Too many walls at one corner"),
-    Chapter(13, "13-corners-and-escape", "Corners and escape routes"),
-    Chapter(14, "14-simplex", "Walking the edges: the simplex method"),
-    Chapter(15, "15-cycling", "Walking in circles, and the rule that stops it"),
-    Chapter(16, "16-dual-simplex",
+    Chapter(0, "00-what-this-is", "A week at the factory"),
+    Chapter(1, "01-a-plan-is-a-point", "A plan is a point"),
+    Chapter(2, "02-a-limit-is-an-inequality", "A limit is an inequality"),
+    Chapter(3, "03-every-limit-at-once", "Every limit at once"),
+    Chapter(4, "04-value-has-a-direction", "Value has a direction"),
+    Chapter(5, "05-the-dot-product", "The dot product"),
+    Chapter(6, "06-one-shadow-one-line", "A line at right angles to its arrow"),
+    Chapter(7, "07-how-far-from-a-limit", "How far from a limit"),
+    Chapter(8, "08-is-there-a-best-plan", "Is there always a best plan?"),
+    Chapter(9, "09-best-is-a-corner", "Why the best plan is a corner"),
+    Chapter(10, "10-two-prices", "Two prices that prove it"),
+    Chapter(11, "11-writing-it-down", "Writing a problem down"),
+    Chapter(12, "12-more-rows", "More rows from words"),
+    Chapter(13, "13-yes-or-no", "Yes-or-no decisions"),
+    Chapter(14, "14-buying-the-hours", "Someone buying the hours"),
+    Chapter(15, "15-one-more", "What one more is worth"),
+    Chapter(16, "16-separation", "A wall between a point and a shape"),
+    Chapter(17, "17-shadows", "Shadows: eliminating a variable"),
+    Chapter(18, "18-plan-or-proof", "Either a plan or a proof"),
+    Chapter(19, "19-corners-by-algebra", "Corners by algebra"),
+    Chapter(20, "20-degeneracy", "Too many walls at one corner"),
+    Chapter(21, "21-corners-and-escape", "Corners and escape routes"),
+    Chapter(22, "22-simplex", "Walking the edges: the simplex method"),
+    Chapter(23, "23-cycling", "Walking in circles, and the rule that stops it"),
+    Chapter(24, "24-dual-simplex",
             "Repairing a plan from the price side: the dual simplex"),
-    Chapter(17, "17-sensitivity",
+    Chapter(25, "25-sensitivity",
             "Reading the last dictionary: sensitivity"),
-    Chapter(18, "18-bounds", "Ceilings without rows: bounded variables"),
-    Chapter(19, "19-primal-dual",
+    Chapter(26, "26-bounds", "Ceilings without rows: bounded variables"),
+    Chapter(27, "27-primal-dual",
             "Prices first, then plans: the primal–dual method"),
-    Chapter(20, "20-strict",
+    Chapter(28, "28-strict",
             "Four outcomes, and the strictest kind of fit"),
 ]
 
@@ -89,7 +97,7 @@ function money(thousands) {
 """
 
 SANDBOXES = [
-    Sandbox(2, "Change what each sheet is worth",
+    Sandbox(10, "Change what each sheet is worth",
      "The mill, with the value of each batch under your control. The dashed "
      "line is every plan with the same value as the best one.",
      "Start 5-ply at 5,000 roubles per batch and lower it slowly. Nothing "
@@ -134,13 +142,13 @@ draw();
 TOPIC = Topic(
     slug="linear-programming",
     root=ROOT,
-    title="Corners, walls and prices: linear programming",
+    title="Plans and prices: linear programming",
     blurb=("Linear programming from Kantorovich's plywood mill, following Tovey's Linear "
            "Optimization and Duality, with every number checked by code."),
     chapters=CHAPTERS,
     sandboxes=SANDBOXES,
     maths=MATHS,
-    heading="# Corners, walls and prices",
+    heading="# Plans and prices",
 )
 
 if __name__ == "__main__":

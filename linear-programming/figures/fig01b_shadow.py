@@ -9,7 +9,7 @@ from linprog import mill as f
 from scene import (Stages, arrow, claim, direction_line, dot, draw_axes, draw_wall, foot, mark,
                    norm, right_angle, unit)
 
-OUT = chapter_dir("01-inside-the-walls")
+OUT = chapter_dir("06-one-shadow-one-line")
 A = tuple(float(v) for v in f.MILL.A[0])
 NA = norm(A)
 U = unit(A)

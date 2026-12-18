@@ -364,6 +364,6 @@ def test_chapter_seven_numbers_and_figure_paths_match_the_computation():
 
     referenced = {path for _, path in IMAGE.findall(TEXT)}
     for name in ("lathe_slide.gif", "value_curves.png"):
-        relative = f"chapters/07-one-more/{name}"
+        relative = f"chapters/15-one-more/{name}"
         assert relative in referenced
         assert (ROOT / relative).is_file()

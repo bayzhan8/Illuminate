@@ -112,8 +112,8 @@ def test_every_chapter_reference_names_registered_chapters():
 
 def test_chapter_zero_roadmap_covers_every_chapter_without_gaps():
     roadmap = TEXT.split(
-        "Getting there takes a few ideas, and each chapter adds one:", 1
-    )[1].split("\n\nEach idea comes", 1)[0]
+        "The guide builds\neverything one idea per chapter:", 1
+    )[1].split("\n\nEvery idea comes", 1)[0]
     maximum = max(chapter.number for chapter in build.CHAPTERS)
     covered = []
     for reference in ROADMAP_CHAPTER.finditer(roadmap):
@@ -215,3 +215,52 @@ def test_the_turned_arrow_gallery_is_quoted_as_computed():
         assert f"c = ({c[0]}, {c[1]})" in alt and f.money(top) in alt
         if len(best) == 1:
             assert f"c = ({c[0]}, {c[1]}): {'the best plan is ' if c == (1, 3) else ''}{names[best[0]]}" in alt
+
+
+def test_the_opening_arithmetic_is_the_computed_mill():
+    from fractions import Fraction
+    lathe, press = f.PRICES
+    assert (lathe, press) == (2, 1)
+    (t_lathe, t_press), (v_lathe, v_press) = f.USE["3-ply"], f.USE["5-ply"]
+    # one swap: a batch of 5-ply out, two of 3-ply in
+    assert 2 * t_lathe == v_lathe and 2 * f.VALUE[0] == 6 and f.VALUE[1] == 5
+    assert "6,000 roubles in place of 5,000" in FLAT
+    swaps = f.ALL_FIVE_IDLE_PRESS / (2 * t_press - v_press)
+    assert swaps == 4 and (f.ALL_FIVE[0] + 2 * swaps, f.ALL_FIVE[1] - swaps) == f.BEST
+    assert "Four such swaps use up the press" in FLAT
+    # each grade sells for exactly the hours it uses at the prices
+    assert lathe * t_lathe + press * t_press == f.VALUE[0]
+    assert lathe * v_lathe + press * v_press == f.VALUE[1]
+    assert (f"{lathe * t_lathe},000 + {press * t_press},000 = {f.VALUE[0]},000 "
+            f"roubles' worth of time") in FLAT
+    assert f"{lathe * v_lathe},000 + {press * v_press},000 = {f.VALUE[1]},000" in FLAT
+    bill = f.STOCK[0] * lathe + f.STOCK[1] * press
+    assert bill == f.BEST_VALUE == Fraction(84)
+    assert (f"{f.STOCK[0]} × {lathe},000 + {f.STOCK[1]} × {press},000 = "
+            f"{f.money(bill)}") in FLAT
+
+
+def test_chapter_headings_match_the_registered_titles():
+    headings = re.findall(r"^## (\d+) · (.+)$", TEXT, flags=re.MULTILINE)
+    assert [(int(n), title) for n, title in headings] == [
+        (c.number, c.title) for c in build.CHAPTERS]
+
+
+def test_the_new_basics_numbers_are_computed():
+    lathe, press = f.MILL.A
+    used = lambda row, p: row[0] * p[0] + row[1] * p[1]
+    # chapter 1: an impossible point, and adding and halving plans
+    assert used(lathe, (20, 20)) == 60 and "(20, 20) would need 20 + 40 = 60 lathe hours" in FLAT
+    assert "(6 + 8, 8 + 12) = (14, 20)" in FLAT and "Half of the plan (8, 12) is (4, 6)" in FLAT
+    # chapter 2: four plans on the lathe line, three tested against it
+    for p in ((0, 16), (8, 12), (6, 13), (20, 6)):
+        assert used(lathe, p) == f.STOCK[0]
+    assert "(0, 16), (8, 12), (6, 13) and (20, 6)" in FLAT
+    assert used(lathe, (6, 8)) == 22 and "(6, 8) needs 6 + 16 = 22 hours" in FLAT
+    assert used(lathe, (6, 14)) == 34
+    assert {(20, 0), (0, 20)} == {p for p in ((20, 0), (0, 20)) if used(press, p) == f.STOCK[1]}
+    # chapter 4: three plans of equal value, and the trade that keeps it
+    for p in ((20, 0), (0, 12), (10, 6)):
+        assert f.MILL.value(p) == 60
+    assert "(20, 0), (0, 12) and (10, 6) are each worth 60,000 roubles" in FLAT
+    assert 5 * f.VALUE[0] == 3 * f.VALUE[1] == 15

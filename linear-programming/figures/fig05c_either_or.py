@@ -9,7 +9,7 @@ from linprog.lp import best_by_enumeration
 from linprog.modeling import EITHER_OR_LIMIT, either_or, solve_binary
 from scene import claim, clip, draw_axes, fill, ordered
 
-OUT = chapter_dir("05-yes-or-no")
+OUT = chapter_dir("13-yes-or-no")
 M1 = max(point[0] for point in mill.CORNERS) - EITHER_OR_LIMIT
 M2 = max(point[1] for point in mill.CORNERS) - EITHER_OR_LIMIT
 BAD_M2 = EITHER_OR_LIMIT

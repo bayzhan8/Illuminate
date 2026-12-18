@@ -12,7 +12,7 @@ from linprog.modeling import (SETUP_MOVE_STEPS, setup, setup_bound_at,
 from linprog.lp import best_by_enumeration
 from scene import Stages, claim
 
-OUT = chapter_dir("05-yes-or-no")
+OUT = chapter_dir("13-yes-or-no")
 SETUP_COST = SETUP_EXAMPLE_COST
 U_START = SETUP_U_START
 U_END = SETUP_U_END

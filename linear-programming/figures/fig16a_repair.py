@@ -15,7 +15,7 @@ if __package__:
 else:
     from fig14a_pivot import draw_dictionary, equation_text, fraction_text, interpolate, live_text
 
-OUT = chapter_dir("16-dual-simplex")
+OUT = chapter_dir("24-dual-simplex")
 VARIABLES = ("t", "f", "s₁", "s₂", "s₃")
 BASE_A = (
     (Q(1), Q(2), Q(1), Q(0)),

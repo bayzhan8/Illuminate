@@ -16,7 +16,7 @@ if __package__:
 else:
     from fig11c_crash import BUYER, BUYER_RHS
 
-OUT = chapter_dir("13-corners-and-escape")
+OUT = chapter_dir("21-corners-and-escape")
 START = (Q(4), Q(4))
 OBJECTIVE = mill.MILL.b
 CHOSEN_DIRECTIONS = ((Q(-1), Q(-1)), (Q(1), Q(-2)))

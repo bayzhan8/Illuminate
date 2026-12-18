@@ -10,7 +10,7 @@ from illuminate.draw import (PLAN, PRICE, SURFACE, TEXT, TEXT_DIM, figure, save,
 from linprog.corners import basic_points
 from linprog.lp import LP, vertices
 
-OUT = Path(__file__).resolve().parents[1] / "chapters/11-corners-by-algebra"
+OUT = Path(__file__).resolve().parents[1] / "chapters/19-corners-by-algebra"
 STRIP_A = ((1, 1), (-1, -1))
 STRIP_B = (20, -12)
 STRIP_DIRECTION = (1, -1)

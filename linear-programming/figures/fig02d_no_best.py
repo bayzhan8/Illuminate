@@ -10,7 +10,7 @@ from linprog import mill as f
 from linprog.lp import solve_square
 from scene import arrow, claim, ordered
 
-OUT = chapter_dir("02-best-is-a-corner")
+OUT = chapter_dir("08-is-there-a-best-plan")
 
 
 def format_roubles(thousands):

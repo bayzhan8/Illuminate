@@ -13,7 +13,7 @@ if __package__:
 else:
     from scene import draw_region, mark
 
-OUT = chapter_dir("20-strict")
+OUT = chapter_dir("28-strict")
 RESOURCES = ("lathe", "press", "glue")
 A = (
     (Q(1), Q(2)),

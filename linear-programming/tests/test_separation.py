@@ -241,9 +241,9 @@ def test_chapter_numbers_and_figure_paths_match_the_code():
         assert number in flat
 
     for relative in (
-        "chapters/08-separation/closest.gif",
-        "chapters/08-separation/obtuse.gif",
-        "chapters/08-separation/no_wall.png",
+        "chapters/16-separation/closest.gif",
+        "chapters/16-separation/obtuse.gif",
+        "chapters/16-separation/no_wall.png",
     ):
         assert f"({relative})" in lesson
         assert (TOPIC / relative).is_file()

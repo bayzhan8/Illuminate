@@ -9,7 +9,7 @@ from linprog.lp import best_by_enumeration, vertices
 from linprog.modeling import CONTRACT_MIN, semicontinuous, solve_binary
 from scene import (claim, clip, draw_axes, fill, ordered)
 
-OUT = chapter_dir("05-yes-or-no")
+OUT = chapter_dir("13-yes-or-no")
 CONTRACT = CONTRACT_MIN
 
 

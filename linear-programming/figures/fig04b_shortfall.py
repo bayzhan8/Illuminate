@@ -12,7 +12,7 @@ from linprog.modeling import (SHORTFALL_MAX_PENALTY, SHORTFALL_ORDER,
                               shortfall)
 from scene import Stages, claim, draw_axes, draw_region, line_where
 
-OUT = chapter_dir("04-more-rows")
+OUT = chapter_dir("12-more-rows")
 TRADE = (Fraction(-2), Fraction(1))
 BREAK_Q = -mill.MILL.value(TRADE)
 MAX_Q = SHORTFALL_MAX_PENALTY

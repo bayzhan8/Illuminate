@@ -245,7 +245,7 @@ def test_chapter_thirteen_figure_anchors_frames_and_prose_numbers():
     ):
         assert phrase in lesson
     for relative in (
-            "chapters/13-corners-and-escape/decompose.gif",
-            "chapters/13-corners-and-escape/slice.png"):
+            "chapters/21-corners-and-escape/decompose.gif",
+            "chapters/21-corners-and-escape/slice.png"):
         assert relative in lesson
         assert (TOPIC / relative).is_file()

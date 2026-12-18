@@ -15,7 +15,7 @@ if __package__:
 else:
     from fig11c_crash import BUYER
 
-OUT = chapter_dir("13-corners-and-escape")
+OUT = chapter_dir("21-corners-and-escape")
 TITLE = "A slice turns escape routes into corners"
 SUBTITLE = "Normalize every nonzero direction with 4d₁ + 3d₂ = 1."
 CONE_A, CONE_B = recession_cone(BUYER)

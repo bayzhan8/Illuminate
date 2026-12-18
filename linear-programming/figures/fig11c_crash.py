@@ -15,7 +15,7 @@ except ImportError:
     from fig11b_lines import BUYER_A, BUYER_B, BUYER_WINDOW
     from scene import ease
 
-OUT = chapter_dir("11-corners-by-algebra")
+OUT = chapter_dir("19-corners-by-algebra")
 OBJECTIVE = (Q(32), Q(20))
 START = (Q(4), Q(4))
 DIRECTIONS = ((Q(-1), Q(-1)), (Q(1), Q(-2)))

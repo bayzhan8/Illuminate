@@ -9,7 +9,7 @@ from illuminate.draw import (PLAN, PLAN_FILL, SURFACE, TEXT_DIM, animate, chapte
 from linprog import mill as f
 from scene import Stages, claim, draw_axes, draw_region, draw_wall, norm, unit
 
-OUT = chapter_dir("03-writing-it-down")
+OUT = chapter_dir("11-writing-it-down")
 LATHE = tuple(float(v) for v in f.MILL.A[0])
 PRESS = tuple(float(v) for v in f.MILL.A[1])
 LATHE_LIMIT = float(f.MILL.b[0])
