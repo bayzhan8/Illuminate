@@ -238,3 +238,9 @@ def test_the_opening_arithmetic_is_the_computed_mill():
     assert bill == f.BEST_VALUE == Fraction(84)
     assert (f"{f.STOCK[0]} × {lathe},000 + {f.STOCK[1]} × {press},000 = "
             f"{f.money(bill)}") in FLAT
+
+
+def test_chapter_headings_match_the_registered_titles():
+    headings = re.findall(r"^## (\d+) · (.+)$", TEXT, flags=re.MULTILINE)
+    assert [(int(n), title) for n, title in headings] == [
+        (c.number, c.title) for c in build.CHAPTERS]
