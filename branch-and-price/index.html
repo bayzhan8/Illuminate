@@ -48,18 +48,17 @@ boards.</strong></p>
 of 9 feet and seven pieces of 10 feet. Cut each board however you like, cutting
 is free, and whatever is left at the end of a board is scrap.</p>
 <p>How few boards do you need?</p>
-<p>Have a go before reading on. It is a genuinely small puzzle, and there is a
-version of it you can settle in your head in about twenty seconds.</p>
-<p>The answer is seven. But the seven is not the interesting part. The interesting
-part is that getting there takes two separate pieces of work, and only one of
-them is easy.</p>
+<p>Have a go before reading on. It is a small puzzle, and there is a version of
+it you can settle in your head in about twenty seconds.</p>
+<p>The answer is seven, and getting there takes two separate pieces of work, only
+one of which is easy.</p>
 <p>Showing seven is <em>enough</em> is easy: cut seven boards sensibly, lay out the
 pieces, count. Anyone can check it. Ruling out six is the hard half, and you
 cannot get there by trying arrangements, because there are far too many to try.
 You need an argument covering every arrangement at once, including the ones
 nobody thought of.</p>
-<p>That asymmetry is the whole subject. And it gets worse in an interesting way:
-the best method anybody has for manufacturing those arguments automatically
+<p>That asymmetry is what this guide is about, and on a real order it gets worse.
+The best method anybody has for manufacturing those arguments automatically
 works with about <strong>four trillion</strong> unknown quantities on a real order, far more
 than any machine could store. It solves the problem anyway, by keeping almost
 every one of them missing and letting the problem itself say which one to fetch
@@ -79,9 +78,8 @@ one of them is checked by a test.</p>
 <figure class="plate"><img src="chapters/00-what-this-is/hero.gif" alt="A scale marked in boards. A grey bar creeps up to five point four four, then a
 blue bar pushes past six to six and a half, and the answer lands on
 seven." loading="lazy"></figure>
-<p>Here are two arguments for why six boards cannot be enough. Both are correct.
-Only one of them is any use, and the difference between them is the entire
-subject.</p>
+<p>There are two arguments for why six boards cannot be enough. Both are
+correct, and only one of them settles the question.</p>
 <p><strong>First argument: count the wood.</strong> The order asks for (3×4 + 6×9 + 7×10) ÷ 25
 = 136 ÷ 25 = <strong>5.44 boards</strong> worth of wood, so even if not one inch were
 wasted, five boards cannot supply it. At least six.</p>
@@ -99,9 +97,9 @@ were obtained by ignoring some of what makes the problem hard. One of them is
 worth 1.06 boards more than the other, and that 1.06 is the difference between
 &quot;the answer is six or seven or more, keep searching&quot; and &quot;the answer is seven,
 stop&quot;.</p>
-<p>When people say a way of writing down a problem is <em>stronger</em>, this is the
-entire meaning. It produces limits closer to the truth, and a limit closer to
-the truth is what lets you stop searching sooner.</p>
+<p>When people call one way of writing a problem down <em>stronger</em>, this is all
+they mean. Its limits sit closer to the truth, and a closer limit lets you stop
+searching sooner.</p>
 <p>The catch is that nobody hands you the second argument. It came from noticing
 something about this particular order, and a real order has hundreds of
 lengths, where nothing whatever will be noticeable. What we need is a procedure
@@ -155,8 +153,8 @@ six worth using, in the sense that no further piece could be squeezed into the
 leftover:</p>
 <figure class="plate"><img src="chapters/01-the-order/patterns.png" alt="Six boards drawn to scale, each showing one way to cut it into 4, 9 and 10
 foot pieces, with the wasted end hatched." loading="lazy"></figure>
-<p>Six patterns is few enough to draw on a single page. Enjoy that while it lasts;
-chapter 4 is where it stops being true.</p>
+<p>Six patterns fit on a single page. Chapter 4 is where that stops being
+true.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> A pattern is one way of cutting one board, and the
 decision to be made is how many boards to cut with each.</p>
@@ -168,11 +166,11 @@ next are where they come from, and getting there needs two words.</p>
 for, together with the arithmetic those quantities must satisfy. To <strong>relax</strong> a
 model is to then cross out one of those requirements on purpose, producing an
 easier problem a computer can solve quickly.</p>
-<p>The point of doing that is not the easiness. Every arrangement satisfying the
-original requirements still satisfies the shortened list, so the relaxed
-problem is choosing from a strictly larger set of candidates, and it may find
-something in there the real problem could not have used. Here the aim is to use
-as few boards as possible, so a larger set of candidates can only bring the
+<p>What makes this useful is a guarantee that runs one way. Every arrangement
+satisfying the original requirements still satisfies the shortened list, so the
+relaxed problem is choosing from a strictly larger set of candidates, and it may
+find something in there the real problem could not have used. Here the aim is to
+use as few boards as possible, so a larger set of candidates can only bring the
 answer <em>down</em>, never up. Whatever number the relaxation reports is therefore a
 floor under the true one. That is where a lower limit comes from when nobody
 hands you a clever argument.</p>
@@ -195,20 +193,19 @@ boards, and the answer it gives is:</p>
 </blockquote>
 <p>which is chapter 0's first argument, arrived at mechanically rather than by
 noticing anything.</p>
-<p>Why exactly that ratio, though? Because once a piece may be sawn anywhere and
-its two halves counted against two different boards, nothing can be stranded. A
-board with 6 feet spare no longer wastes them: the next piece simply starts
-there and finishes on the board after. Every requirement about <em>fitting</em> has
-dissolved along with the whole numbers, and the only thing left for the model
-to respect is material. The order asks for 136 feet of wood, each board
-supplies 25 feet of it, none of which need go to waste. The bound is the ratio
-because the relaxation removed every other obstacle.</p>
-<p>It is a genuine lower limit, and it is useless. This is the answer you would
+<p>Why that ratio? Because once a piece may be sawn anywhere and its two halves
+counted against two different boards, nothing can be stranded. A board with 6
+feet spare no longer wastes them: the next piece starts there and finishes on
+the board after. Every requirement about <em>fitting</em> has dissolved along with the
+whole numbers, and the only thing left for the model to respect is material.
+The order asks for 136 feet of wood, and each board supplies 25 feet of it, none
+of which need go to waste.</p>
+<p>It is a correct lower limit, and a useless one. This is the answer you would
 get if boards were <em>liquid</em> and the leftover at the end of one flowed into the
 next. Round it up and six boards might do.</p>
-<p>Six boards will not do. And the relaxation cannot see it, because the fact that
-makes it impossible — a 10-foot piece sits on one board and stays whole — is
-precisely what was relaxed away.</p>
+<p>Six boards will not do, and the relaxation cannot see it. What makes six
+impossible is that a 10-foot piece sits on one board and stays whole, and that
+is the requirement the relaxation crossed out.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> Relaxing the obvious model throws away the very thing
 that makes the problem hard, so its bound is far too low.</p>
@@ -221,8 +218,8 @@ cutting one board.</p>
 <p>That gives one unknown quantity per pattern. Six patterns, six unknowns. The
 standard word for one of those unknown quantities is a <strong>variable</strong>, and it is
 used from here on.</p>
-<p>Here is what that buys. Every pattern is a way of cutting a board that is
-<em>already legal</em>: the pieces fit, by construction. So this model has nothing
+<p>The gain is that every pattern is a way of cutting a board that is <em>already
+legal</em>: the pieces fit, by construction. So this model has nothing
 left to say about fitting. It only has to say that enough pieces come out:</p>
 <blockquote class="aside">
 <p><strong>choose</strong> how many boards to cut with each pattern, to <strong>minimise</strong> the
@@ -248,21 +245,19 @@ And cutting half a board with a pattern yields half of each of its pieces, so
 that ceiling <em>survives the relaxation</em>: two long pieces per board of cutting,
 whole boards or not. Thirteen long pieces at two to a board needs 13/2, and the
 mix above sits exactly on that ceiling.</p>
-<p>So here are two relaxations of the same order, on the same recipe and the same
-crossing-out of whole numbers, landing more than a board apart. Why they differ
-is the one idea the whole guide is built on, so let us be precise about it.</p>
+<p>So two relaxations of the same order, made by the same recipe and the same
+crossing-out of whole numbers, land more than a board apart. Why?</p>
 <p>In the obvious model, the whole numbers <em>were</em> the fitting. Saying &quot;this
 10-foot piece goes entirely on board 3&quot; is a whole-number statement, and
-allowing fractions is exactly what let the piece be sawn in half and spread
+allowing fractions is what let the piece be sawn in half and spread
 across two boards. Crossing out the whole numbers destroyed the thing that made
 it a cutting problem at all.</p>
 <p>In the pattern model, the whole-number work has already been done, once,
 correctly, inside each pattern. A pattern is a legal way to cut one board: the
-pieces fit, by construction, and nothing about that can be undone later. So
-when the relaxation allows two and a half boards to be cut with some pattern,
-it is not permitting anything physically impossible about <em>fitting</em>; it is only
-permitting a fractional count of boards. Fitting is out of the relaxation's
-reach, because it was settled before the relaxation arrived.</p>
+pieces fit, by construction, and the relaxation arrives too late to undo that.
+When it allows two and a half boards to be cut with some pattern, the only
+thing that has gone fractional is the count of boards. Nothing about <em>fitting</em>
+has been given up.</p>
 <div class="overflow-x"><table>
 <thead>
 <tr>
@@ -297,7 +292,7 @@ pieces settles the whole-number question in advance, so crossing it out later
 costs almost nothing.</p>
 </blockquote>
 <h2 id="ch4"><span class="num">4</span>Too many to write down</h2>
-<p>Here is the bill for that.</p>
+<p>Chapter 3's strength comes with a bill.</p>
 <p>The strong model needs one variable per pattern, and patterns multiply. A paper
 mill cutting a 5600mm roll into ten ordered widths has this many ways to cut
 one roll:</p>
@@ -305,12 +300,12 @@ one roll:</p>
 scale, climbing from tens to nearly four
 trillion." loading="lazy"></figure>
 <p><strong>3,972,952,644,549 patterns.</strong> One variable each.</p>
-<p>You cannot write that model down, you cannot store it, and you certainly cannot
-hand it to a solver.</p>
-<p>Now the part that makes this recoverable rather than hopeless. Almost all of
-those variables are worthless: a good answer uses a handful of patterns and
-leaves every other one at zero. The difficulty is not the count.</p>
-<p>It is that you cannot tell <em>which</em> handful matters until the thing is solved.</p>
+<p>Nobody can store that model, let alone hand it to a solver.</p>
+<p>What keeps this from being hopeless is that almost all of those variables are
+worthless: a good answer uses a handful of patterns and leaves every other one
+at zero.</p>
+<p>The trouble is that you cannot tell <em>which</em> handful matters until the thing is
+solved.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> The strong model is unwritable, and almost all of it is
 irrelevant, but you cannot tell which part until you have solved it.</p>
@@ -321,12 +316,11 @@ that is obviously far too small.</p>
 <p>Take a few patterns, say the lazy ones with each board cut into copies of a
 single length, and solve <em>that</em>. Everyone calls it the <strong>restricted master</strong>:
 the real model, restricted to the handful of patterns somebody actually
-bothered to write down. It is the real problem with almost all of its variables
-missing.</p>
+bothered to write down.</p>
 <p>Our order has three lazy patterns: a board cut into six 4-foot pieces, a board
 cut into two 9s, a board cut into two 10s. With only those three on the table
 there is nothing to decide, because each ordered length has exactly one source.
-Here is the whole calculation, and it is arithmetic you can do in your head:</p>
+The whole calculation is arithmetic you can do in your head:</p>
 <ul>
 <li>Three 4-foot pieces, six to a board, is half a board of cutting.</li>
 <li>Six 9-foot pieces, two to a board, is three boards.</li>
@@ -336,15 +330,14 @@ Here is the whole calculation, and it is arithmetic you can do in your head:</p>
 <p>That number is an honest upper bound on the relaxation, since those three
 patterns really do fill the order. It is not yet a plan you could take to the
 saw: half a board of cutting is not a thing, and rounding each of the three up
-separately costs 1 + 3 + 4 = 8 boards. And it is certainly not the answer to
-the strong model, which has three more patterns nobody has written down, and in
+separately costs 1 + 3 + 4 = 8 boards. Nor is it the answer to the strong
+model, which has three more patterns nobody has written down, and in
 the mill instance four trillion.</p>
-<p>So the method now needs one thing, and only one. Not a way to <em>search</em> the
-missing patterns; there are far too many. A way to answer <em>whether any of them
-would help</em> without adding them, and ideally without even looking at them.</p>
-<p>That sounds like it should be impossible. The next two chapters are why it is
-not, and the surprising part is that the too-small model already contains the
-answer.</p>
+<p>Searching the missing patterns is out of the question; there are far too
+many. What the method needs is a way to tell <em>whether any of them would help</em>
+without adding them, and ideally without even looking at them.</p>
+<p>That sounds as if it should be impossible. Chapters 6 and 7 show that the
+too-small model already contains the answer.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> Solving a deliberately impoverished model is free, and
 the only question left is whether anything is missing from it.</p>
@@ -383,11 +376,10 @@ they come out as</p>
 only source of 4-foot pieces here is a board cut into six, so one more of them
 costs a sixth of a board. The only source of 9-foot pieces is a board cut into
 two, so one more costs half a board. The 10s the same, for the same reason.</p>
-<p>Be clear about what these are. They are not the prices of the real problem.
-They are what this impoverished three-pattern model currently <em>believes</em>, and
-they will move as better patterns arrive.</p>
-<p>Now the move the whole method rests on. Take <em>any</em> pattern, written down or
-not.</p>
+<p>These prices belong to the impoverished three-pattern model and not yet to the
+real problem. They are what that model currently <em>believes</em>, and they will move
+as better patterns arrive.</p>
+<p>Now take <em>any</em> pattern, written down or not.</p>
 <p>Cutting a board with it costs one board. The pieces that come off it are worth,
 at these prices, some amount. So the pattern is worth adding exactly when</p>
 <blockquote class="aside">
@@ -395,8 +387,8 @@ at these prices, some amount. So the pattern is worth adding exactly when</p>
 </blockquote>
 <p>Check that on the three patterns the model already holds. Six 4-foot pieces at
 1/6 each: worth exactly 1. Two 9s at 1/2 each: exactly 1. Two 10s at 1/2:
-exactly 1. Three sums, all landing on 1, not one of them a help.</p>
-<p>That is no coincidence. A pattern the model is already leaning on <em>cannot</em> be
+exactly 1. None of the three would help.</p>
+<p>They have to land on 1. A pattern the model is already leaning on <em>cannot</em> be
 worth more than the board it eats, or the prices would never have come out of
 that model in the first place. Solving forced them to be consistent with
 everything on the table.</p>
@@ -404,23 +396,22 @@ everything on the table.</p>
 what everyone else calls the pattern's <strong>reduced cost</strong>: below zero when the
 pieces beat the board, which is when the pattern is worth having, and zero for
 the three just checked.</p>
-<p>Now look at what that test actually needs. The prices, and the pattern's own
-contents. Nothing else. No solve, no model, no list.</p>
-<p>Which means a pattern nobody has ever written down can still be judged by it.
-That is the crack the rest of the method goes through.</p>
+<p>The test needs the prices and the pattern's own contents, and nothing else: no
+solve, no model, no list. So a pattern nobody has ever written down can still
+be judged by it, and the rest of the method goes through that crack.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> A pattern is worth adding when its pieces are worth more
 than a board, a test that needs only the prices and the pattern itself.</p>
 </blockquote>
 <h2 id="ch7"><span class="num">7</span>The same test, from the other side</h2>
-<p>There is a second way to say all of that, and we will carry both, because each
-one makes a different thing obvious.</p>
+<p>Chapter 6's test can be said a second way, and we will carry both, because
+each one makes a different thing obvious.</p>
 <p>Duality puts a rule on what a price list is allowed to be. Prices are legal
 only when no board anywhere can be cut into pieces worth more than the board
 costs. A list failing that test is promising value out of nowhere, and a price
 list that promises value out of nowhere can be used to argue for anything.</p>
-<p>The rule has a name, <strong>dual feasibility</strong>, and its shape is what matters here:
-it is one condition per pattern. One for each way of cutting a board. All four
+<p>The rule is called <strong>dual feasibility</strong>, and what matters here is its shape:
+one condition per pattern, one for each way of cutting a board, all four
 trillion of them.</p>
 <p>The prices from chapter 6 pass that test for every pattern in the restricted
 master, since solving that model is what forced them to. What is <em>open</em> is
@@ -429,15 +420,15 @@ patterns exist: it is a list of numbers, one per length, and nothing in it
 records what it has never been shown.</p>
 <p>So there are two cases, and they are the two halves of the method.</p>
 <p><strong>If the prices pass for the unwritten patterns too</strong>, the list is legal for
-the full model. Then the duality guide's check applies exactly as written: a
+the full model. Then the duality guide's check applies as written: a
 plan and a price list that agree end the search. The number the restricted
 master reported is the full model's number, proved without the full model ever
 being built.</p>
 <p><strong>If some unwritten pattern fails</strong>, the prices were only legal because that
-pattern was missing. Writing it down is precisely what will force them to move.</p>
-<p>Which is why the two framings are one search. Hunting for a pattern worth more
-than a board, and hunting for a broken dual condition, are the same hunt seen
-from opposite sides, and the next chapter is how you run it without a list.</p>
+pattern was missing. Writing it down will force them to move.</p>
+<p>So hunting for a pattern worth more than a board and hunting for a broken dual
+condition are the same hunt, seen from opposite sides. The next chapter runs
+that hunt without a list.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> A price list cannot tell which patterns it has never been
 shown, so the whole method is the search for one that would embarrass it.</p>
@@ -445,28 +436,27 @@ shown, so the whole method is the search for one that would embarrass it.</p>
 <h2 id="ch8"><span class="num">8</span>Asking for a pattern is a knapsack</h2>
 <p>The question is whether some unwritten pattern yields more than one board's
 worth at these prices.</p>
-<p>Searching a list of four trillion patterns is hopeless. But nobody said the
-answer has to be <em>found</em>. It can be <strong>built</strong>.</p>
-<p>Here is the question again, phrased as a puzzle about one board. You have 25
+<p>Searching a list of four trillion patterns is hopeless, but the answer does not
+have to be looked up. It can be <strong>built</strong>.</p>
+<p>Put the question as a puzzle about one board. You have 25
 feet of wood in front of you and a price for each length: a 4-foot piece is
 worth 1/6, a 9 is worth 1/2, a 10 is worth 1/2. Cut the board so as to make the
 pieces on it worth as much as possible in total.</p>
 <p>What do you cut?</p>
 <p>That is a <strong>knapsack problem</strong>, the standard name for &quot;fill a container of
 fixed size with items of known size and value, as valuably as you can&quot;, and it
-is a small, fast, thoroughly solved kind of problem. But look at what it hands
-back. Whatever comes out <em>is</em> a pattern, and it is the most valuable pattern
-that exists at these prices. Not the most valuable one on any list. The most
-valuable one, full stop, including all the ones nobody has ever written down,
-because the knapsack constructed it from the wood rather than looking it up.</p>
+is a small, fast, thoroughly solved kind of problem. Whatever it hands back
+<em>is</em> a pattern, and the most valuable one that exists at these prices,
+including all the ones nobody has ever written down, because the knapsack
+constructed it from the wood instead of looking it up on a list.</p>
 <p>At the prices above it returns <strong>four 4-foot pieces and one 9-foot piece</strong>,
 worth 4×(1/6) + 1×(1/2) = <strong>7/6</strong>. Seven sixths is more than one, so by chapter
 6's test that pattern is worth having, and into the model it goes.</p>
-<p>Notice what has just been avoided. No shortlist. No sampling. One knapsack
-solve either hands back a best pattern in existence (four patterns tie at 7/6
-here, and any winner will do), or, when its best comes out at <strong>1 or less</strong>,
-proves that no pattern anywhere would help, in which case the restricted
-model's answer is already the full model's answer.</p>
+<p>No shortlist was drawn up and nothing was sampled. One knapsack solve either
+hands back a best pattern in existence (four patterns tie at 7/6 here, and any
+winner will do), or, when its best comes out at <strong>1 or less</strong>, proves that no
+pattern anywhere would help, in which case the restricted model's answer is
+already the full model's answer.</p>
 <p><strong><a href="https://bayzhan8.github.io/Illuminate/branch-and-price/sandbox/08.html">Try it yourself
 →</a></strong>
 Set the three prices by hand and watch which pattern the knapsack builds.</p>
@@ -493,10 +483,9 @@ next." loading="lazy"></figure>
 <p>Watch the number come down: <strong>7 boards</strong>, then 6.875, then 6.5. Then the
 knapsack returns a pattern worth exactly 1 and the loop stops. Three patterns
 were added, and 6.5 boards is optimal for a model nobody wrote down.</p>
-<p>Be exact about what step 5 claims, because it is stronger than it looks. Not
-that no better answer exists, but that no <em>column</em> exists which would improve
-this one. The knapsack searched every pattern implicitly rather than sampling
-some, so it is a proof, not a hunch.</p>
+<p>Step 5 claims that no <em>column</em> exists which would improve this answer, and it
+can claim that because the knapsack searched every pattern implicitly instead
+of sampling some.</p>
 <p>On a slightly bigger order, 55-foot boards with four different lengths, there
 are thirty patterns worth using, and the loop settles having built five of
 them:</p>
@@ -533,9 +522,8 @@ more constrained problems.</p>
 the problem impossible is dropped. And a branch whose <em>relaxation</em> already
 needs more boards than some whole-number answer you already have in hand cannot
 possibly contain anything better, so it is dropped too, unexamined.</p>
-<p>That second one is where the whole value of a strong relaxation shows up. A
-bound of 6.5 prunes branches that a bound of 5.44 would have made you explore.
-Chapter 3 gets repaid here.</p>
+<p>The second rule is where chapter 3 pays off. A bound of 6.5 prunes branches
+that a bound of 5.44 would have made you explore.</p>
 <p><strong>Branch-and-price</strong> is branch and bound in which the relaxation at every node
 of that tree is itself solved by column generation, since the model is still
 too big to write down at any node.</p>
@@ -568,14 +556,13 @@ already holds and has pinned at zero. Reading that as &quot;no improving column
 exists&quot; stops the loop early and leaves the node's bound too high, and in a
 minimisation a bound that is too high prunes the optimum.</p>
 <p><strong>A restricted master can be infeasible at a node that is perfectly feasible.</strong>
-The columns that would have met the demand simply have not been generated yet.
+The columns that would have met the demand have not been generated yet.
 Declaring the node infeasible throws away real solutions. The fix is to give
 the master emergency columns at a punitive price, so it always has an answer
 and can produce prices; they fall out on their own as real patterns arrive.</p>
 <p>Put both bugs back and the solver disagrees with brute force on <strong>456 of 1230</strong>
-test instances. Neither bug announces itself. The trees look sensible and the
-answers look plausible, and the only thing that caught them was running every
-small instance against an independent brute-force solver.</p>
+test instances. The only thing that caught them was running every small
+instance against an independent brute-force solver.</p>
 <p>One more admission. Branching on a single pattern's count, as above, is a
 <em>weak</em> rule. Real implementations use Ryan–Foster branching, which splits on
 whether two pieces share a board and pushes the restriction down into the
@@ -595,23 +582,23 @@ block is &quot;one board&quot; and its feasible solutions are the patterns. The 
 relaxation sits between the integer hull and the naive relaxation, which is the
 general reason it is tighter and why anyone tolerates the extra machinery.</p>
 <p>Column generation is how you optimise over those solutions without listing
-them. The pricing problem generates them on demand, producing precisely the
-extreme points of the block that the current prices ask for.</p>
+them. The pricing problem generates them on demand, producing the extreme
+points of the block that the current prices ask for.</p>
 <p><strong>Benders decomposition</strong> points the same idea the other way. It generates
 <em>rows</em> rather than columns: fix the hard decisions, solve what is left, and
 take the dual of that leftover problem as a new constraint to send back. Every
-Benders cut is a price list doing exactly the job it did in chapter 7, proving
+Benders cut is a price list doing the job it did in chapter 7, proving
 a proposal cannot be as good as it claims.</p>
 <h3>When pricing is just filtering a list</h3>
-<p>A case that resembles the above and is not.</p>
+<p>Some problems look like this one and are not.</p>
 <p>Suppose the columns are not defined by a polyhedron but <em>pre-generated</em>: a
 fixed list of candidate driver schedules, say, computed in advance. Then there
 is no optimisation problem to solve for the best column. You scan the list and
 take the best reduced cost. The algorithm still works and the surrounding
 branch-and-price machinery is unchanged.</p>
-<p>But it is no longer generating the extreme points of a block. It is
-reduced-cost filtering of a discretised approximation of one, and the bound you
-get is a bound for <em>that</em> approximation. If a schedule you needed is absent
+<p>What the method is doing then is filtering a discretised approximation of a
+block by reduced cost, and the bound you get is a bound for <em>that</em>
+approximation. If a schedule you needed is absent
 from the list, nothing in the method will ever say so. Whatever produced the
 list made a modelling decision on your behalf.</p>
 <h2>What the plain words are really called</h2>
@@ -674,7 +661,7 @@ to go next and does properly what this page does with pictures.</p>
 cd branch-and-price &amp;&amp; make verify
 </code></pre>
 <p>The solver reuses the exact-fraction simplex from <a href="../lp-duality/">the duality
-topic</a> rather than carrying a second copy. This topic really is
+topic</a> rather than carrying a second copy, so this topic is
 that one under load. The tests check the mathematics, the prose against the
 code, and branch-and-price against a brute-force solver that enumerates every
 pattern.</p>
