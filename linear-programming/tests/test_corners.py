@@ -204,7 +204,7 @@ def test_buyer_directions_are_exactly_nonnegative():
 
 
 def test_prose_figures_and_label_anchors():
-    assert "## 19 · Corners by algebra" in LESSON
+    assert "## 4.4 · Corners by algebra" in LESSON
     for phrase in ("(8, 12)", "(4, 14)", "(4, 6)", "(5/3, 5/3)",
                    "260/3", "(3, 0)", "12 ≤ t + f ≤ 20"):
         assert phrase in LESSON
