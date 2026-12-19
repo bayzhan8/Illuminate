@@ -79,17 +79,17 @@ make to turn out the most plywood?</p>
 obvious method is to list every plan the machines have time for, work out what
 each one produces, and keep the best. Kantorovich saw that this was hopeless,
 because even a small factory has far too many plans to list. So he looked for a
-shortcut. He gave every hour of every machine a price, chosen so carefully that
-the prices proved a plan was the best one without comparing it with anything
-else.</p>
+shortcut. He gave every hour of every machine a price, chosen so that the
+prices alone could prove a plan was the best, without comparing it with any
+other.</p>
 <p>That was a risky idea in Stalin's Soviet Union. Prices were set by the state,
 and Marxist economics held that a thing's worth comes from the labour put into
 it, not from a mathematician's formula. His work was attacked as contrary to
 Marxism, and one of his students later wrote that it threatened to bury its
 author &quot;in the most direct sense&quot;, that is, to cost him his life. Thirty-seven
 years later it won him a Nobel prize.</p>
-<p>This guide rebuilds his idea from nothing, on a factory small enough to check
-in your head, and then the methods that solve the same kind of problem with
+<p>This guide rebuilds his idea from scratch on a factory small enough to check in
+your head, then builds the methods that solve the same kind of problem with
 thousands of products.</p>
 <p>The factory's numbers are taken from section 6.2.1 of Craig Tovey's <em>Linear
 Optimization and Duality</em>, and the guide follows the first eight chapters of
@@ -135,7 +135,7 @@ plan earns the most. Try it with a pencil before reading on.</p>
 more. A batch of 5-ply needs 2 lathe hours, so the lathe is gone after 16
 batches of 5-ply. That plan is worth 80,000 roubles and leaves 4 press hours
 unused.</p>
-<p>Those idle press hours are a clue. Give up one batch of 5-ply, and the two
+<p>The idle press hours can be put to work. Give up one batch of 5-ply, and the two
 lathe hours it frees make two batches of 3-ply instead: 6,000 roubles in place
 of 5,000, paid for with one of the idle press hours. Four such swaps use up the
 press, and the factory ends at 8 batches of 3-ply and 12 of 5-ply, worth
@@ -154,22 +154,22 @@ outside of the region when a path through the middle looked shorter, and he
 tried it only after other people's methods had done badly. It was fast, and it
 has been in use ever since.</p>
 <blockquote class="aside">
-<p><strong>Aside: the homework.</strong> In 1939, in his first year as a graduate student at Berkeley, Dantzig arrived late to a statistics class taught by Jerzy Neyman, copied two problems from the board, and handed in solutions a few days later, apologising that they had taken so long. They were not homework. They were two well-known unsolved problems, and about six weeks later Neyman knocked on his door early one Sunday morning with an introduction to one of them, ready to send to a journal. The two solutions became Dantzig's doctoral thesis. The story later spread as a sermon on positive thinking, and is often said to have inspired a scene in the film <em>Good Will Hunting</em>.</p>
+<p><strong>Aside: the homework.</strong> In 1939, in his first year as a graduate student at Berkeley, Dantzig arrived late to a statistics class taught by Jerzy Neyman, copied two problems from the board, and handed in solutions a few days later, apologising that they had taken so long. What he had taken for homework were two well-known unsolved problems, and about six weeks later Neyman knocked on his door early one Sunday morning with an introduction to one of them, ready to send to a journal. The two solutions became Dantzig's doctoral thesis. The story later spread as a sermon on positive thinking, and is often said to have inspired a scene in the film <em>Good Will Hunting</em>.</p>
 </blockquote>
-<p>But is 84,000 roubles really the most? The walk stopped because no
-<em>neighbouring</em> corner was better, and it never looked anywhere else. Trying
-more plans by hand cannot settle the question either. A batch can be split, so
-6.5 batches is a plan too, and there are infinitely many plans: checking a
-million of them says nothing about the next one.</p>
+<p>But is 84,000 roubles the most the factory can earn? The walk stopped because
+no <em>neighbouring</em> corner was better, and it never looked anywhere else. Nor can
+we settle it by trying more plans by hand. A batch can be split, so 6.5 batches
+is a plan too, and with infinitely many plans, checking a million of them says
+nothing about the next one.</p>
 <p>Settling it takes the ten short sections of chapter 1, and the answer at the
 end is Kantorovich's: two prices, one for an hour of each machine. The guide
 has six chapters, and each builds one idea per section:</p>
 <ul>
 <li><strong>Chapter 1 · The picture</strong> answers the question above. A plan is a point,
 a limit is an inequality, the limits together make a region, and value is a
-direction. The dot product ties these together, and then come the three
-facts that settle the question: a best plan exists, one sits at a corner,
-and two prices prove which.</li>
+direction. The dot product gives both the hours a plan uses and the value
+it earns. Then come the three facts that settle the question: a best plan
+exists, one sits at a corner, and two prices prove which.</li>
 <li><strong>Chapter 2 · Modeling</strong> turns descriptions in words into problems of this
 kind, and shows where such problems end and yes-or-no decisions begin.</li>
 <li><strong>Chapter 3 · Duality</strong> finds the second problem, about prices, hiding
@@ -206,19 +206,19 @@ step is to give every plan a place.</p>
 will call them t and f, for three and five, and write the plan as the pair
 (t, f). So (8, 12) is the plan from chapter 0, and (0, 16) is the plan that
 makes only 5-ply.</p>
-<p>Two numbers are exactly what it takes to fix a point on a sheet of paper:
-go t across and f up. Every plan becomes a dot.</p>
+<p>Two numbers fix a point on a sheet of paper, t across and f up, so every
+plan becomes a dot.</p>
 <figure class="plate"><img src="chapters/01-a-plan-is-a-point/points.png" alt="The plane of plans with 3-ply batches t across and 5-ply batches f up. Four plans are dots: (0, 0), make nothing, at the origin; (0, 16), only 5-ply, on the upright axis; (6, 8); and (8, 12), 8 of 3-ply and 12 of 5-ply. An arrow runs from the origin to (8, 12), with dashed lines down to 8 on the t axis and across to 12 on the f axis, and a smaller dot halfway along the arrow is labelled half of it: (4, 6)." loading="lazy"></figure>
 <p>The plan that makes nothing, (0, 0), sits at the corner of the axes, called the
 <strong>origin</strong>. Only 5-ply sits on the upright axis, because it has t = 0. The
 picture also has points for plans the factory cannot make. (20, 20) would need
 20 + 40 = 60 lathe hours, far more than the 32 it has, and it is still a point
-on the page. Sorting the possible points from the impossible ones is the next
-chapter's job.</p>
+on the page. Sorting the possible points from the impossible ones is the job
+of section 1.2.</p>
 <p>The same pair of numbers can be drawn a second way, as an arrow from the
-origin to the point. The arrow for (8, 12) runs 8 across and 12 up. Why bother
-with arrows? Because plans combine the way arrows do, and the rest of the
-guide leans on that.</p>
+origin to the point. The arrow for (8, 12) runs 8 across and 12 up. Plans
+combine the way arrows do, and the rest of the guide leans on two of those
+combinations.</p>
 <ul>
 <li><strong>Scaling.</strong> Half of the plan (8, 12) is (4, 6): halve each number. On the
 page it is the point halfway along the arrow. Doubling, or taking a third, works
@@ -227,19 +227,17 @@ the same way, by multiplying both numbers.</li>
 (6 + 8, 8 + 12) = (14, 20) over the fortnight. On the page, put the second
 arrow's tail at the first arrow's tip; the far end is (14, 20).</li>
 </ul>
-<p>Both rules work one entry at a time, and that is all there is to them. A list
-of numbers handled this way is called a <strong>vector</strong>, and from here on every plan
-is one. With three products a plan would be a point in space, and with fifty
-it would have fifty numbers and no picture. The pictures in this guide stay
-flat, with two products, but every argument is chosen so that it works with
-any number of them.</p>
+<p>Both rules work one entry at a time. A list of numbers handled this way is
+called a <strong>vector</strong>, and from here on every plan is one. With three products a
+plan would be a point in space, and with fifty it would have fifty numbers and
+no picture. The pictures in this guide stay flat, with two products, but every
+argument is chosen so that it works with any number of them.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> A plan is a pair of numbers (t, f), which we draw as a point, or as an arrow from the origin, and plans add and scale one entry at a time.</p>
 </blockquote>
 <h2 id="s1-2"><span class="alias" id="ch2"></span><span class="num">1.2</span>A limit is an inequality</h2>
-<p>Most points on the page are plans the factory cannot carry out. Each machine
-rules some of them out, and this section takes one machine at a time,
-starting with the lathe.</p>
+<p>Most points on the page are plans the factory cannot carry out, and each
+machine rules out some of them. Take the lathe first.</p>
 <p>A plan (t, f) needs 1 lathe hour for each batch of 3-ply and 2 for each batch
 of 5-ply, so it uses t + 2f lathe hours. The lathe has 32. The plan is possible
 only if</p>
@@ -249,10 +247,10 @@ t + 2f = 32 picks out the plans that use exactly 32 hours, and the inequality
 allows anything up to that.</p>
 <p>Start with the equation. Some plans that use exactly 32 lathe hours are
 (0, 16), (8, 12), (6, 13) and (20, 6). Put them on the page and they line up.
-Any plan using exactly 32 hours lands on the same line, and the reason is simple. Every extra batch of 3-ply uses one more
-lathe hour, and to stay at 32 the plan has to give up half a batch of 5-ply.
-The trade is the same wherever the plan starts, so the points step down at a
-fixed slope, and together they make a straight line.</p>
+Any plan using exactly 32 hours lands on the same line. Each extra batch of
+3-ply uses one more lathe hour, so to stay at 32 the plan has to give up half a
+batch of 5-ply. The trade is the same wherever the plan starts, so the points
+step down at a fixed slope and make a straight line.</p>
 <p>The inequality is everything on one side of that line, the line included.</p>
 <figure class="plate"><img src="chapters/02-a-limit-is-an-inequality/halfplane.png" alt="The plane of plans with the line t + 2f = 32 running from (0, 16) down to the right edge. Everything below the line is shaded blue and labelled t + 2f &lt; 32: lathe time to spare; the area above is labelled t + 2f &gt; 32: not enough lathe time. Three plans stand in one column at t = 6: (6, 8) uses 22 hours, allowed; (6, 13) uses 32 hours, exactly 32, on the line; (6, 14) uses 34 hours, too many, just above it." loading="lazy"></figure>
 <p>To test a plan, put its numbers in. (6, 8) needs 6 + 16 = 22 hours and is
@@ -264,14 +262,13 @@ called a <strong>half-plane</strong>.</p>
 <p>The press does the same with t + f ≤ 20: another line, from (20, 0) up to
 (0, 20), and another half-plane.</p>
 <h3>Why the line is straight</h3>
-<p>The line came out straight because of two assumptions, and the whole subject
-rests on them. A second batch of 5-ply
-uses exactly as much lathe time as the first, and the hours used by the two
-products simply add up. Limits with these two properties are called
-<strong>linear</strong>, and a problem built entirely from them, with a value that adds up
-the same way (section 1.4), is a <strong>linear program</strong>. If later batches of 5-ply
-needed less lathe time than earlier ones, the line would bend, and the methods
-in this guide would no longer apply as they stand.</p>
+<p>The line came out straight because of two assumptions, and all of linear
+programming rests on them. A second batch of 5-ply uses the same lathe time as
+the first, and the hours used by the two products add up. Limits with these two
+properties are called <strong>linear</strong>, and a problem built entirely from them, with a
+value that adds up the same way (section 1.4), is a <strong>linear program</strong>. If later
+batches of 5-ply needed less lathe time than earlier ones, the line would bend,
+and the methods in this guide would no longer apply as they stand.</p>
 <p>Dantzig first presented the idea to the Econometric Society in Madison, in
 September 1948, in a talk listed as &quot;Programming in a Linear Structure&quot;.
 Programming was the military's word for a schedule of training, supply and
@@ -292,8 +289,8 @@ knowing when roughly is enough.</p>
 <p>The lathe keeps one half-plane and the press keeps another. There are two more
 rules, easy to forget because they are obvious: a plan cannot make a negative
 number of batches, so t ≥ 0 and f ≥ 0. Each of those keeps a half-plane too,
-the right of the upright axis and the top of the flat one.</p>
-<p>A plan the factory can actually carry out has to satisfy all four rules at
+the part right of the upright axis and the part above the flat one.</p>
+<p>A plan the factory can carry out has to satisfy all four rules at
 once, so it lies in all four half-planes. What they share is the shaded region
 below.</p>
 <figure class="plate"><img src="chapters/03-every-limit-at-once/region.png" alt="The plane of plans with 3-ply batches t across and 5-ply batches f up. Two black lines mark where lathe and press hours run out; the region under both and above the axes is shaded blue. Three test plans: 6 batches of 3-ply and 8 of 5-ply sits inside and fits; 6 and 14 sits above the lathe line and is over the lathe hours; 14 and 9 sits above the press line and uses too many press hours." loading="lazy"></figure>
@@ -306,17 +303,17 @@ pieces of the four lines: the <strong>lathe line</strong>, where the lathe is us
 the <strong>press line</strong>, where the press is; and the two axes, where one product is
 not made at all.</p>
 <p>The region has four <strong>corners</strong>, where two of these lines meet: (0, 0), (20, 0),
-(0, 16) and (8, 12). The plans chapter 0's walk passed through, nothing, only
-5-ply, and (8, 12), are three of them.</p>
-<p>One more property of the region will matter in later sections. Take any two
-plans in it and walk in a straight line from one to the other. Every point on
-the way is a plan too.</p>
+(0, 16) and (8, 12). Chapter 0's walk passed through three of them: (0, 0),
+(0, 16) and (8, 12).</p>
+<p>The region has one more property that later sections need. Walk in a straight
+line from any plan in it to any other, and every point on the way is a plan
+too.</p>
 <blockquote class="proof">
 <p><strong>Proposition.</strong> If x and y are plans, so is every point (1 − s) x + s y with 0 ≤ s ≤ 1, the points on the segment from x to y.</p>
 <p><strong>Proof.</strong> Take the lathe. The mix (1 − s) x + s y scales and adds plans (section 1.1), so the lathe hours it needs are (1 − s) times what x needs plus s times what y needs, because hours add up in proportion (section 1.2). Each of those is at most 32, and neither weight is negative, so the total is at most (1 − s) × 32 + s × 32 = 32. The press and the two signs work the same way. ∎</p>
 </blockquote>
-<p>Halfway between 6 batches of 3-ply and 8 of 5-ply, and 8 and 12, is the plan
-(7, 10). It uses 27 lathe hours and 17 press hours, so the factory can make it.</p>
+<p>For example, halfway between (6, 8) and (8, 12) is the plan (7, 10). It uses 27
+lathe hours and 17 press hours, so the factory can make it.</p>
 <p>A region with this property is called <strong>convex</strong>: it has no dents and no
 holes. A region cut out by finitely many limits like these is called a
 <strong>polyhedron</strong>, and the proof above works for every one of them, so every
@@ -327,8 +324,8 @@ polyhedron is convex.</p>
 <h2 id="s1-4"><span class="alias" id="ch4"></span><span class="num">1.4</span>Value has a direction</h2>
 <p>Every point of the region is a plan the factory can make. Which one earns the
 most?</p>
-<p>A plan (t, f) is worth 3t + 5f thousand roubles. Plans can have the same value
-in different ways. (20, 0), (0, 12) and (10, 6) are each worth 60,000 roubles,
+<p>A plan (t, f) is worth 3t + 5f thousand roubles, and different plans can earn
+the same amount. (20, 0), (0, 12) and (10, 6) are each worth 60,000 roubles,
 and on the page they line up, for the same reason the lathe's plans did in
 section 1.2. Giving up 5 batches of 3-ply loses 15,000 roubles, and 3 batches of
 5-ply win it back, wherever the plan starts. So the plans worth any one amount
@@ -345,10 +342,9 @@ corner. A straight line leaving a region with straight edges has to leave at a
 corner, or along a whole edge at once.</p>
 <p>So the picture already answers chapter 0's question. It is a picture, though,
 and it took two things for granted: that there is a last point to stop at, and
-that it has to be a corner. Sections 1.8 and 1.9 prove both. The proofs need one
-tool that explains all the lines so far at once: why each is straight, why
-the value lines are parallel, and which side of each is &quot;more&quot;. That tool is
-the dot product.</p>
+that it has to be a corner. Sections 1.8 and 1.9 prove both, and the proofs
+rest on the dot product, which explains why each line so far is straight, why
+the value lines are parallel, and which side of each line is &quot;more&quot;.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> Plans of equal value lie on parallel lines, and sliding the line towards more value until it last touches the region finds the best plan, at a corner.</p>
 </blockquote>
@@ -363,12 +359,11 @@ written a·x. So the lathe hours are a·x, and the lathe limit is a·x ≤ 32. E
 limit in this guide has this form: a vector of numbers, one per product, dotted
 with the plan. We will call each one a <strong>row</strong>, since in a table of the problem
 that is what it is.</p>
-<p>The dot product also has a geometric meaning, and that is what makes the
-pictures work. Write |x| for the length of the arrow x; by Pythagoras,
-|x| = √(t² + f²). If θ is the angle between the two arrows,
-a·x = |a| |x| cos θ. The part |x| cos θ is the length of x's <strong>shadow</strong> on a:
-drop a line from the tip of x at right angles onto the line through a, and
-measure from the origin to where it lands.</p>
+<p>The dot product can also be read off the picture, as a length. Write |x| for the
+length of the arrow x; by Pythagoras, |x| = √(t² + f²). If θ is the angle
+between the two arrows, a·x = |a| |x| cos θ. The part |x| cos θ is the length of
+x's <strong>shadow</strong> on a: drop a line from the tip of x at right angles onto the line
+through a, and measure from the origin to where it lands.</p>
 <figure class="plate"><img src="chapters/05-the-dot-product/dot.gif" alt="A plan x of length 14 drawn from the origin swings from the 3-ply axis, through the direction of the lathe arrow a = (1, 2), up to the 5-ply axis. Its shadow on the line through a is a thick blue bar, the dashed drop from the tip of x meets that line at a right angle, and an arc marks the angle θ between x and a. Under the picture, 1 × t + 2 × f and |a| × |x| × cos θ give the same number at every moment: 14.0 on the 3-ply axis, 31.3 when x points along a, 28.0 on the 5-ply axis." loading="lazy"></figure>
 <p>The two readouts under the picture agree in every frame, one computed by
 multiplying and adding, the other by length × length × cos θ. Meanwhile x never
@@ -407,8 +402,8 @@ theorem this guide needs says it always does.</p>
 <p>|x|² = |p|² + |x − p|² ≥ |p|² = (a·x)² ÷ |a|².</p>
 <p>Multiply by |a|² and take square roots: |a·x| ≤ |a| |x|. Equality needs |x − p| = 0, which means x = s a. ∎</p>
 </blockquote>
-<p>In words: a shadow is never longer than the arrow that casts it. The next two
-chapters use it every time a dot product has to become a distance.</p>
+<p>In words: a shadow is never longer than the arrow that casts it. Sections 1.7
+and 1.8 use it every time a dot product has to become a distance.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> The dot product a·x multiplies matching entries and adds, and it equals |a| times the length of x's shadow on a, so a row measures how far each plan reaches in the direction of its arrow.</p>
 </blockquote>
@@ -428,19 +423,18 @@ hours moving the line 8 ÷ √5 ≈ 3.6 further along a.</p>
 <p>Why at right angles? Two plans on the same line use the same lathe time, so the
 move d from one to the other has a·d = 0. A dot product is zero only when
 cos θ = 0, so d is at right angles to a.</p>
-<p>So every move along the line is at right angles to a. The converse holds too,
-and it is what makes the set a whole line rather than some smaller piece of
-one. Take a plan y on the lathe line and any move d with a·d = 0. Then
-a·(y + d) = a·y + a·d = 32 + 0 = 32, so y + d is on the line as well. The
-lathe line is y plus every move at right angles to a. In the plane those moves
-are the multiples of (2, −1), a line. With n products, a·d = 0 is one equation
-in n unknowns, so its solutions fill a flat of n − 1 dimensions. That is a
-<strong>hyperplane</strong>.</p>
+<p>The converse also holds, and it is what makes the set a whole line and not a
+smaller piece of one. Take a plan y on the lathe line and any move d with
+a·d = 0. Then a·(y + d) = a·y + a·d = 32 + 0 = 32, so y + d is on the line as
+well. So the lathe line is y plus every move at right angles to a. In the plane those
+moves are the multiples of (2, −1), a line. With n products, a·d = 0 is one
+equation in n unknowns, so its solutions fill a flat of n − 1 dimensions. That
+is a <strong>hyperplane</strong>.</p>
 <figure class="plate"><img src="chapters/06-one-shadow-one-line/shadow.gif" alt="The lathe line and the arrow a = (1, 2), with a tick on the line through a at 32 ÷ √5 = 14.3. Step 1: a plan slides along the line from all 5-ply to 19 batches of 3-ply and 6.5 of 5-ply; its shadow, the blue bar, stays exactly at the tick and the readout stays at 32 hours. Step 2: the plan steps away from the origin, the bar grows past the tick and turns amber, and the plan is labelled over the lathe hours at 42 hours. Step 3: it steps back inside, the bar shrinks below the tick, and the plan is labelled lathe time to spare." loading="lazy"></figure>
 <p>While the plan slides along the line the bar stays put at the tick, though the
 plan travels a long way. The bar moves only when the plan moves along a, and
 the lathe readout moves with it.</p>
-<p>So the lathe line a·x = 32 is every plan whose shadow on a is
+<p>The lathe line a·x = 32 is therefore every plan whose shadow on a is
 32 ÷ √5 ≈ 14.3. It cuts the page into two halves: a·x &lt; 32 on the origin's
 side and a·x &gt; 32 on the far side. The arrow a points towards the side that
 uses more lathe time: a step s along a changes the lathe hours by
@@ -465,8 +459,8 @@ shadow along c. That is why the sweep slid along c.</p>
 <p>The plan (6, 14) is 2 lathe hours over its limit. How far is it, as a distance
 on the page, from the nearest plan that keeps the limit? Not 2: hours and
 distances are different units, and the faint copies in section 1.6's animation,
-8 hours apart, sat only 8 ÷ √5 apart on the page. The √5 is |a|, and this
-chapter shows why it converts one into the other.</p>
+8 hours apart, sat only 8 ÷ √5 apart on the page. The √5 is |a|, and the
+theorem below shows why it converts hours into distance.</p>
 <figure class="plate"><img src="chapters/07-how-far-from-a-limit/nearest.gif" alt="The plan x = (6, 14), 2 lathe hours over, just past the lathe line. A probe point y slides along the line from all 5-ply towards all 3-ply, with a dashed segment from x to y and a readout of its length. The length falls to its smallest value, 2 ÷ √5 ≈ 0.89, when y reaches (5.6, 13.2), where the segment meets the line at a right angle and points straight back along a; then it grows again. The final frame holds y at (5.6, 13.2) with a right-angle mark." loading="lazy"></figure>
 <blockquote class="proof">
 <p><strong>Theorem (distance to a line).</strong> Let g = a·x − b be how far a plan x is over the line a·y = b, counted in hours. The point of the line nearest to x is x − (g ÷ |a|²) a, and the distance is |g| ÷ |a|.</p>
@@ -481,9 +475,9 @@ and a is the direction that adds them fastest. Eight extra hours therefore move
 the line 8 ÷ √5 along a, and 32 hours put the line 32 ÷ √5 from the origin.</p>
 <h3>The region includes its own edge</h3>
 <p>A plan on the lathe line uses exactly 32 hours, which is allowed, so the
-region contains its edge. The distance above lets us say that precisely, in a
-form the next section can use: every point outside the region has a small disc
-around it that lies entirely outside. A set whose outside behaves like this is
+region contains its edge. The distance above lets us put this in the form
+section 1.8 needs: every point outside the region has a small disc around it
+that lies entirely outside. A set whose outside behaves like this is
 called <strong>closed</strong>.</p>
 <figure class="plate"><img src="chapters/07-how-far-from-a-limit/ball.gif" alt="A close-up of the lathe line near the plan x = (6, 14), which is 2 lathe hours over. Step 1 draws a disc of radius 2 around x, the excess in hours: it crosses the line, and the part inside the region is shaded amber. Step 2 shrinks the disc to radius 2 ÷ √5 ≈ 0.89, the true distance: it touches the line at (5.6, 13.2), which uses exactly 32 hours. Step 3 shrinks it to half that, 1 ÷ √5 ≈ 0.45, and a probe runs round its edge with a readout of the lathe hours it uses, which never falls below 33. The final frame reads: every point of the disc is over the lathe hours, so the outside is open." loading="lazy"></figure>
 <blockquote class="proof">
@@ -514,8 +508,8 @@ part.</li>
 <blockquote class="aside">
 <p><strong>Aside: how much the ice will hold.</strong> During the siege of Leningrad, from 1941 to 1944, the city's lifeline each winter was a road across the frozen Lake Ladoga, and every convoy faced a limit of this kind: how much load, at what speed and spacing, before the ice gives way. Physicists of the Leningrad Physico-Technical Institute worked out the dangerous speeds and the safe distance between trucks. Kantorovich, a professor at the navy's engineering school during the war, belonged to a group that in 1943 derived formulas for the strength of the ice under load, and their recommendations were used that winter. Stories that he walked out between the trucks to check are often told, but rest on no firm source.</p>
 </blockquote>
-<p>Being closed sounds like a technicality, and it is exactly what section 1.8
-needs to show that a best plan exists at all.</p>
+<p>Being closed sounds like a technicality, but section 1.8 needs it to show that
+a best plan exists at all.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> A plan that breaks a·x ≤ b by g hours lies |g| ÷ |a| from the line, so every point outside the region keeps a small disc of room around it, and the region is closed.</p>
 </blockquote>
@@ -524,8 +518,8 @@ needs to show that a best plan exists at all.</p>
 granted that there is a last point. Some regions have none.</p>
 <figure class="plate"><img src="chapters/08-is-there-a-best-plan/no_best.png" alt="Two regions where no plan is best. Left: a mill with no lathe or press limit, only t ≥ 0 and f ≥ 0; lines of equal value for c = (3, 5) at 20,000, 40,000 and 60,000 roubles move out without end. Right: the mill with its press edge drawn dashed, as if using exactly 20 press hours were forbidden, and the value arrow c = (1, 1); plans worth 19,000, 19,900 and 19,990 roubles approach the missing edge, where the value would be 20,000 roubles, and none reaches it." loading="lazy"></figure>
 <p>The left region is not bounded: 3t + 5f grows without end and every plan is
-beaten by another. The right region is not closed. With value t + f, which is
-just the press hours, every plan is worth less than 20,000 roubles and plans
+beaten by another. The right region is not closed. With value t + f, which equals
+the press hours, every plan is worth less than 20,000 roubles and plans
 come as close to 20,000 as you like, but none is worth 20,000. Section 1.7's
 proposition that every polyhedron is closed is what rules this out for the
 mill.</p>
@@ -564,11 +558,11 @@ Nearby plans have nearby values.</li>
 <p><strong>In one sentence.</strong> A continuous value on a closed, bounded region always reaches a largest value, and the mill's region is both closed and bounded, so it has a best plan.</p>
 </blockquote>
 <h2 id="s1-9"><span class="alias" id="ch9"></span><span class="num">1.9</span>Why the best plan is a corner</h2>
-<p>The mill has a best plan. Section 1.4's sweep suggested it sits at a corner, and
-that matters: four corners can be checked by hand, and infinitely many plans
-cannot. To prove it, &quot;corner&quot; needs a definition sharper than &quot;a point that
-looks pointed&quot;. The useful one says that a corner cannot be the middle of
-anything.</p>
+<p>The mill has a best plan, and section 1.4's sweep suggested it sits at a corner.
+If that is always so, four corners checked by hand settle the question for
+infinitely many plans. To prove it, &quot;corner&quot; needs a definition sharper than &quot;a
+point that looks pointed&quot;. The useful one says that a corner cannot be the
+middle of anything.</p>
 <blockquote class="proof">
 <p><strong>Definition.</strong> A <strong>corner</strong> of the region is a plan that is not the midpoint of two different plans.</p>
 </blockquote>
@@ -710,9 +704,10 @@ of them is best:</p>
 <p>So the question &quot;which of infinitely many plans is best?&quot; becomes &quot;which of
 four corners is best?&quot;. The count grows fast. With 50 products and 100 rows, a
 crossing point is a choice of 50 rows out of 100, and there are up to
-C(100, 50) ≈ 1.01 × 10²⁹ of them to try. That is what the simplex method in section 5.1 is for.</p>
-<p>Even small problems were already too large in practice. In the autumn of 1947
-Jack Laderman at the National Bureau of Standards tried the new method on
+C(100, 50) ≈ 1.01 × 10²⁹ of them to try. That is what the simplex method in
+section 5.1 is for.</p>
+<p>Problems far smaller than that were already slow work by hand. In the autumn of
+1947 Jack Laderman at the National Bureau of Standards tried the new method on
 George Stigler's diet problem: the cheapest mix of 77 foods that meets nine
 nutritional needs. Nine clerks with hand-operated desk calculators took about
 120 working days between them. The answer, $39.69 a year at 1939 prices, beat
@@ -722,8 +717,9 @@ Stigler's own careful guess by 24 cents.</p>
 </blockquote>
 <h2 id="s1-10"><span class="alias" id="ch10"></span><span class="num">1.10</span>Two prices that prove it</h2>
 <p>Four corners are easy to compare. The 10²⁹ crossings of a fifty-product
-problem are not, and comparing is what Kantorovich gave up on. His shortcut proves a plan best
-while checking no other plan at all, and at the mill it takes two numbers.</p>
+problem are not, and Kantorovich found a way to avoid comparing them. His
+shortcut proves a plan best without checking any other plan, and at the mill it
+takes two numbers.</p>
 <p>Suppose a buyer offered to take the mill's time off its hands at 2,000 roubles
 a lathe hour and 1,000 a press hour. At those rates a batch of 3-ply uses
 2,000 + 1,000 = 3,000 roubles' worth of time, and a batch of 5-ply uses
@@ -731,7 +727,7 @@ a lathe hour and 1,000 a press hour. At those rates a batch of 3-ply uses
 fetch. So whatever the mill makes is worth what the buyer would pay for the
 hours it uses, and the mill cannot use more than all of its hours, which would
 fetch 32 × 2,000 + 20 × 1,000 = 84,000 roubles. No plan can earn more than
-84,000, and (8, 12) earns exactly that. Chapter 0's question is answered.</p>
+84,000, and (8, 12) earns exactly that, which answers chapter 0's question.</p>
 <h3>The same proof, drawn</h3>
 <p>At 8 batches of 3-ply and 12 of 5-ply the lathe and press hours are both used
 up. Take any other plan x and the move d = x − (8, 12) that gets there. The
@@ -745,10 +741,9 @@ press hours are never positive, since no move that stays in the region can use
 more of a resource that is already used up. Two times something no bigger than
 zero, plus one times something no bigger than zero, cannot be positive, so no
 plan has more value than 84,000 roubles.</p>
-<p>The weights 2 and 1 are the buyer's prices, in thousands of roubles an hour.
-The value arrow c splits into the arrows of the two tight rows, and the
-weights of the split are the prices. Kantorovich called numbers like these
-<strong>resolving multipliers</strong>; most books now call them <strong>dual prices</strong> or shadow prices, and
+<p>The weights in this split of c, 2 and 1, are the buyer's prices, in thousands
+of roubles an hour. Kantorovich called numbers like these <strong>resolving
+multipliers</strong>; most books now call them <strong>dual prices</strong> or shadow prices, and
 section 3.1 shows how to find them for any linear program.</p>
 <p>The argument needs both multipliers to be positive, which in the picture means
 c points between the two tight rows' arrows. All 5-ply, (0, 16), shows what
@@ -756,13 +751,13 @@ happens otherwise. The tight rows there are the lathe, arrow (1, 2), and the
 axis t = 0, arrow (−1, 0). The value arrow still splits along them,
 c = (3, 5) = 2.5 × (1, 2) − 0.5 × (−1, 0), but one multiplier is negative. A
 move that stays in the region makes (−1, 0)·d ≤ 0, and −0.5 times a negative
-number is positive, so the argument fails. It fails for a real reason. The move
-d = (2, −1), two batches of 3-ply for one of 5-ply, changes the lathe hours by
-0 and (−1, 0)·d by −2, and gains 2.5 × 0 − 0.5 × (−2) = 1, that is 1,000
-roubles. That is the swap from chapter 0. A negative multiplier marks the row
+number is positive, so the argument fails, and the failure points to a better
+plan. The move d = (2, −1), two batches of 3-ply for one of 5-ply, changes the
+lathe hours by 0 and (−1, 0)·d by −2, and gains 2.5 × 0 − 0.5 × (−2) = 1, that
+is 1,000 roubles: the swap from chapter 0. A negative multiplier marks the row
 to step away from, and t = 0 is the one the simplex walk in chapter 0 left on
-its second step. That is how the walk decides where to go next, and section 5.1
-builds it from exactly this test.</p>
+its second step. This is how the walk decides where to go next, and section 5.1
+builds it from this test.</p>
 <h3>Turn the arrow and the corner moves</h3>
 <p>What if 5-ply were worth much more, or much less? Before looking, guess where
 the best plan goes.</p>
@@ -784,12 +779,11 @@ ends are still corners, so checking corners still finds the best value.</p>
 sentences, and this chapter turns sentences into rows: what a linear program
 can say with a little ingenuity, and the yes-or-no decisions it cannot.</p>
 <h2 id="s2-1"><span class="alias" id="ch11"></span><span class="num">2.1</span>Writing a problem down</h2>
-<p>Every section so far began from a finished table of hours. Real problems
-arrive as sentences instead, and some of them do not sound linear at all.
-Kantorovich's own factory was like this: its products had to come out in fixed
-proportions, and it wanted as much as possible in those proportions. This
-chapter is about the step from the sentence to the rows, and a few tricks that
-turn requests which do not look linear into rows that are.</p>
+<p>Some of those sentences do not sound linear at all. Kantorovich's own factory
+was like this: its products had to come out in fixed proportions, and it
+wanted as much as possible in those proportions. We start with the plain step
+from a sentence to rows, then turn to requests like his that do not look
+linear but can be written as rows that are.</p>
 <h3>From words to rows</h3>
 <p>The first step is to choose the <strong>variables</strong>, the numbers the problem will
 decide. Tovey suggests a good test for them. Imagine running the mill by text
@@ -901,13 +895,13 @@ y = y⁺ − y⁻ with y⁺, y⁻ ≥ 0, and minimize y⁺ + y⁻.</p>
 the whole region above it. Minimizing slides down to the point of the V, but
 maximizing climbs off the top, since nothing in z ≥ y and z ≥ −y stops z from
 growing. Tovey's example is &quot;maximize |y| subject to y = 1&quot;. The answer is
-plainly 1, but the linear program &quot;maximize y⁺ + y⁻ subject to y⁺ − y⁻ = 1&quot;
+1, but the linear program &quot;maximize y⁺ + y⁻ subject to y⁺ − y⁻ = 1&quot;
 allows (1 + s, s) for every s ≥ 0, worth 1 + 2s, and has no best plan. The
 honest way to maximize |y| over −1 ≤ y ≤ 2 is to compare the two ends. With
 many such terms the ends to compare multiply, which is why maximizing a
 maximum is not a linear program.</p>
 <h3>The largest disc that fits</h3>
-<p>The same two ideas, one new variable and Cauchy–Schwarz (section 1.5), turn a
+<p>One new variable and Cauchy–Schwarz (section 1.5) are enough to turn a
 question of geometry into a linear program: what is the largest disc that
 fits inside the mill's region?</p>
 <blockquote class="proof">
@@ -921,26 +915,26 @@ in t, f and r:</p>
 <p>√5 and √2 are only numbers, so every row is linear.</p>
 <figure class="plate"><img src="chapters/11-writing-it-down/disc.gif" alt="The mill's region with a disc whose centre (r, r) climbs the diagonal from the origin, so it always touches both axes while its radius r grows. The readout gives the press row t + f + √2 r and the lathe row t + 2f + √5 r at the current disc. At r = 20 − 10√2 ≈ 5.86 the press row reaches 20 and the disc touches the press line; the lathe row is 30.67, short of 32, and the disc stays 0.59 away from the lathe line. The final frame reads: the largest disc touches the press line and both axes, not the lathe line." loading="lazy"></figure>
 <p>The largest disc has centre (r, r) with r = 20 − 10√2 ≈ 5.86. It touches both
-axes and the press line, and misses the lathe line by 0.59. Section 1.10's move
-proves nothing larger fits. Take multipliers 1, 1, 1 on the press row and the
-two axis rows:</p>
+axes and the press line, and misses the lathe line by 0.59. Adding rows again
+proves that nothing larger fits. Take multipliers 1, 1, 1 on the press row and
+the two axis rows:</p>
 <p>(t + f + √2 r) + (r − t) + (r − f) = (2 + √2) r ≤ 20,</p>
 <p>so every disc that fits has r ≤ 20 ÷ (2 + √2) = 20 − 10√2.</p>
 <p>Three best answers have now been proved by adding rows with multipliers that
 are not negative: the two prices of section 1.10, the 10 complete sets, and this
-disc. Section 3.1 turns that move into a method. First, section 2.2 turns more
-requests into rows.</p>
+disc. Section 3.1 turns that move into a method. Before that, section 2.2
+writes more requests as rows.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> Write each decision as a number with a unit and each rule as a row whose units agree; a request that maximizes a minimum or minimizes a maximum becomes linear with one new variable that the objective pushes against its rows.</p>
 </blockquote>
 <h2 id="s2-2"><span class="alias" id="ch12"></span><span class="num">2.2</span>More rows from words</h2>
-<p>Section 2.1 used one trick in several disguises: a new variable, held on one
-side by rows and pushed against them by the objective. This section goes
-through the rest of a modeller's usual stock on the mill: costs that get steeper, penalties for falling short, mixtures
-with a required proportion, stock carried from one week to the next, plans
-made before an order is known, and one more disc. Each comes with the
-question that keeps it honest. Does the objective really push the new
-variable to where the words say it is?</p>
+<p>Section 2.1 used one trick over and over: a new variable, held on one side by
+rows and pushed against them by the objective. The rest of a modeller's usual
+stock works the same way on the mill: costs that get steeper, penalties for
+falling short, mixtures with a required proportion, stock carried from one
+week to the next, plans made before an order is known, and one more disc. For
+each one we ask whether the objective pushes the new variable to where the
+words say it is.</p>
 <blockquote class="aside">
 <p><strong>History.</strong> Kantorovich's 1939 booklet, <em>Mathematical Methods of Organizing and Planning Production</em>, grew from a talk he gave at Leningrad State University on 13 May 1939. The plywood problem is only its second appendix. Its chapters work through other kinds of plan, among them the best distribution of arable land between crops. It reached English readers in 1960, in <em>Management Science</em>, because Tjalling Koopmans, who later shared the Nobel prize with him, pushed for its translation.</p>
 </blockquote>
@@ -959,8 +953,8 @@ is <strong>piecewise linear and concave</strong>.</p>
 <p><strong>Theorem (convex and concave pieces).</strong> If g1, …, gk are linear, then h(x) = max gi(x) is convex: h(λx + (1 − λ)y) ≤ λh(x) + (1 − λ)h(y) for every x, y and 0 ≤ λ ≤ 1. Likewise min gi(x) is concave, with the inequality reversed.</p>
 <p><strong>Proof.</strong> Fix x, y and λ, and let gj be the piece that attains the maximum at the point λx + (1 − λ)y. Linearity gives gj(λx + (1 − λ)y) = λgj(x) + (1 − λ)gj(y). Each piece is at most the maximum, so gj(x) ≤ h(x) and gj(y) ≤ h(y). Both λ and 1 − λ are nonnegative, which keeps those inequalities pointing the same way after multiplying, so h(λx + (1 − λ)y) ≤ λh(x) + (1 − λ)h(y). For the minimum, apply this to the pieces −gi, because min gi = −max(−gi). ∎</p>
 </blockquote>
-<p>In pictures, the graph of a convex function never rises above the straight
-segment joining two of its points. It bends up, never down.</p>
+<p>In a picture, the graph of a convex function bends upward: it never rises
+above the straight segment joining two of its points.</p>
 <p>The mill now earns 3t + 5f − h(u), with t + 2f ≤ 32 + u, and h is not
 linear. Section 2.1's trick works again, the other way up. Add one variable z,
 the overtime bill, with two rows z ≥ u and z ≥ 3u − 8, and subtract z from
@@ -1019,16 +1013,14 @@ shortfall&quot;, never &quot;u is the shortfall&quot;. Only the objective can ma
 equal.</p>
 <h3>A required proportion</h3>
 <p>Suppose a buyer insists that at least three batches in five be 3-ply:
-t ÷ (t + f) ≥ 3/5. A ratio is not linear. But when t + f &gt; 0, both sides can
-be multiplied by t + f without turning the inequality round, because t + f is
-positive:</p>
+t ÷ (t + f) ≥ 3/5. A ratio is not linear, but when t + f &gt; 0 we can multiply
+both sides by t + f, and a positive factor does not turn the inequality round:</p>
 <p>5t ≥ 3(t + f), that is 3f − 2t ≤ 0.</p>
 <p>This is the line f = (2/3)t through the origin, with the allowed side below
-it. It passes through the origin for a reason. Doubling a plan doubles both t
-and t + f, so the ratio does not change, and every rule about proportions
-gives a line through (0, 0). The same rows describe blending in general: if
-ingredient i has quality qi and the mixture must average at least q̄, then
-Σ qi xi ÷ Σ xi ≥ q̄ becomes Σ (qi − q̄) xi ≥ 0.</p>
+it. Doubling a plan doubles both t and t + f and leaves the ratio unchanged,
+so every rule about proportions gives a line through (0, 0). The same rows
+describe blending in general: if ingredient i has quality qi and the mixture
+must average at least q̄, then Σ qi xi ÷ Σ xi ≥ q̄ becomes Σ (qi − q̄) xi ≥ 0.</p>
 <figure class="plate"><img src="chapters/12-more-rows/ratio.png" alt="The mill's region with the proportion line 3f = 2t drawn through the origin. The part of the region above it, where more than two batches in five are 5-ply, is hatched out. The remaining region has corners (0, 0), (20, 0) and (12, 8). The best corner (12, 8) is marked with its value, 76, and the old best corner (8, 12), value 84, is marked as cut off. A small note at the origin reads &quot;0 of 0: passes the row, ratio undefined&quot;." loading="lazy"></figure>
 <p>The best plan is now (12, 8), worth 76,000 roubles, so the rule costs 8,000.
 Multipliers 19/5 on the press row and 2/5 on the proportion row prove it,
@@ -1089,12 +1081,11 @@ week-1 buyer. The week-2 lathe gets 0, because 12 of its hours are idle. As
 in section 1.10, each price times the amount of its resource, added up, is a
 ceiling on every plan: 32 × 1 + 20 × 2 + 10 × 5 + 8 × 1 = 130, and the plan
 reaches it. The balances add nothing to that bill, since their right-hand
-sides are 0, but their prices differ by exactly the cost of storage, 5 − 4 = 1: a batch of 5-ply in week 1 is worth
-what it will fetch in week 2, less the cost of keeping it. Section 3.2 shows
-how to read prices like these.</p>
-<p>The same balance governs every network: water through pipes, passengers
-through airports, money through accounts. At every node, what comes in equals
-what goes out.</p>
+sides are 0, but their prices differ by exactly the cost of storage,
+5 − 4 = 1: a batch of 5-ply in week 1 is worth what it will fetch in week 2,
+less the cost of keeping it. Section 3.2 shows how to read prices like these.</p>
+<p>Balance rows of this kind describe any network, from pipes carrying water to
+accounts carrying money. At every node, what comes in equals what goes out.</p>
 <h3>Deciding before the order is known</h3>
 <p>Go back to one week and the order of 5-ply, with a penalty of 3 thousand
 roubles per missing batch. But now the order will be either 12 or 16 batches,
@@ -1105,9 +1096,8 @@ both ≥ 0. With probabilities p12 and p16, the mill maximizes its expected
 earnings,</p>
 <p>3t + 5f − 3(p12 u12 + p16 u16).</p>
 <p>That is still linear, because the probabilities are numbers known in
-advance, not variables. The plan has no label for the case; the shortfalls
-do. That difference is the whole model: a decision made now cannot depend on
-something learned later.</p>
+advance. The shortfalls carry a label for the case and the plan does not,
+because a decision made now cannot depend on something learned later.</p>
 <p>Between 12 and 16 batches, each extra batch of 5-ply costs 1, sliding along
 the lathe line. It saves 3 only if the order turns out to be 16, so 3 × p16
 on average. It is worth making when 3p16 &gt; 1, that is when p16 &gt; 1/3:</p>
@@ -1118,12 +1108,12 @@ on average. It is worth making when 3p16 &gt; 1, that is when p16 &gt; 1/3:</p>
 84 − 3 × ¼ × 4 = 81 thousand roubles.</li>
 </ul>
 <p>In neither case is it the plan for the average order, which would be 14
-batches when p16 = ½ and 13 when p16 = ¼. What decides is the chance of the
-larger order against the ratio of cost to penalty.</p>
+batches when p16 = ½ and 13 when p16 = ¼. What decides is whether p16 is
+above 1/3, the cost of an extra batch divided by the penalty it saves.</p>
 <h3>The smallest disc that reaches every line</h3>
-<p>Section 2.1 found the largest disc inside the region. The opposite question has
-a different answer: the smallest disc that meets all four lines, the lathe
-line, the press line and the two axes, wherever its centre is. A disc of
+<p>Section 2.1 found the largest disc inside the region. Now ask for the smallest
+disc that meets all four lines, the lathe line, the press line and the two
+axes, wherever its centre is. A disc of
 radius r centred at x meets the line a·y = b exactly when the distance from x
 to the line is at most r, and section 1.7 measured that distance:</p>
 <p>r ≥ |a·x − b| ÷ |a|  for each of the four lines.</p>
@@ -1143,9 +1133,9 @@ divided by 3 + √5, and add. The t and f terms cancel, the r terms add to r,
 and what is left is r ≥ 32 ÷ (3 + √5). The multipliers are positive, so the
 inequalities keep their direction. The press line plays no part: the disc
 crosses it, 5.50 from the centre.</p>
-<p>The two discs answer opposite questions. The disc inside must keep away from
-its nearest line, and the press stops it. The disc that reaches must get to
-its farthest line, and the lathe stops it.</p>
+<p>So the press limits the disc inside, which must keep away from its nearest
+line, and the lathe limits the disc that reaches, which must get to its
+farthest one.</p>
 <blockquote class="aside">
 <p><strong>Aside: moving earth, and cement.</strong> The oldest problem that turns into a linear program is Gaspard Monge's, from 1781: earth dug from some places must fill holes in others, each load costs its weight times the distance it travels, and the question is which digging goes to which hole. In 1930 A. N. Tolstoi planned Soviet rail shipments of cement, salt and other freight from 10 sources to 68 destinations, by hand, and decades later Alexander Schrijver checked his plan with CPLEX: it was optimal. Kantorovich took up Monge's question in 1942, with the masses spread continuously over space, and his version grew into the modern theory of optimal transport, for which Alessio Figalli received a Fields Medal in 2018.</p>
 </blockquote>
@@ -1155,13 +1145,12 @@ cheap hours only after the dear ones&quot;.</p>
 <p><strong>In one sentence.</strong> A new variable means what the words say only if the objective pushes it against its rows. Before trusting one, ask which way the objective moves it, and what stops it.</p>
 </blockquote>
 <h2 id="s2-3"><span class="alias" id="ch13"></span><span class="num">2.3</span>Yes-or-no decisions</h2>
-<p>Sections 2.1 and 2.2 turned one request after another into rows. Some requests
-resist. &quot;Either none, or at least 14.&quot; &quot;Pay the setup only if the line runs.&quot;
-&quot;One rule or the other.&quot; Each of them contains an <em>or</em> or an <em>if</em>: a choice
-between two situations, with different rules in each. This section shows why
-no linear program can express such a choice. Then it adds the one ingredient
-that can, a variable allowed only the values 0 and 1, and counts what that
-ingredient costs.</p>
+<p>The overtime with a cheap second crew could not be written as rows, and it is
+not the only such request. &quot;Either none, or at least 14.&quot; &quot;Pay the setup only
+if the line runs.&quot; &quot;One rule or the other.&quot; Each contains an <em>or</em> or an <em>if</em>:
+a choice between two situations, with different rules in each. We first prove
+that no linear program can express such a choice, then add a variable allowed
+only the values 0 and 1, which can, and count what it costs.</p>
 <h3>A rule no list of limits can make</h3>
 <p>The 5-ply buyer now takes either nothing or a full contract of at least 14
 batches. The plans that obey are those with f = 0 and those with f ≥ 14. Both
@@ -1170,17 +1159,16 @@ batches. The plans that obey are those with f = 0 and those with f ≥ 14. Both
 <p>Section 1.3 proved that every region cut out by limits is convex: the segment
 between any two of its plans stays inside. The plans that obey the buyer
 include two points and leave out the point halfway between them, so they are
-not convex, and no list of limits, however long, has them as its region. The
-words cannot be written as a linear program at all.</p>
+not convex, and no list of limits, however long, has them as its region.</p>
 <figure class="plate"><img src="chapters/13-yes-or-no/union.png" alt="The mill's region with the plans that obey &quot;f = 0 or f ≥ 14&quot; drawn in blue: the bottom edge from (0, 0) to (20, 0), and the cap of the region above the line f = 14, with corners (0, 14), (4, 14) and (0, 16). The rest of the region is greyed out. A dashed segment joins (20, 0) to (4, 14), and its midpoint (12, 7) is marked with a cross and the label &quot;midpoint, not allowed&quot;. The plan (8, 12) is marked in amber with the label &quot;relaxation: 84, not a real plan&quot;, and (4, 14) is marked in blue with &quot;best real plan: 82&quot;." loading="lazy"></figure>
 <h3>A variable that is 0 or 1</h3>
 <p>Add a variable z that can only be 0 or 1, read as &quot;the contract is taken&quot;.
 Then write</p>
 <p>14z ≤ f ≤ 16z.</p>
-<p>A pair of rows like this is trusted only after checking both cases by hand.
-At z = 0 they say 0 ≤ f ≤ 0, so f = 0. At z = 1 they say 14 ≤ f ≤ 16. Why
-16? The lathe alone allows at most 32 ÷ 2 = 16 batches of 5-ply, so f ≤ 16
-removes no plan the mill could make anyway.</p>
+<p>Before trusting a pair of rows like this, we check both cases by hand. At
+z = 0 they say 0 ≤ f ≤ 0, so f = 0. At z = 1 they say 14 ≤ f ≤ 16. The 16
+comes from the lathe, which alone allows at most 32 ÷ 2 = 16 batches of
+5-ply, so f ≤ 16 removes no plan the mill could make anyway.</p>
 <p>A problem whose rows and objective are linear, but with some variables
 restricted to whole numbers, is called a <strong>mixed-integer linear program</strong>.
 Despite the name, the whole-number rule takes it outside linear programming,
@@ -1247,11 +1235,10 @@ and keeps 83,000 roubles.</p>
 <figure class="plate"><img src="chapters/13-yes-or-no/either_or.png" alt="The mill's region with the two strips allowed by the rule: t ≤ 6 on the left and f ≤ 6 along the bottom, together an L shape, shaded blue. The best plan of each strip is marked: (6, 13) worth 83 and (14, 6) worth 72. A rust line f = 12 crosses the left strip, labelled &quot;M2 = 6: row reads f ≤ 12 even when switched off&quot;. The part of the left strip above it, which contains (6, 13), is hatched as wrongly removed. The point (6, 12), worth 78, is marked as the answer that model gives." loading="lazy"></figure>
 <p>Now take M2 = 6, too small by 4. At z = 0 the second row should be switched
 off, but it still says f ≤ 12. That removes (6, 13), and the model reports
-(6, 12), worth 78. Nothing warns that anything went wrong: the wrong answer
-looks like every other answer. So M pulls both ways. Too small, and it can
-cut off the true best plan. Too large, and it weakens the relaxation, as in
-the setup. The right M is the smallest valid one, computed from the rows
-rather than guessed.</p>
+(6, 12), worth 78, and nothing in the output warns that this plan is not the
+best. So M can fail in two directions. Too small, it can cut off the true
+best plan; too large, it weakens the relaxation, as in the setup. The right M
+is the smallest valid one, computed from the other rows by the theorem above.</p>
 <p>The overtime of section 2.2, where the second crew was cheaper than the first,
 needs the same tool. Let w = 1 mean the second crew is called. Then u1 ≥ 4w
 says the first crew's 4 hours are used up before the second crew starts, and
@@ -1266,24 +1253,27 @@ a linear program.</p>
 <p>The relaxation's ceiling came from a blunt argument: a larger set has a best
 value at least as large. Section 1.10's two prices gave a sharper ceiling, one
 that met the best plan exactly. From here on the guide stays with linear
-programs, and the next section asks where such prices come from.</p>
+programs, and section 3.1 asks where such prices come from.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> Limits only ever cut out convex regions, so a rule with an &quot;or&quot; in it needs a variable that is 0 or 1; check both of its values by hand, and use the smallest M that removes nothing it should not.</p>
 </blockquote>
 <div class="part" id="chapter3"><p class="part-num">Chapter 3</p><p class="part-title">Duality</p></div>
-<p>Every linear program has a second one hiding behind it, about prices, built
-from the same numbers, and the two meet at the best plan. This chapter finds
-it, and reads the prices three ways: as a buyer's offer, as the worth of one
-more hour, and as charges for breaking a limit.</p>
+<p>Every linear program has a second one behind it, about prices, built from the
+same numbers, and the two meet at the best plan. We reach that second problem,
+the dual, by two routes. Section 3.1 gets there through a story: a buyer offers
+to rent the mill's hours, and asks what offer the mill cannot refuse. Section
+3.3 gets there with no story, by letting the mill break its limits and
+charging it for each hour it oversteps, a device called the Lagrangian. In
+between, section 3.2 asks what one more hour is worth to the mill.</p>
 <h2 id="s3-1"><span class="alias" id="ch14"></span><span class="num">3.1</span>Someone buying the hours</h2>
 <p>Section 1.10 proved the plan (8, 12) best with two prices: 2,000 roubles for a
 lathe hour and 1,000 for a press hour. Section 2.1 proved two more answers
 best the same way. Each time, every row got a multiplier that was not
 negative, the rows were added up, and the value appeared on the left with a
 number on the right. And each time the multipliers were found by staring at
-the answer. Where do they come from? Section 1.10 pictured a buyer for the mill's
-hours. This section takes the buyer seriously, and the buyer turns out to have a linear program of their own, built from the same
-numbers as the mill's.</p>
+the answer. Where do they come from? Section 1.10 pictured a buyer for the
+mill's hours. Here we take that buyer seriously, and find that the buyer has a
+linear program of their own, built from the same numbers as the mill's.</p>
 <h3>An offer for the whole stock</h3>
 <p>Suppose a buyer offers to rent every hour the mill has: y₁ roubles (in
 thousands) for each lathe hour and y₂ for each press hour. The mill would be
@@ -1333,8 +1323,8 @@ hours one batch uses. The stocks 32 and 20, the right-hand side of the mill's
 rows, have become the buyer's costs, and the values 3 and 5 have become the
 right-hand side of the buyer's rows. With the matrix A of section 2.1, the
 mill's problem is maximize c·x with Ax ≤ b and x ≥ 0, and the buyer's is
-minimize y·b with yA ≥ c and y ≥ 0. Nothing new has been added. The same
-numbers are read down the columns instead of across the rows.</p>
+minimize y·b with yA ≥ c and y ≥ 0. No number has been added: the buyer reads
+the mill's table down its columns.</p>
 <p>An offer is a pair of numbers (y₁, y₂), so by section 1.1 it is a point, in a
 new plane whose axes are prices instead of batches. Each of the buyer's rows
 is a line in that plane, with the fair offers on one side, and the fair
@@ -1389,8 +1379,8 @@ second step.</p>
 offer is a ceiling over the whole region of plans, and a single plan is a
 floor under every offer. When a plan and an offer meet, as (8, 12) and (2, 1)
 meet at 84, neither can be improved: the plan touches a ceiling, and the
-offer touches a floor. That is section 1.10's proof again, now as a
-consequence of a theorem instead of a lucky piece of arithmetic.</p>
+offer touches a floor. Section 1.10's proof was this theorem, applied by hand
+to one plan and one offer.</p>
 <blockquote class="aside">
 <p><strong>Corollary.</strong> (i) If a plan x and a fair offer y have c·x = y·b, both are best. (ii) If the mill's values have no upper limit, there is no fair offer. (iii) If fair offers can be made as cheap as you like, there is no plan.</p>
 <p><strong>Proof.</strong> (i) Every plan x′ has c·x′ ≤ y·b = c·x, and every fair offer y′ has y′·b ≥ c·x = y·b. (ii) A fair offer y would cap every plan's value at y·b. (iii) A plan x would put a floor c·x under every bill. ∎</p>
@@ -1413,10 +1403,9 @@ mend it.</p>
 <figure class="plate"><img src="chapters/14-buying-the-hours/signs.png" alt="Two panels in the plane of plans, each with the quadrant of plans with t, f ≥ 0. Left: the fair offer (3, 0) gives yA − c = (0, 1), drawn as an arrow; the half-plane of plans where (yA − c)·x ≥ 0, every plan with f ≥ 0, contains the whole quadrant, so the first step of the proof holds at every plan. Right: the offer (1, 2) prices 5-ply's hours at 4, below its value 5, so yA − c = (0, −1); that half-plane leaves out every plan that makes any 5-ply, shaded amber. The plan (0, 16) is marked there: it earns 80, and the offer's bill is 72, so the would-be ceiling is below it." loading="lazy"></figure>
 <p>The picture shows what a broken sign costs. With yA − c = (0, −1), the
 offer undervalues 5-ply, and the first step fails for every plan that makes
-some. At (0, 16) the plan earns 80 while the bill is 32 + 40 = 72. A price
-list that is not fair puts no ceiling on anything.</p>
-<p>So the rule is: choose each sign so that every term in the proof is ≥ 0,
-whatever the plan does. For a maximization:</p>
+some. At (0, 16) the plan earns 80 while the bill is 32 + 40 = 72.</p>
+<p>To keep the ceiling, each sign in the dual is chosen so that every term in the
+proof is ≥ 0, whatever the plan does. For a maximization:</p>
 <div class="overflow-x"><table>
 <thead>
 <tr>
@@ -1461,8 +1450,8 @@ whatever the plan does. For a maximization:</p>
 <p>Each line is forced. A fixed number times an unknown number of known sign is
 ≥ 0 every time only if the fixed number has that same sign, and a fixed
 number times an unknown of either sign is ≥ 0 every time only if the fixed
-number is 0. That is the whole table, and there is nothing to memorize: it
-can be rebuilt from the chain whenever it is needed.</p>
+number is 0. Those two facts give every line, so the table need not be
+memorized; it can be rebuilt from the chain whenever it is needed.</p>
 <p>For a minimization the chain runs the other way, c·x ≥ (yA)·x = y·(Ax) ≥ y·b,
 so every term must be ≤ 0 instead, and every line flips: a ≥ row gets
 yᵢ ≥ 0, a ≤ row gets yᵢ ≤ 0, an = row a free yᵢ, xⱼ ≥ 0 gets (yA)ⱼ ≤ cⱼ,
@@ -1480,7 +1469,7 @@ the starting point. A textbook that writes the pair as minimize c·x with
 Ax ≥ b, x ≥ 0 and maximize y·b with yA ≤ c, y ≥ 0 is writing the mill and
 the buyer with their names swapped.</p>
 <h3>The three proofs, again</h3>
-<p>Every proof of a best answer so far was a fair offer in disguise.</p>
+<p>Every proof of a best answer so far used a fair offer without naming it.</p>
 <ul>
 <li><strong>Section 1.10.</strong> The multipliers 2 and 1 on the lathe and press rows are the buyer's cheapest offer. Its bill, 84, meets the plan (8, 12).</li>
 <li><strong>Section 2.1, complete sets.</strong> The rows were lathe, press, z − t ≤ 0 and z − f ≤ 0, and the multipliers were 0, ½, ½ and ½. They are a fair offer for the problem &quot;maximize z&quot;: the column of t gets ½ − ½ = 0 against a value of 0, the column of f the same, and the column of z gets ½ + ½ = 1 against a value of 1. The bill is ½ × 20 = 10, which is where the plan (10, 10, 10) sits.</li>
@@ -1495,7 +1484,7 @@ three times later: twice in section 4.7, from Farkas's lemma, which is
 separation written as algebra, and from the directions at a best plan; and
 once more in section 5.2, from the walk of the simplex method. Until then it
 stays a promise, and the sections in between do not use it.</p>
-<p>So far the prices have served only as a ceiling. Does a lathe hour priced at
+<p>So far the prices have only been a ceiling. Does a lathe hour priced at
 2,000 roubles also earn the mill 2,000 roubles, if it gets one more? The next
 chapter checks.</p>
 <blockquote class="takeaway">
@@ -1508,9 +1497,9 @@ those numbers will read them another way. If the mill found one more lathe
 hour, would it earn 2,000 roubles more? And if it found ten more, 20,000? Make
 a guess before reading on.</p>
 <p>Kantorovich called his multipliers objectively determined valuations, and
-his critics heard &quot;prices&quot; anyway: a market creeping into the plan. This
-chapter shows what they measure, and over what range, and then gives two rules
-that connect a best plan to its prices without solving anything.</p>
+his critics heard &quot;prices&quot; anyway: a market creeping into the plan. What they
+measure, and over what range, can be worked out on the mill directly. Two
+rules then connect a best plan to its prices without solving anything.</p>
 <h3>One more lathe hour</h3>
 <p>Give the lathe b hours instead of 32 and keep the press at 20. At the best
 plan (8, 12) both machines are used up, and while that stays true the plan
@@ -1595,7 +1584,7 @@ and 5.2. For the mill the table has just checked it on every range.</p>
 worth 3. Section 4.5 looks at what happens to prices at points like this.</p>
 <h3>Two rules that link a plan to its prices</h3>
 <p>Section 3.1 split the difference between what a plan earns and what a fair
-offer bills into two parts:</p>
+offer bills into two gaps:</p>
 <ul>
 <li><strong>the first gap</strong>, the sum over products of (worth of its hours − its value) × batches made;</li>
 <li><strong>the second gap</strong>, the sum over resources of price × hours left idle.</li>
@@ -1611,8 +1600,9 @@ term does. That gives two rules.</p>
 <p><strong>Proof.</strong> c·x = y·b exactly when the two gaps add to 0. Both are sums of terms ≥ 0, so this happens exactly when every term is 0. A term of the second gap is yᵢ(bᵢ − Aᵢx), and it is zero exactly when yᵢ = 0 or the resource is used up, which is rule 1. A term of the first gap is ((yA)ⱼ − cⱼ)xⱼ, and it is zero exactly when xⱼ = 0 or the product is priced at its value, which is rule 2. ∎</p>
 </blockquote>
 <p>A plan and an offer that meet are both best (section 3.1), so a fair offer
-that obeys the rules with a plan proves the plan best. The converse, that every best plan has such an offer, needs
-strong duality and waits for section 4.7.</p>
+that obeys the rules with a plan proves the plan best. The converse, that
+every best plan has such an offer, needs strong duality and waits for section
+4.7.</p>
 <p>The rules turn a guess at the plan into equations for the prices.
 Guess (8, 12). Both products are made, so rule 2 prices both exactly:
 y1 + y2 = 3 and 2y1 + y2 = 5. That gives y = (2, 1). Neither price is
@@ -1633,18 +1623,24 @@ much that hour cost to buy.</p>
 <blockquote class="aside">
 <p><strong>Aside: the bottleneck.</strong> In 1955 two RAND analysts, T. E. Harris and F. S. Ross, wrote a secret report for the US Air Force on the railways joining the western Soviet Union to Eastern Europe, drawn as 44 junctions and 105 links, each with a capacity in tons. The most the network could carry was 163,000 tons, and the report's real interest was the other side of that number: the cheapest set of links whose loss would cut it, the bottleneck. Most flow and smallest cut are a pair of dual problems, and the prices on the links mark out the bottleneck, while a link with capacity to spare is free, which is rule 1 again. The report stayed secret until 1999.</p>
 </blockquote>
-<p>The prices have now been a buyer's offer, a ceiling, and the worth of one more
-hour. All three came from the mill's story. The next section finds them with
-no story at all, by charging a plan for every hour it uses.</p>
+<p>Both readings so far, the buyer's offer and the worth of one more hour, lean
+on the mill's story. Section 3.3 finds the same prices with no story at all,
+by charging a plan for every hour it uses.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> A resource's price is what one more unit adds to the best plan, valid only between the bends where the best corner changes, and a best plan fits its prices by two rules: idle resources are free, and whatever is made is worth exactly the resources it uses.</p>
 </blockquote>
 <h2 id="s3-3"><span class="num">3.3</span>Prices as penalties</h2>
 <p>The buyer of section 3.1 arrived as a story: someone offers to take the mill's
-hours off its hands. The story worked, but it was invented for the mill. Is
-there a recipe that turns any linear program into its buyer's problem, with no
-story needed? There is, and it is older than linear programming. Instead of
-forbidding a plan to break a limit, charge it for doing so.</p>
+hours off its hands. The story gave the right prices, but it was made up for
+the mill, and another problem would need another story. The same dual also
+comes from a recipe that needs no story, and the recipe is older than linear
+programming.</p>
+<p>It starts from what makes the mill's problem a puzzle: the limits. Every lathe
+hour a batch of 3-ply takes is an hour a batch of 5-ply cannot have, so the
+two products have to be planned together. If each hour had a price instead of
+a limit, each product could be judged on its own, by whether a batch earns
+more than its hours cost. So instead of forbidding a plan to break a limit,
+we let it, and charge it for doing so.</p>
 <h3>Charging for the hours</h3>
 <p>Let the mill make any plan at all, 60 lathe hours' worth if it likes, but
 settle up afterwards. For every lathe hour beyond its 32 it pays y₁ thousand
@@ -1654,11 +1650,14 @@ works the same way with a charge y₂. For a plan (t, f) the mill's total is</p>
 <p>its value plus what it earns, or minus what it pays, on the two machines. This
 total is called the <strong>Lagrangian</strong>, and the charges y₁ and y₂ are its
 <strong>multipliers</strong>.</p>
-<p>For a plan the mill can really make, both brackets are at least 0, so with
-charges that are not negative the settling-up can only add. Every possible
-plan's value is at most its L. So the largest L over all plans, possible or
-not, is a ceiling on the best value: the multiply-and-add move of section 1.10
-once again.</p>
+<p>The charges are set so that a plan which keeps its limits never loses by them.
+Such a plan uses no more hours than the mill has, so both brackets are at
+least 0, and with charges that are not negative the settling-up can only add
+to its value. Its value is therefore at most its L, and its L is at most the
+largest L over all plans, possible or not. So each choice of charges
+y₁, y₂ ≥ 0 gives a ceiling on the best value, the largest L, and finding it
+never requires checking a limit. This is the multiply-and-add move of section
+1.10 once again, with the charges as the multipliers.</p>
 <p>How high is that ceiling? Gather the terms in t and in f:</p>
 <p>L = 32 y₁ + 20 y₂ + (3 − y₁ − y₂) t + (5 − 2y₁ − y₂) f.</p>
 <p>Each bracket is what one more batch earns after paying for its hours. Before
@@ -1697,22 +1696,28 @@ reading on, guess what happens to the ceiling when a bracket is positive.</p>
 so the mill makes more and more of it, and L has no largest value: the hours
 were priced too cheaply to say anything. With 3 and 0, no batch nets anything,
 so the largest L comes from making nothing, and it is the bill, 32 × 3 = 96.
-That is a true ceiling, and a loose one.</p>
+That is a true ceiling, but it sits 12 above the best value of 84.</p>
 <p>With 2 and 1 both brackets vanish, and L is 84 whatever the plan. Making
 nothing gives 0 + 2 × 32 + 1 × 20 = 84. The impossible plan (20, 20) is worth
 160, pays 2 × 28 + 1 × 20 = 76 for the 28 lathe hours and 20 press hours it
-lacks, and ends at 84 too. At these charges the mill has no reason to prefer
-any plan, so the ceiling cannot be pushed lower, and it is the 84,000 roubles
-of section 1.10.</p>
+lacks, and ends at 84 too. So does the best plan (8, 12), which earns 84 and
+uses every hour, so it pays and is paid nothing. No ceiling can sit below a
+plan the mill can make, so these charges give the lowest ceiling there is, the
+84,000 roubles of section 1.10.</p>
 <h3>The buyer's problem falls out</h3>
-<p>The table shows the general rule. The largest L is finite exactly when no
-bracket is positive: 3 − y₁ − y₂ ≤ 0 and 5 − 2y₁ − y₂ ≤ 0, which says every
-product is worth at most the hours it uses. Then the best the mill can do is
-make nothing, and the ceiling is 32 y₁ + 20 y₂. So the charges worth using are
-the fair offers of section 3.1, each gives the ceiling equal to its bill, and
-the lowest ceiling is the buyer's cheapest fair bill. The buyer's problem was
-never a separate invention: it is the search for the charges that make the
-penalised mill's best total as low as possible.</p>
+<p>The three rows show what decides the ceiling. If either bracket is positive,
+as 5-ply's 2 was at charges of 1 and 1, the mill can make that product without
+end, L has no largest value, and the charges prove nothing. If neither bracket
+is positive, every batch nets at most zero, so each batch the mill adds can
+only lower L. Then the largest L comes from making nothing, and it is
+32 y₁ + 20 y₂. The charges that give a finite ceiling are those with</p>
+<p>3 − y₁ − y₂ ≤ 0 and 5 − 2y₁ − y₂ ≤ 0,</p>
+<p>and these say that each product is worth at most the hours it uses, which is
+how section 3.1 defined a fair offer. The ceiling 32 y₁ + 20 y₂ is that
+offer's bill. So the useful charges are the fair offers, each gives a ceiling
+equal to its bill, and the search for the lowest ceiling is the buyer's
+problem of section 3.1, minimize 32y₁ + 20y₂ subject to the two rows, reached
+this time without a buyer.</p>
 <p>The same steps work for any linear program, max cx subject to Ax ≤ b and x ≥ 0.</p>
 <blockquote class="proof">
 <p><strong>Proposition (the dual from the Lagrangian).</strong> Let L(x, y) = cx + y(b − Ax) for x ≥ 0 and y ≥ 0. For each y, the largest L over x ≥ 0 is yb when yA ≥ c, and there is no largest value otherwise. So the smallest of these ceilings is the buyer's problem min{yb : yA ≥ c, y ≥ 0}.</p>
@@ -1752,9 +1757,9 @@ keeps section 3.1's promise that the prices always exist.</p>
 <p>Suppose an order comes in for 11 batches of 3-ply and 16 of 5-ply. It needs
 43 lathe hours and 27 press hours, so one look at the lathe rules it out.
 For shapes less simple than the mill's, is there always a &quot;no&quot; this clean: one
-straight line with the order on one side and every plan on the other? This
-chapter shows there is, and builds the line from the plan nearest the order.
-Sections 4.3 and 4.7 rest the theory of linear programming on lines like this.</p>
+straight line with the order on one side and every plan on the other? To find
+such a line, we start from the plan nearest the order. Sections 4.3 and 4.7
+rest the theory of linear programming on lines like this.</p>
 <h3>The nearest plan</h3>
 <p>The order (11, 16) lies outside the region. Among all plans, take the one
 nearest to it. That plan has to be on the edge of the region facing the
@@ -1775,7 +1780,7 @@ at right angles to it. The segment points along (8, 12) − (11, 16) =
 <li>the order: 3 × 11 + 4 × 16 = 97, above 84.5;</li>
 <li>every plan: 3t + 4f is at most 72, its value at (8, 12), because 3t + 4f = 1 × (t + 2f) + 2 × (t + f) ≤ 32 + 2 × 20 = 72.</li>
 </ul>
-<p>The second line is a certificate of the section 1.10 kind, with multipliers 1
+<p>The second check is a certificate of the section 1.10 kind, with multipliers 1
 and 2: no plan has 3t + 4f above 72, and the order has 97.</p>
 <p>The new line is not parallel to either of the mill's limits. Its arrow (3, 4)
 is 1 × (1, 2) + 2 × (1, 1), a mix of the arrows of the two limits that meet at
@@ -1803,19 +1808,20 @@ hyperplane (section 1.6), a <strong>separating hyperplane</strong>.</p>
 <p>Cancel |u|² and divide by λ &gt; 0: −2 u·d + λ|d|² ≥ 0. This holds for every small λ, and λ|d|² goes to 0 as λ does, so −2 u·d ≥ 0. ∎</p>
 </blockquote>
 <p>For a fixed λ the inequality only says that u·d is at most λ|d|²/2, a small
-positive number; letting λ shrink forces u·d itself to be at most 0. In the picture: if the angle at s* between the
-order and some plan s were less than 90°, a short walk from s* towards s
-would come closer to the order, and convexity says that walk stays inside S.</p>
+positive number; letting λ shrink forces u·d itself to be at most 0. In the
+picture, if the angle at s* between the order and some plan s were less than
+90°, a short walk from s* towards s would come closer to the order, and
+convexity says that walk stays inside S.</p>
 <figure class="plate"><img src="chapters/16-separation/obtuse.gif" alt="The nearest plan s* = (8, 12), the order x = (11, 16), and a second plan s that moves round the region. The angle at s* between the arrows to x and to s is drawn and labelled, with the readout (x − s*)·(s − s*) = 3t + 4f − 72. As s moves, the angle stays between 90° and 180° and the readout stays at or below 0. It reaches 0 only at s* itself, where there is no angle to draw. The final frame shows an acute-angle case for a point s′ outside the region, with the short dashed walk from s* towards s′ coming closer to x and leaving the region, labelled &quot;only possible outside S&quot;." loading="lazy"></figure>
 <blockquote class="aside">
 <p><strong>Step 3 (the separating line).</strong> Put π = s* − x and π0 = π·m, where m = (x + s*)/2 is the midpoint. Step 2 says π·(s − s*) ≥ 0, so π·s ≥ π·s* for every s in S. Also π·s* − π·x = π·π = |π|² &gt; 0, because s* ≠ x. The midpoint sits halfway: π·m = π·x + |π|²/2 = π·s* − |π|²/2. So</p>
 <p>π·x &lt; π0 &lt; π·s* ≤ π·s. ∎</p>
 </blockquote>
 <p>The midpoint plays the part of section 1.7's ε ÷ 2: a line through s* or
-through x would touch one side, and halfway leaves a margin of |π|²/2 on each,
-which makes both inequalities strict. In section 1.5's terms, π·z is |π| times the length of z's shadow on π,
-so the line is the set of points whose shadow is π0 ÷ |π| long, and the
-order's shadow is shorter than every plan's.</p>
+through x would touch one side, and halfway leaves a margin of |π|²/2 on
+each, so both inequalities are strict. In section 1.5's terms, π·z is |π|
+times the length of z's shadow on π, so the line is the set of points whose
+shadow is π0 ÷ |π| long, and the order's shadow is shorter than every plan's.</p>
 <h3>What fails without convex or closed</h3>
 <p>Both assumptions are used, and without either one the theorem is false.</p>
 <ul>
@@ -1830,9 +1836,10 @@ order's shadow is shorter than every plan's.</p>
 <p><strong>In one sentence.</strong> A point outside a closed convex set is cut off by a line, a hyperplane with more products, through the midpoint of its shortest path to the set; the nearest point exists because the set is closed, and the angle there is never acute because the set is convex.</p>
 </blockquote>
 <h2 id="s4-2"><span class="alias" id="ch17"></span><span class="num">4.2</span>Eliminating a variable</h2>
-<p>Section 4.1 built its separating line from a nearest point and an angle. This
-chapter finds such lines by adding inequalities, and on the way solves the
-mill's problem without looking at a single corner.</p>
+<p>Section 4.1 built its separating line from a nearest point and an angle.
+Adding inequalities, the move behind section 1.10's certificate, finds such
+lines too, and on the way it solves the mill's problem without looking at a
+single corner.</p>
 <h3>What a shadow is</h3>
 <p>Shine a light along the t axis onto the mill's region. The shadow on the f
 axis is the set of f for which <strong>some</strong> t makes (t, f) a plan. It is called
@@ -1869,18 +1876,18 @@ has k₊k₋ + k₀ rows and one fewer variable.</p>
 <p><em>Proof.</em> If (z, t) is feasible, then L_j(z) ≤ t ≤ U_i(z) for each pair, so L_j(z) ≤ U_i(z); the rows without t do not involve t. Conversely, suppose every L_j(z) ≤ U_i(z). Then the largest lower bound is at most the smallest upper bound, max L_j(z) ≤ min U_i(z), and any t between them satisfies every row with t. If there are no lower bounds, take t below every U_i; if there are no upper bounds, take t above every L_j. ∎</p>
 </blockquote>
 <p>Each new row is a positive multiple of an upper row plus a positive multiple
-of a lower row, so every row the method produces is
-a <strong>nonnegative combination</strong> of the original rows, the same kind of sum as
-the multiplier certificates of sections 1.10 and 3.1. Collect the multipliers in
-a matrix M ≥ 0. Then the new system is M A x ≤ M b, and the column of M A
+of a lower row, so every row the method produces is a <strong>nonnegative
+combination</strong> of the original rows, the same kind of sum as the multiplier
+certificates of sections 1.10 and 3.1. Collect the multipliers in a matrix
+M ≥ 0. Then the new system is M A x ≤ M b, and the column of M A
 belonging to t is zero.</p>
 <p>Repeating the step on each variable in turn gives the projection onto any set
 of coordinates:</p>
 <blockquote class="aside">
 <p><strong>Corollary.</strong> The projection of a polyhedron onto some of its coordinates is a polyhedron.</p>
 </blockquote>
-<p>The only thing to check is that each step produces finitely many linear
-inequalities, which it does.</p>
+<p>Each step produces finitely many linear inequalities, k₊k₋ + k₀ of them, and
+that is all the proof needs.</p>
 <h3>Solving the mill by shadows</h3>
 <p>Add one variable, v, for the value, and one row, v ≤ 3t + 5f. The triples
 (t, f, v) that satisfy all the rows are the plans together with any value v
@@ -1936,10 +1943,10 @@ through the table: this row is 2 × (v + f ≤ 96) + 1 × (v − 2f ≤ 60), whi
 <p>which says v ≤ 2 × 32 + 1 × 20 = 84. The multipliers on the lathe and the
 press are the prices 2 and 1 again. Elimination never looked at a corner and
 never wrote down the buyer's problem, yet it found the bound and its
-certificate together. That follows from the observation above: every row it
-produces is a nonnegative combination of the original rows, so the last row,
-with t and f both gone, is a weighted sum of the mill's rows that states the
-bound outright.</p>
+certificate together. It had to, because every row it produces is a
+nonnegative combination of the original rows, so the last row, with t and f
+both gone, is a weighted sum of the mill's rows that states the bound
+outright.</p>
 <h3>Images of polyhedra</h3>
 <p>The same idea shows that the set of values the mill can reach is a
 polyhedron, without solving anything. Write v = 3t + 5f as two rows,
@@ -1975,8 +1982,8 @@ way? Section 4.3 proves that it does.</p>
 <h2 id="s4-3"><span class="alias" id="ch18"></span><span class="num">4.3</span>Either a plan or a proof</h2>
 <p>Section 4.2's elimination ended at v ≤ 84, and traced back, that row was twice
 the lathe row plus the press row: the prices 2 and 1, a proof anyone can check
-without redoing the work. Is there always a proof this short when no plan can
-meet a list of limits? This section shows that there is. For any list of
+without redoing the work. When no plan can meet a list of limits, is there
+always a proof this short? Farkas's lemma says there is. For any list of
 linear inequalities, exactly one of two things holds: some plan meets them
 all, or a short <strong>certificate</strong> shows that none can.</p>
 <h3>Two impossible orders</h3>
@@ -2012,8 +2019,7 @@ least 14 of 5-ply. In the ≤ shape every other limit has, the order reads
 <p>The t's and the f's cancel, and what is left is false. A plan meeting all
 three rows would meet this sum too, since multiplying by a number that is not
 negative keeps an inequality's direction, and adding true inequalities gives a
-true one. In words: the order needs 38
-lathe hours and the mill has 32.</p>
+true one. In words: the order needs 38 lathe hours and the mill has 32.</p>
 <p>The press gives a second proof. Multipliers 1, 1, 1 on the press row and the
 two order rows add up to 0 ≤ −4: the order needs 24 press hours and there are
 20. One impossibility can have several certificates.</p>
@@ -2073,8 +2079,9 @@ are the certificate.</p>
 <h3>The same lemma as a picture</h3>
 <p>Turn the question round: which totals of hours can a plan use? One batch of
 3-ply uses (1, 1), meaning 1 lathe hour and 1 press hour, and one batch of
-5-ply uses (2, 1). These are the columns of the table. A plan x ≥ 0 uses Ax = t(1, 1) + f(2, 1), some amount of
-the first arrow plus some amount of the second. All the totals that plans can
+5-ply uses (2, 1). These are the columns of the table. A plan x ≥ 0 uses
+Ax = t(1, 1) + f(2, 1), some amount of the first arrow plus some amount of the
+second. All the totals that plans can
 produce fill the wedge between the two arrows, which is called the <strong>cone</strong>
 they span:</p>
 <p>C = { t(1, 1) + f(2, 1) : t, f ≥ 0 }.</p>
@@ -2099,12 +2106,12 @@ hours.</p>
 <p><em>Proof.</em> Not both: if Ax = b with x ≥ 0 and yA ≥ 0, then y·b = (yA)·x ≥ 0.</p>
 <p>At least one, by section 4.1. The cone C = { Ax : x ≥ 0 } is the image of the polyhedron { x ≥ 0 } under A, so by section 4.2 it is a polyhedron, and therefore closed and convex. If b is not in C, separation gives y and y0 with y·b &lt; y0 &lt; y·s for every s in C. The origin is in C, so y0 &lt; 0, and y·b &lt; 0. If some s in C had y·s &lt; 0, then λs would also be in C for every λ &gt; 0, and y·(λs) would drop below y0 for large λ, which is impossible. So y·s ≥ 0 on all of C, in particular on every column: yA ≥ 0. ∎</p>
 </blockquote>
-<p>The proof leans on section 4.2 at one point: closedness. Separation works only
-for closed sets (section 4.1), and a cone spanned by finitely many arrows is
-closed because it is the shadow of a polyhedron. A cone spanned by infinitely
-many arrows can fail to be closed, and then the lemma can fail too.</p>
-<p>The two forms are one theorem. Write Ax = b, x ≥ 0 as Ax ≤ b, −Ax ≤ −b,
-−x ≤ 0. The inequality form gives multipliers u, w, s ≥ 0 with
+<p>The proof needs section 4.2 only to know that the cone is closed. Separation
+works only for closed sets (section 4.1), and a cone spanned by finitely many
+arrows is closed because it is the shadow of a polyhedron. A cone spanned by
+infinitely many arrows can fail to be closed, and then the lemma can fail too.</p>
+<p>The cone form also follows from the inequality form. Write Ax = b, x ≥ 0 as Ax
+≤ b, −Ax ≤ −b, −x ≤ 0. The inequality form gives multipliers u, w, s ≥ 0 with
 (u − w)A − s = 0 and (u − w)·b &lt; 0, and y = u − w is the cone form's y.</p>
 <h3>Strict inequalities: Gordan's form</h3>
 <p>One more version answers a question about improving a plan. Is there a change
@@ -2139,18 +2146,19 @@ with everything moved to one side of the equation.</p>
 <p>Sections 4.1 to 4.3 were about proofs that something lies outside a region. The
 simplex method of section 5.1 works inside it, walking from corner to corner,
 and a computer cannot look at a picture to see a corner. It needs a test that
-uses only the numbers in the rows. Section 1.9 holds the idea: (8, 12) is a
-corner because the lathe and the press are both used up there, and two
-equations with non-parallel arrows leave no room to move. This section turns
-that into a test for any number of dimensions.</p>
+uses only the numbers in the rows. Section 1.9 gave the idea in the plane:
+(8, 12) is a corner because the lathe and the press are both used up there,
+and two equations with non-parallel arrows leave no room to move. In more
+dimensions the question is how many used-up rows a corner needs, and of what
+kind.</p>
 <h3>Tight rows and the moves they allow</h3>
 <p>Recall from section 1.9 that a row is <strong>tight</strong> at a plan x if x meets it
 exactly, with equality. At (8, 12) both the lathe and the press rows are
 tight. At (4, 14) only the lathe row is tight, and at (4, 6) none is.</p>
 <p>The tight rows decide which small moves d keep the plan on all of them: a row
-a stays tight at x + d exactly when a·d = 0, the same test as in section 1.6. The
-moves that keep every tight row tight are the solutions of A_T d = 0, where A_T
-is the table of tight rows. They are called its <strong>nullspace</strong>:</p>
+a stays tight at x + d exactly when a·d = 0, the same test as in section 1.6.
+The moves that keep every tight row tight are the solutions of A_T d = 0, where
+A_T is the table of tight rows. They are called its <strong>nullspace</strong>:</p>
 <p>Null(A_T) = { d : A_T d = 0 }.</p>
 <ul>
 <li>At (8, 12): (1, 2)·d = 0 and (1, 1)·d = 0 force d = 0. No move keeps both rows tight.</li>
@@ -2202,9 +2210,9 @@ test of their own:</p>
 <p>If both d and −d are directions, P contains whole lines x + θd for every real
 θ, and then Ad = 0. A region with a line in it has no corners at all: every
 point y is the midpoint of y + d and y − d, both still in P. The strip
-12 ≤ t + f ≤ 20, with no sign limits, is an example. Every point slides both
-ways along (1, −1), so there is no corner, and maximizing t + f over it gives
-20, reached on a whole line but at no corner. Regions without lines are called
+12 ≤ t + f ≤ 20, with no sign limits, is an example: every point slides both
+ways along (1, −1). Maximizing t + f over the strip gives 20, reached along a
+whole line, with no corner anywhere. Regions without lines are called
 <strong>pointed</strong>.</p>
 <figure class="plate"><img src="chapters/19-corners-by-algebra/lines.png" alt="Two panels. Left: the strip 12 ≤ t + f ≤ 20 drawn across the frame, with the line direction (1, −1) shown both ways from a point, and the caption &quot;a line: no corner anywhere&quot;. Right: the buyer's region with its three corners (0, 5), (2, 1) and (3, 0), with arrows for the directions d ≥ 0 spreading up and to the right, and the caption &quot;pointed: directions only go up&quot;." loading="lazy"></figure>
 <h3>Every pointed region has a corner, and some best plan is one</h3>
@@ -2232,9 +2240,9 @@ But crashing is enough to prove that a best corner exists:</p>
 <p><em>Proof.</em> First, P has a BFS: crash from any point with c = 0. A free direction d with A_T d = 0 cannot have both d and −d as directions of P (that would be a line), so one of them is blocked by some row, and the rank goes up. There are finitely many BFSs, at most C(m, n), so one of them, x*, has the smallest value. Suppose some x in P has c·x &lt; c·x*. Crash from x. The procedure can only fail to find a blocking row along some d with c·d ≤ 0. If c·d &lt; 0, the ray x + θd stays in P while the value goes to −∞: unbounded. If c·d = 0, use −d instead; if that is unblocked too, P contains a line, which it does not. Otherwise crashing ends at a BFS w with c·w ≤ c·x &lt; c·x*, contradicting the choice of x*. ∎</p>
 </blockquote>
 <p>This is section 1.9's theorem with its two assumptions, bounded and
-two-dimensional, replaced by the one that matters: no lines. The buyer's region
-is unbounded, but the bill never falls along any direction d ≥ 0, so it is not
-unbounded below, and the best offer, (2, 1), is a corner.</p>
+two-dimensional, replaced by one: the region contains no line. The buyer's
+region is unbounded, but the bill never falls along any direction d ≥ 0, so
+it is not unbounded below, and the best offer, (2, 1), is a corner.</p>
 <p>The test asks for tight rows of rank n: at least n independent ones. At every
 corner so far there were exactly n. Nothing in the definition says there must
 be.</p>
@@ -2264,7 +2272,7 @@ repeated row, or any combination of tight rows, makes a corner degenerate
 without moving any line.</p>
 <h3>One corner, three bases</h3>
 <p>A <strong>basis</strong> at x is a choice of n independent tight rows that pins x down:
-the n equations a computer actually solves to find the point. With five rows
+the n equations a computer solves to find the point. With five rows
 (lathe, press, glue, t ≥ 0, f ≥ 0) there are C(5, 2) = 10 pairs. Every pair is
 independent, and they give only eight points:</p>
 <div class="overflow-x"><table>
@@ -2358,7 +2366,7 @@ The basis {lathe, press} leaves the glue unpriced, s = 0, which gives
 (1, 0, 1). The third basis, {press, glue}, leaves the lathe unpriced, s = 2,
 which gives (0, −1, 2). It describes the same corner but pays −1 for a press
 hour, so it proves nothing. That is section 1.10's negative multiplier again,
-this time at a corner that really is best.</p>
+this time at the best corner.</p>
 <h3>One more hour, in which direction?</h3>
 <p>Section 3.2 priced a lathe hour at 2,000 roubles: the change in the best value
 when the lathe gets one hour more. With the glue store fixed at 52, try both
@@ -2473,9 +2481,9 @@ corners&quot; says nothing useful about it. A cone is listed instead by its edge
 its <strong>extreme rays</strong>. To find them, cut the cone with one hyperplane that every
 nonzero direction crosses. The cut is a bounded region, and its corners point
 along the edges.</p>
-<p>The hyperplane comes from the rows. In a pointed region the rows leave no
-direction unaccounted for: if Ae = 0 for some e ≠ 0, then e and −e would both
-be directions, and P would contain a line. Take w = −(sum of the rows of A).
+<p>The hyperplane comes from the rows. In a pointed region, Ae = 0 has no
+solution except e = 0, since otherwise e and −e would both be directions and P
+would contain a line. Take w = −(sum of the rows of A).
 For d in the cone, Ad ≤ 0, so w·d = −Σ A_i d ≥ 0, and it is 0 only if every
 A_i d = 0, which forces d = 0. So every nonzero direction has w·d &gt; 0, and
 after scaling it lands on the slice</p>
@@ -2501,10 +2509,10 @@ value only needs its value at each corner and its sign along each ray.
 Translating from one to the other can be expensive. The n-dimensional cube has
 2n rows and 2ⁿ corners, while the diamond of section 4.2 has
 2n corners and 2ⁿ rows.</p>
-<p>So listing corners is no way to optimize a large problem, even though some
-corner is always best (section 4.4). The way out is to walk from a corner to a
-better neighbour instead, and that walk is chapter 5. One piece of theory comes
-first: the promise from section 3.1 that the prices always exist.</p>
+<p>That rules out listing corners as a way to optimize a large problem, even
+though some corner is always best (section 4.4). The way out is to walk from a
+corner to a better neighbour instead, and that walk is chapter 5. One piece of
+theory comes first: the promise from section 3.1 that the prices always exist.</p>
 <blockquote class="aside">
 <p><strong>Aside: three people, forty years.</strong> Minkowski proved the bounded case in
 the 1890s, while building the geometry of numbers out of convex bodies. In
@@ -2523,9 +2531,7 @@ section 3.1 found the same two as the buyer's cheapest fair offer, billing
 exactly the 84,000 roubles the plan earns. Section 3.1 also made a promise:
 the best plan's value and the cheapest fair bill are equal in every linear
 program that has a best plan. Is that true, or was the mill lucky?</p>
-<p>Farkas's lemma (section 4.3) settles it, with no algorithm at all. This
-section proves the promise, then asks what happens when there is no best plan,
-and which of several sets of prices fits a plan best.</p>
+<p>Farkas's lemma (section 4.3) settles it, with no algorithm at all.</p>
 <h3>Strong duality from Farkas</h3>
 <p>The idea is to turn &quot;nothing beats z*&quot; into a system with no solution, and let
 Farkas produce the certificate.</p>
@@ -2566,15 +2572,15 @@ looks only at the best plan and the directions leaving it.</p>
 then d = x − x* would point from x* into the region and improve the value, so there would be something better nearby after all. ∎</p>
 </blockquote>
 <p>At the mill, I is {lathe, press} and c = (3, 5) = 2·(1, 2) + 1·(1, 1), which is
-section 1.10's split, now in its general form. Strong duality has three proofs in
-this guide, with three tools: a Farkas certificate for the value row, a
-Farkas certificate for the directions leaving the best plan, and, in section
-5.2, pivoting until the simplex walk stops. Each ends with prices whose bill equals the
-best value.</p>
+section 1.10's split, now in its general form. Strong duality has three
+proofs in this guide: a Farkas certificate for the value row, a Farkas
+certificate for the directions leaving the best plan, and, in section 5.2,
+pivoting until the simplex walk stops. Each ends with prices whose bill equals
+the best value.</p>
 <h3>The four outcomes</h3>
-<p>All of this assumed a best plan. Section 1.8 showed that a problem may have none,
-because its value grows without end, and a problem can also have no plan at
-all. What happens to the buyer's side then?</p>
+<p>All of this assumed a best plan. Section 1.8 showed that a problem may have
+none, because its value grows without end, and a problem can also have no plan
+at all. What happens to the buyer's side then?</p>
 <p>Weak duality rules out one combination, a plan worth more than a bill. Strong
 duality rules out a gap between the best plan and the cheapest bill. What is
 left:</p>
@@ -2612,13 +2618,13 @@ neither failure causes the other.</p>
 that in each pair, a resource's slack and its price, or a product's batch
 count and its loss per batch, at least one is zero. Can we always find prices
 for which exactly one is zero in every pair? Then every resource that is used
-up has a positive price, every resource with a positive price is used up, and
-the prices give no mixed messages. Alan Goldman and Albert Tucker proved in 1956
-that the answer is yes.</p>
-<p>That does not happen by itself. Section 4.5 gave the mill a third resource, glue, with
-exactly enough for (8, 12), so three limits meet at one corner. The plan (8, 12) leaves no lathe, press or glue idle, and both products are made,
-so every slack is zero and every batch count is positive. The optimal prices
-fill the segment y = (2 − s, 1 − s, s), 0 ≤ s ≤ 1:</p>
+up has a positive price, and every resource with a positive price is used up.
+Alan Goldman and Albert Tucker proved in 1956 that the answer is yes.</p>
+<p>Not every set of best prices does this. Section 4.5 gave the mill a third
+resource, glue, with exactly enough for (8, 12), so three limits meet at one
+corner. The plan (8, 12) leaves no lathe, press or glue idle, and both products
+are made, so every slack is zero and every batch count is positive. The optimal
+prices fill the segment y = (2 − s, 1 − s, s), 0 ≤ s ≤ 1:</p>
 <div class="overflow-x"><table>
 <thead>
 <tr>
@@ -2648,8 +2654,9 @@ fill the segment y = (2 − s, 1 − s, s), 0 ≤ s ≤ 1:</p>
 <figure class="plate"><img src="chapters/28-strict/strict.gif" alt="Three bars show the lathe, press and glue prices along the optimal segment y = (2 − s, 1 − s, s) as s slides from 0 to 1. A readout shows the bill 84 in every frame. At s = 0 the glue bar has height 0, outlined amber with &quot;tight but priced 0: not strict&quot;. In the middle all three bars are positive, outlined blue with &quot;strict: every tight row has a positive price&quot;, and the frame holds at s = ½ with prices (3/2, 1/2, 1/2). At s = 1 the press bar reaches 0, outlined amber. A small segment diagram at the top marks the two ends as &quot;simplex corners&quot; and the open middle as &quot;strictly complementary&quot;." loading="lazy"></figure>
 <p>Every point on the segment bills 84. The two ends are the corners the simplex
 method returns, and neither is strict. The strict prices lie in the middle of
-the segment. The central path followed by interior-point methods ends at such a middle point, so those methods find strictly complementary
-prices (Güler and Ye, 1993).</p>
+the segment. The central path followed by interior-point methods ends at such
+a middle point, so those methods find strictly complementary prices (Güler and
+Ye, 1993).</p>
 <blockquote class="proof">
 <p><strong>Theorem (Goldman–Tucker).</strong> Every LP with a best plan has an optimal pair (x, y) in which, for each row, exactly one of the slack and the price is
 zero, and for each column, exactly one of x_j and the loss yA_j − c_j is zero.</p>
@@ -2671,23 +2678,23 @@ Now average all the witness plans, and separately all the witness prices. Averag
 and an entry that is positive in one witness stays positive in the average. So every pair has at least one positive member. Complementary slackness
 between two optimal points forbids two, so exactly one is positive. ∎</p>
 </blockquote>
-<p>The averaging step is section 1.3's convexity at work: the average of optimal
-plans is optimal, and a positive entry stays positive in the average.</p>
+<p>The averaging step uses section 1.3's convexity twice, once for the optimal
+plans and once for the optimal prices.</p>
 <blockquote class="aside">
 <p><strong>Aside: Tucker's seminar.</strong> Goldman and Tucker published the theorem in <em>Linear Inequalities and Related Systems</em> (1956). The same
-Princeton volume carried Dantzig, Ford and Fulkerson's primal–dual algorithm of section 5.6. Tucker's group was where duality became a
-theory rather than a trick. Gale, Kuhn and Tucker had proved the duality theorem for LP in 1951, and Kuhn and Tucker's paper on
+Princeton volume carried Dantzig, Ford and Fulkerson's primal–dual algorithm of section 5.6. Much of duality
+theory came out of Tucker's group. Gale, Kuhn and Tucker had proved the duality theorem for LP in 1951, and Kuhn and Tucker's paper on
 nonlinear programming came the same year.</p>
 </blockquote>
 <h3>Back to the mill</h3>
 <p>At the mill itself the fit was strict from the start. Both machines are used
-up and both are priced, and both products are made, each selling for exactly
-the hours it uses. In 1938 Kantorovich could check his multipliers only on the
-problems in front of him. This section shows he could have counted on them:
-every linear program with a best plan has prices that prove it best, whatever
-method finds them, and among those prices some fit the plan exactly. The
-2,000 roubles a lathe hour and 1,000 a press hour of section 1.10 were one
-instance of a theorem.</p>
+up and both are priced, at section 1.10's 2,000 roubles a lathe hour and 1,000
+a press hour, and both products are made, each worth exactly what its hours
+cost at those prices. In 1938 Kantorovich could check his multipliers only on
+the problems in front of him. The theorems of this section say he could have
+counted on them: every linear program with a best plan has prices that prove
+it best, whatever method finds them, and among those prices some fit the plan
+exactly.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> Every LP with a best plan has prices whose bill equals its value, which Farkas proves with no algorithm at all;
 without a best plan, the four outcomes say what the prices do instead; and among all the optimal prices, those in the middle of the
@@ -2701,15 +2708,16 @@ off the last step. Then come its relatives, which repair an answer when the
 numbers change, or start from the prices instead.</p>
 <h2 id="s5-1"><span class="alias" id="ch22"></span><span class="num">5.1</span>Walking from corner to corner</h2>
 <p>Chapter 0 watched a dot walk from (0, 0) up to (0, 16), along to (8, 12), and
-stop. That was the simplex method, shown and not explained. The guide now has
-every piece needed to explain it. A corner is a basis, a choice of tight rows
-that pins down one point (section 4.4). An edge leaving a corner is where all
-but one of those rows stay tight. And section 1.10 gave the test for stopping:
-split the value arrow along the tight rows, and stop when every multiplier is
-positive. This section turns the walk into arithmetic that a computer can do.</p>
+stop. That was the simplex method, shown but not yet explained, and every
+piece needed to explain it is now in place. A corner is a basis, a choice of
+tight rows that pins down one point (section 4.4). An edge leaving a corner is
+where all but one of those rows stay tight. And section 1.10 gave the test for
+stopping: split the value arrow along the tight rows, and stop when every
+multiplier is positive.</p>
 <h3>Equations with slacks</h3>
-<p>Give each machine a variable for its idle hours, called its <strong>slack</strong>: s₁ for
-the lathe and s₂ for the press. The two limits become equations,</p>
+<p>To turn the walk into arithmetic a computer can do, give each machine a
+variable for its idle hours, called its <strong>slack</strong>: s₁ for the lathe and s₂ for
+the press. The two limits become equations,</p>
 <p>t + 2f + s₁ = 32,  t + f + s₂ = 20,  t, f, s₁, s₂ ≥ 0.</p>
 <p>There are now four variables and two equations. A <strong>basis</strong> picks two of the
 variables, the <strong>basic</strong> ones, for the equations to solve for, and sets the
@@ -2909,8 +2917,8 @@ be the m columns of a feasible basis. Then:</p>
 <p><em>Proof.</em> c̄ ≤ 0 says yA ≥ c, so y is a fair offer for the dual min yb, yA ≥ c (y free, because the rows are equations; section 3.1's sign table).
 Its bill is yb = c_B B⁻¹b = c_B x_B = cx. A fair offer that bills exactly the plan's value proves the plan optimal, by weak duality. ∎</p>
 </blockquote>
-<p>So every stop comes with a certificate. Section 5.3 runs the same proof
-backwards.</p>
+<p>The certificate costs nothing extra, since y = c_B B⁻¹ already sits in the
+final z-row. Section 5.3 runs the same proof backwards.</p>
 <blockquote class="proof">
 <p><strong>Theorem (unbounded).</strong> If some c̄_j &gt; 0 and B⁻¹A_j ≤ 0, the value is unbounded.</p>
 <p><em>Proof.</em> The edge d for j has Ad = 0 and d ≥ 0, so it is a direction (section 4.4), and c·d = c̄_j &gt; 0.
@@ -2991,9 +2999,10 @@ the 2 it was worth before, because the order stops work shifting to 3-ply. The
 order costs 1 per batch: raising it to 15 batches gives z = 81. (8, 12) no
 longer meets the order, and the best plan fills the order exactly and spends
 the rest of the lathe on 3-ply.</p>
-<p>Step 1 shows that Dantzig's rule is greedy rather than wise. It took the larger
-reduced cost, e, climbed to (0, 16), and came back along the lathe's edge.
-Taking t first would have gone straight from (0, 14) to (4, 14).</p>
+<p>Step 1 shows what Dantzig's greedy rule can cost. It took the larger reduced
+cost, e, climbed to (0, 16), and came back along the lathe's edge. Taking t
+first would have gone straight from (0, 14) to (4, 14) in one pivot instead of
+two.</p>
 <figure class="plate"><img src="chapters/22-simplex/phase.gif" alt="The mill's region with the order line f = 14 drawn in amber. Phase I: a plan at (0, 0) with an amber bar &quot;fake: a = 14&quot; climbs the 5-ply axis, and the bar shrinks to 0 at (0, 14). Phase II: the point climbs to (0, 16), z = 80, then slides down the lathe's line to (4, 14), z = 82, with the final z-row 82 − 3s₁ − e shown in rust." loading="lazy"></figure>
 <blockquote class="aside">
 <p><strong>Aside: the walk nobody expected.</strong> Chapter 0 told how Dantzig doubted his
@@ -3021,8 +3030,8 @@ the sizes of the numbers in them?</p>
 the value rises each time and no basis can come back. At a degenerate corner,
 such as section 4.5's glue corner, the ratio test can return θ = 0: the basis
 changes and the point stays where it is. Nothing then forces the value up, and
-nothing stops the bases from coming round again. Can the walk really go round
-in a circle forever? It can, and a one-line rule prevents it.</p>
+nothing stops the bases from coming round again. Can the walk then go round
+in a circle forever?</p>
 <h3>A six-pivot circle</h3>
 <p>A circle needs a corner with far more tight rows than dimensions. The standard
 example comes from Vašek Chvátal's textbook:</p>
@@ -3146,8 +3155,8 @@ is slow in practice, because it ignores how much each variable earns.</p>
 <p><strong>Theorem (strong duality).</strong> If an LP has an optimal plan, its dual has an optimal offer, and the two values are equal.</p>
 <p><em>Proof.</em> Write the LP in standard form (section 2.1). Run both phases with Bland's rule. They stop, by the theorem above. The plan is feasible, so case 1 is ruled out. It has an optimum, so case 3 is ruled out. Case 4 gives y with yA ≥ c and yb = cx. Weak duality makes both optimal. ∎</p>
 </blockquote>
-<p>The mill's matching 84s are one case of this: the simplex method finds the
-plan and the offer together.</p>
+<p>The mill's two 84s, the plan's value and the buyer's bill, are one case of
+this, and both came out of the same last dictionary.</p>
 <p>Every walk so far has kept the plan feasible and waited for the prices to
 become fair. When a plan breaks after the prices are already fair, it is
 cheaper to walk the other way round, and section 5.3 does.</p>
@@ -3163,9 +3172,8 @@ and indices.</p>
 <p><strong>In one sentence.</strong> At a degenerate corner the method can swap one description of a point for another without moving, Bland's lowest-index rule stops it from coming back to one it has already tried, and once the method always stops, its last dictionary proves strong duality.</p>
 </blockquote>
 <h2 id="s5-3"><span class="alias" id="ch24"></span><span class="num">5.3</span>Repairing a plan from the price side</h2>
-<p>Section 5.2 showed that the simplex walk always stops, and that its last
-dictionary holds a plan and a fair offer of equal value. Now suppose the
-problem changes after the walk is over. Section 4.5 gave the mill a glue
+<p>Section 5.2 showed that the walk always stops with a plan and a fair offer of
+equal value. Suppose the problem changes after it has stopped. Section 4.5 gave the mill a glue
 store: 2 tonnes a batch of 3-ply, 3 a batch of 5-ply, 52 tonnes in all.
 Cut the store to 50 tonnes, so the new row is 2t + 3f ≤ 50.</p>
 <p>The best plan (8, 12) uses 2·8 + 3·12 = 52 tonnes, so it is broken. The
@@ -3173,8 +3181,8 @@ buyer's prices of section 3.1, 2 and 1 thousand roubles for a lathe and a
 press hour and nothing for glue, are not broken. Every product is still worth
 at most the hours it uses, so the prices are still a fair offer, and their bill
 of 84 still caps every plan. Section 5.1's walk needs a plan that works before
-it can start, and it has none. This section's walk starts from fair prices
-instead, and repairs the plan.</p>
+it can start, and it has none. So we start from the prices, which still work,
+and repair the plan.</p>
 <h3>The broken dictionary</h3>
 <p>Give the glue row its slack s₃ = 50 − 2t − 3f, the tonnes left unused, and
 write it in the variables the last dictionary left at 0. Substituting
@@ -3263,7 +3271,7 @@ finish the job without solving from scratch. Section 5.4 leans on this.</p>
 <blockquote class="aside">
 <p><strong>Aside: the method found sideways.</strong> Lemke published the dual simplex method in 1954, working from the dual problem
 but stepping on the primal tableau. It later became the standard way to re-solve, notably inside
-branch-and-bound codes, where every branch adds one row to an LP that is already optimal. That situation is the glue cut, over and over.</p>
+branch-and-bound codes, where every branch adds one row to an LP that is already optimal, much as the glue cut did here.</p>
 </blockquote>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> The dual simplex keeps the prices fair and repairs the plan, sending out a basic variable below 0 and bringing in the cheapest repair per unit, and a broken row that nothing can repair is a proof that no plan exists.</p>
@@ -3279,8 +3287,8 @@ because the last dictionary of section 5.1 already says how the answer moves:</p
 f = 12 − s₁ + s₂
 z = 84 − 2s₁ − s₂</p>
 <p>Section 3.2 found the lathe's price range by sliding the lathe line until the
-best corner changed. This section reads that range, and every other one, off
-these three lines.</p>
+best corner changed. That range, and every other one, can be read off these
+three lines instead.</p>
 <h3>The inverse is printed in the slack columns</h3>
 <p>The slacks started as the identity: s₁ = 32 − t − 2f and s₂ = 20 − t − f.
 Each pivot since has been a row operation, so the slack columns now record the
@@ -3350,8 +3358,9 @@ press hours a batch and worth 7. Is it worth making? Charge it the current
 prices for the hours it uses:</p>
 <p>c̄ = 7 − (2·2 + 1·2) = 7 − 6 = 1 &gt; 0.</p>
 <p>It earns 1 more than its hours are worth, so the current plan is no longer
-best. One dot product with y answers the question without re-solving: a new
-product is worth adding exactly when its value is above 6.</p>
+best. At these prices, a product that needs 2 lathe hours and 2 press hours is
+worth adding exactly when its value is above 6, and seeing that took one dot
+product with y and no re-solving.</p>
 <p>How much of it to make takes one pivot. Its column in the current basis is
 B⁻¹(2, 2) = (−2 + 4, 2 − 2) = (2, 0): each batch of birch displaces 2 batches
 of 3-ply and none of 5-ply. In the ratio test only the 3-ply row limits it:
@@ -3381,9 +3390,9 @@ they need a row at all.</p>
 <h2 id="s5-5"><span class="alias" id="ch26"></span><span class="num">5.5</span>A ceiling on one product</h2>
 <p>Say the mill's only customer for 5-ply will take at most 10 batches a week.
 Written as a row, that is f ≤ 10: one more slack, one more row, and a 3 × 3
-basis where 2 × 2 did the job. But this limit is unlike the lathe or the
-press. It mentions one variable, and it says exactly where that variable must
-stop. The simplex method can keep track of it without a row.</p>
+basis where 2 × 2 did the job. But unlike the lathe or the press, this limit
+mentions only one variable, and it names the number at which f must stop. The
+simplex method can keep track of that without a row.</p>
 <h3>Resting at the ceiling instead of the floor</h3>
 <p>In section 5.1 every nonbasic variable rested at 0, its floor. Now give each
 variable an interval l ≤ x ≤ u, and let a nonbasic variable rest at either
@@ -3447,9 +3456,9 @@ for one of 5-ply on the press, and gains 5 − 3.</li>
 the same walk would carry a 3 × 3 basis. Here it took one bound flip and one
 ordinary pivot, and B stayed 2 × 2.</p>
 <figure class="plate"><img src="chapters/26-bounds/flip.gif" alt="The mill's region with the cap f = 10 drawn as a dashed neutral line. The plan starts at (0, 0). In the first stage it rises along the f-axis, and three bars show the limits: lathe 16, press 20, and its own ceiling 10, marked blue &quot;← flips&quot;. The plan stops at (0, 10), and the subtitle reads &quot;bound flip: no basis change, basis still s₁, s₂&quot;. In the second stage it runs along the cap to (10, 10) as the press line goes tight. The final frame shows the dictionary z = 80 − 3s₂ − 2f̄ and, in rust, the prices &quot;press 3, cap 2, bill 80&quot;." loading="lazy"></figure>
-<p>On the picture the cap is a line like any other. The difference is that the
-method knows exactly where this line is without asking B⁻¹, because it
-concerns one variable alone.</p>
+<p>On the picture the cap is a line like any other. Only the bookkeeping
+differs. Because f = 10 involves f alone, the method finds where a move meets
+it from the number 10, without consulting B⁻¹.</p>
 <blockquote class="aside">
 <p><strong>Aside: 500 gallons of vinegar.</strong> In the early 1950s Dantzig's doctor told him to lose weight, so he put more than 500 foods into RAND's IBM 701 and asked for the most filling diet on 1,500 calories a day. The first answer included 500 gallons of vinegar, because the data gave vinegar no water content. The next answer was 200 bouillon cubes a day. He tried four dissolved in hot water, found it pure brine, and capped bouillon at 3. &quot;That was how upper bounds on variables in linear programming first began,&quot; he wrote. By 1955 he handled such bounds without extra rows, the device of this section, and simplex codes still use it: real models are full of bounds, from capacities to the 0 ≤ x ≤ 1 of every yes-or-no decision once it is relaxed.</p>
 </blockquote>
@@ -3496,13 +3505,13 @@ be quick at another, and the table gives the hours lathe i needs for order j:</p
 </tbody>
 </table></div>
 <p>Which lathe should take which order, so that the total time is as small as
-possible? With three lathes every way of sharing the orders can be listed by
-hand. With thirty there are far too many, and this section finds the best one
-without listing any.</p>
-<p>It also works the other way round from section 5.1. The simplex method holds a
-plan, improves it, and finds the prices that prove it best only when it stops.
-This section starts from prices. The prices say which lathe–order pairs are
-worth considering, and a plan is looked for only among those. When no plan can
+possible? With three lathes there are only 3·2·1 = 6 ways to share the
+orders, few enough to list by hand and compare. With thirty there are far too
+many, so we need a way to find the best one without listing them.</p>
+<p>The method for this works the other way round from section 5.1's. The simplex
+method holds a plan, improves it, and finds the prices that prove it best only
+when it stops. This one starts from prices. They say which lathe–order pairs
+are worth considering, and a plan is looked for only among those. When no plan can
 be built from them, the reason it fails says how to change the prices.</p>
 <h3>The question as a linear program</h3>
 <p>Let x_ij be 1 if lathe i takes order j, and 0 if not. The LP is: minimise
@@ -3563,7 +3572,7 @@ tight pairs reach. Is a failure always a crowd?</p>
 tight orders N(S) are fewer than |S|.</p>
 <p><em>Proof.</em> Take an assignment that uses only tight pairs and is as large as possible. It is not full, so some lathe ℓ has no order. Let S be the lathes that can be reached from ℓ by going along a tight pair to an order, then from that order back to the lathe assigned to it, and so on. Every order in N(S) is assigned. If one were not, the chain from ℓ to it could be flipped: drop the chain's assigned pairs and use its other tight pairs instead, which serves one more lathe. And each order in N(S) is assigned to a lathe in S, the one the chain reaches next. So the lathes of S other than ℓ match the orders of N(S) one to one, and |N(S)| = |S| − 1. ∎</p>
 </blockquote>
-<p>Then λ = +1 on the u of S and −1 on the v of N(S) is exactly section 4.3's alternative for the restricted primal:</p>
+<p>Then λ = +1 on the u of S and −1 on the v of N(S) is section 4.3's alternative for the restricted primal:</p>
 <ul>
 <li><strong>It keeps the tight pairs fair:</strong> every tight pair from S lands in N(S), so it changes by +1 − 1 = 0. A tight pair from outside S changes by 0 or −1.</li>
 <li><strong>It raises the bound:</strong> by |S| − |N(S)| &gt; 0.</li>
@@ -3609,14 +3618,14 @@ the <strong>ellipsoid method</strong>: linear programming is easy in that sense.
 7 November the <em>New York Times</em> put the news on its front page, under the
 headline &quot;A Soviet Discovery Rocks World of Mathematics&quot;, and four days later
 followed it with &quot;Shazam!&quot;. Some reports went as far as to call the travelling
-salesman problem solved, which it was not. The method was a
-theorem, not a tool. It squeezes the answer inside smaller and smaller
-ellipsoids, and in practice it was hopelessly slow.</p>
+salesman problem solved, which it was not. The method settled the theory and
+nothing more. It squeezes the answer inside smaller and smaller ellipsoids,
+and on real problems it was hopelessly slow.</p>
 <p>Five years later Narendra Karmarkar, 28, at Bell Labs, published a method that
-was both provably fast and fast in practice. The <em>Times</em> covered that too, and
-noted that &quot;an algorithm cannot be patented or copyrighted&quot;. It
-went through the middle of the region, the route Dantzig had pictured in 1947
-and rejected. At a conference in Boston in 1985 Karmarkar said it would be 50
+was both provably fast and fast in practice. It went through the middle of
+the region, the route Dantzig had pictured in 1947 and rejected. The <em>Times</em>
+covered that too, and noted that &quot;an algorithm cannot be patented or
+copyrighted&quot;. At a conference in Boston in 1985 Karmarkar said it would be 50
 or 100 times faster than the best simplex codes. At the same meeting Philip
 Gill, Walter Murray, Michael Saunders, John Tomlin and Margaret Wright showed
 that it was a special case of an older idea, the logarithmic <strong>barrier</strong> of
@@ -3635,8 +3644,9 @@ plan slides toward the true best one, along a curve called the <strong>central p
 <p>Section 3.2's rule said that at the best plan an idle resource is free:
 slack × price = 0. On the central path the product is μ instead of 0, the same
 for every row, and as μ goes to 0 the path arrives at a best plan and its
-prices together. It arrives at the middle of the set of best answers, not at a
-corner: the strictly complementary pair of section 4.7. The
+prices together. The pair it reaches is the strictly complementary pair of
+section 4.7, which sits in the middle of the set of best answers rather than
+at a corner. The
 <a href="../corners-vs-centre/">simplex against interior point</a> guide races the two
 routes.</p>
 <h3>A patent, and a name</h3>
@@ -3659,37 +3669,37 @@ run from the barrier's answer to a nearby best corner.</p>
 <h2 id="s6-2"><span class="num">6.2</span>Solvers as a business</h2>
 <p>The first simplex code ran in 1951, on the SEAC computer at the National
 Bureau of Standards in Washington, and took 18 hours for 48 equations in 71
-unknowns. William Orchard-Hays, working with Dantzig at RAND from 1952, then wrote
-codes for each new IBM machine, and by the late 1960s IBM sold MPS/360, a full
-linear programming system. Its input format, MPS, was laid out for 80-column punched
-cards, with each field starting in a fixed column. It is still the format
-solvers exchange problems in, and each line of an MPS file is still called a
-card.</p>
+unknowns. William Orchard-Hays, working with Dantzig at RAND from 1952, then
+wrote codes for each new IBM machine, and by the late 1960s IBM sold MPS/360,
+a full linear programming system. Its input format, MPS, was laid out for
+80-column punched cards, with each field starting in a fixed column. It is
+still the format solvers exchange problems in, and each line of an MPS file is
+still called a card.</p>
 <p>By the mid-1980s the general view was that linear programming codes were
 mature, and nothing much was left to gain. Robert Bixby, who wrote the CPLEX
 code from 1987, later called that view &quot;totally wrong&quot;.</p>
 <h3>A challenge that changed the method</h3>
 <p>In 1989 a model called degen4, an early airline fleet assignment with 4,420
 rows and 6,711 columns, went round as a challenge. As its name warns, it was
-badly degenerate, full of section 4.5's corners where too many limits meet. CPLEX 1.0 ran for 7 hours on a Cray supercomputer and stalled.
-Run later on a modern machine, it took a day and a half and 26 million pivots,
-one stretch of nearly five million of them without the value moving. The
-barrier code OB1 solved it in about 20 minutes, and the conclusion at the time
-was that barrier methods were the future. Then the dual simplex of section 5.3,
-in CPLEX 2.2, solved degen4 in 12 seconds. Bixby's verdict on the barrier
-conclusion: &quot;That conclusion was wrong.&quot;</p>
+badly degenerate, full of section 4.5's corners where too many limits meet.
+CPLEX 1.0 ran for 7 hours on a Cray supercomputer and stalled. Run later on a
+modern machine, it took a day and a half and 26 million pivots, one stretch of
+nearly five million of them without the value moving. The barrier code OB1
+solved it in about 20 minutes, and the conclusion at the time was that barrier
+methods were the future. Then the dual simplex of section 5.3, in CPLEX 2.2,
+solved degen4 in 12 seconds. In Bixby's words, &quot;That conclusion was wrong.&quot;</p>
 <h3>Three letters each</h3>
 <p>CPLEX, the simplex method written in C, came out in 1988. By Bixby's account
 it was the first solver built as a library for other programs to call, a
-design every later code copied. ILOG bought it in 1997 and IBM bought ILOG in 2009, for about
-$340 million. In 2008 three of the people behind CPLEX, Zonghao Gu, Edward
-Rothberg and Bixby, left to start a new company and named it from the first
-two letters of each surname: Gurobi. That same year the credit-scoring firm
-FICO bought Dash Optimization and its solver Xpress. Among free solvers, HiGHS,
-from Julian Hall's group in Edinburgh, became the default linear programming
-solver in Python's SciPy in 2022 and in MATLAB in 2024. Its simplex code grew
-out of work for a company that writes software for blending animal feed, a
-direct descendant of Stigler's diet problem from section 1.9.</p>
+design every later code copied. ILOG bought it in 1997 and IBM bought ILOG in
+2009, for about $340 million. In 2008 three of the people behind CPLEX,
+Zonghao Gu, Edward Rothberg and Bixby, left to start a new company and named
+it from the first two letters of each surname: Gurobi. That same year the
+credit-scoring firm FICO bought Dash Optimization and its solver Xpress. Among
+free solvers, HiGHS, from Julian Hall's group in Edinburgh, became the default
+linear programming solver in Python's SciPy in 2022 and in MATLAB in 2024. Its
+simplex code grew out of work for a company that writes software for blending
+animal feed, a direct descendant of Stigler's diet problem from section 1.9.</p>
 <h3>Faster machines, and better ideas</h3>
 <p>Bixby measured how much faster CPLEX solved the same hard problems between
 1988 and 2004. Machines got about 1,600 times faster. The algorithms, with
@@ -3698,12 +3708,12 @@ simplex, got about 3,300 times faster on top, a combined factor of about five
 million. A later study by Thorsten Koch and colleagues found the progress
 slower but continuing from 2001 to 2020: about 9 times from algorithms for
 linear programs, and about 50 times for programs with whole-number decisions.
-The <a href="../solvers/">what solvers actually do</a> guide opens the box.</p>
+The <a href="../solvers/">what solvers actually do</a> guide looks inside a solver.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> Linear programming became an industry of a few solvers, CPLEX, Gurobi, Xpress and free codes such as HiGHS, and between 1988 and 2004 better algorithms sped them up by about as much again as faster machines did.</p>
 </blockquote>
 <h2 id="s6-3"><span class="num">6.3</span>Solvers on graphics chips</h2>
-<p>A graphics chip does one thing well: the same simple arithmetic on millions of
+<p>A graphics chip is built to do the same simple arithmetic on millions of
 numbers at once. The simplex method cannot use that. Each pivot depends on the
 one before, and each is a small, irregular piece of work. A barrier method
 needs a large factorization at every step, which is hard to spread over
@@ -3716,10 +3726,10 @@ the ceiling. A <strong>primal–dual hybrid gradient</strong> method, PDHG for s
 toward that saddle point by letting the two sides take turns. The plan takes a
 small step uphill in value, net of its charges. Then the charges take a small
 step: up for every limit the plan now breaks, down toward 0 for every limit
-with room to spare. Each step is one multiplication by the table of numbers A
-or its transpose, and nothing else, which is exactly the work a graphics chip
-does best. The method came from image processing, in a 2011 paper by Antonin
-Chambolle and Thomas Pock.</p>
+with room to spare. Each step needs one multiplication by the table of numbers
+A or its transpose and nothing else, and that is the arithmetic a graphics
+chip is built for. The method came from image processing, in a 2011 paper by
+Antonin Chambolle and Thomas Pock.</p>
 <p>Taken naively it spirals around the saddle point and converges slowly. The
 <a href="../lp-on-gpu/">LP on a GPU</a> guide builds the fixes one at a time. Put
 together, with restarts and rescaled rows, they make <strong>PDLP</strong>, published in
@@ -3729,50 +3739,48 @@ free OR-Tools. Google reports using it since 2023 to plan traffic across its
 data-centre network as a whole, and to solve linear programs with up to 12
 billion nonzero numbers in their tables.</p>
 <h3>Everyone followed</h3>
-<p>In late 2023 Haihao Lu and Jinwen Yang ran PDLP on a graphics chip, as
-cuPDLP. Their own comparison is honest about where it stands: at high accuracy it was
-comparable with a commercial simplex code, and behind the same company's
-barrier code on average. Within two years nearly every solver
-offered it. COPT and HiGHS added PDLP in early 2024. NVIDIA released its cuOpt
-solver as free software in 2025. Gurobi 13.0, in November 2025, added PDHG
-with a graphics-chip option, and FICO Xpress released a test version for
-graphics chips the month before. The speedups in the companies' announcements
-are real on the problems they chose, usually at an accuracy of four digits,
-where simplex and barrier codes aim for eight.</p>
+<p>In late 2023 Haihao Lu and Jinwen Yang ran PDLP on a graphics chip, as cuPDLP.
+In their own comparison, at high accuracy it was comparable with a commercial
+simplex code and, on average, behind the same company's barrier code. Within
+two years nearly every solver offered it. COPT and HiGHS added PDLP in early
+2024. NVIDIA released its cuOpt solver as free software in 2025. Gurobi 13.0,
+in November 2025, added PDHG with a graphics-chip option, and FICO Xpress
+released a test version for graphics chips the month before. The speedups in
+the companies' announcements are real on the problems they chose, usually at
+an accuracy of four digits, where simplex and barrier codes aim for eight.</p>
 <p>The old methods have not gone away. Solvers now often race dual simplex,
 barrier and PDLP against one another and take whichever finishes first. And in
 November 2026 Gurobi 14.0 added a dual simplex that runs on several processors
 at once, an idea that in 2012 Bixby had said had seen &quot;essentially no
 success&quot;.</p>
 <p>Kantorovich's multipliers were a way to check a plan. In PDLP they are half of
-the method: at every step the prices push back on the plan, and the plan on
-the prices, until neither can gain.</p>
+the method that finds it.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> First-order methods such as Google's PDLP solve a linear program by letting the plan and the prices take turns stepping toward the Lagrangian's saddle point, using only multiplications by the table, which is what graphics chips do best, and since 2024 most major solvers have offered one.</p>
 </blockquote>
 <h2>Where to go next</h2>
-<p>The mill ends where the subject's first decade ended, around 1956, with the
-duality theorem proved and the simplex method working. Chapter 6 followed one
-question that decade left open, how fast linear programs can be solved, to the
-present, and three guides on this site take it further. The <a href="../corners-vs-centre/">simplex against
-interior point</a> guide races the two routes, <a href="../lp-on-gpu/">LP on a
-GPU</a> builds PDLP up from the version that does not work, and
-<a href="../solvers/">what solvers actually do</a> opens the box. Two more questions
-became fields of their own.</p>
+<p>The mill's story stops where the subject's first decade ended, around 1956,
+with the duality theorem proved and the simplex method working. Chapter 6
+followed one question that decade left open, how fast linear programs can be
+solved, to the present, and three guides on this site take it further. The
+<a href="../corners-vs-centre/">simplex against interior point</a> guide races the two
+routes, <a href="../lp-on-gpu/">LP on a GPU</a> builds PDLP up from the version that does
+not work, and <a href="../solvers/">what solvers actually do</a> opens the box. Two more
+questions became fields of their own.</p>
 <p><strong>What if the answers must be whole numbers?</strong> Section 2.3 showed that the theory
 breaks. Ralph Gomory's 1958 cutting planes add rows that remove fractional
 corners. Ailsa Land and Alison Doig's 1960 branch and bound splits the problem
 and uses the LP value as a ceiling, which is section 2.3's relaxation used
 systematically. Each branch adds one row to an LP that is already optimal,
-which is section 5.3's dual simplex at work.</p>
+and section 5.3's dual simplex re-solves it from there.</p>
 <p><strong>What if there are too many columns to write down?</strong> In 1961 Gilmore and Gomory
 cut paper rolls with millions of possible patterns. They generated only the
 patterns whose reduced cost was positive, which is section 5.4's new-product
 test asked over and over. The <a href="../branch-and-price/">branch-and-price</a> guide is
 that idea at full size.</p>
-<p>Kantorovich's resolving multipliers run through all three: the prices that
-prove a plan is best are also what the faster methods compute, what the
-integer methods bound with, and what decides which column enters next.</p>
+<p>The same prices turn up in all three. Kantorovich's resolving multipliers,
+which prove a plan is best, are what the faster methods compute, what branch
+and bound uses for its ceilings, and what picks the next column to enter.</p>
 <h2 id="glossary">Glossary</h2>
 <div class="overflow-x"><table>
 <thead>
