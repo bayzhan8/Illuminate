@@ -51,28 +51,27 @@ tables, or chairs, or any mix of the two. Which mix earns the most?</p>
 <p>The buyer does not care what gets built. He wants to buy the place out, the
 planks and the hours and the saw time, the lot, and he has to name a price for
 each one. Naturally he would like to pay as little as the owner will accept.</p>
-<p>Stop for a second and notice how little those two questions have in common. One
-is hunting for a maximum, the other for a minimum. One is about furniture, the
-other about raw materials. You can work either calculation from beginning to
-end and never once need a number from the other.</p>
+<p>Those two questions have almost nothing in common. One is hunting for a maximum,
+the other for a minimum. One is about furniture, the other about raw materials.
+You can work either calculation from beginning to end and never once need a
+number from the other.</p>
 <p>Both come out at <strong>$350</strong>.</p>
 <p>Change the workshop and it happens again. Different stock, different products,
 different prices: the two answers still land on the same number. They always
 do, for every problem of this shape, and if you ever find a pair that disagrees
-you have made an arithmetic mistake somewhere. That is a theorem, and the fact
-that anyone could prove such a thing is most of why this subject exists.</p>
+you have made an arithmetic mistake somewhere. That is a theorem, and a large
+part of the subject is built on it.</p>
 <p><em>Every planning problem has a second problem hiding inside it, about prices.
 Solving either one solves both.</em></p>
-<p>But the reason to care first is smaller and sharper than any theorem.</p>
-<p>Suppose you hand me a plan and tell me it earns $350, and I would like to know
-whether you have really found the best one. You cannot show me by listing
-plans. There are infinitely many, and a search that has stopped getting lucky
-looks exactly like a search that has finished. Every plan you produce says the
-same kind of thing, <em>at least this much is possible</em>, and no stack of those
-will ever add up to <em>and no more</em>.</p>
-<p>So hand me the buyer's price list instead. If it bills $350, then in four
-multiplications I can check that no plan anywhere on earth beats $350. Not by
-examining them. By examining none of them.</p>
+<p>But there is a smaller, practical reason to care first.</p>
+<p>Suppose someone hands you a plan that earns $350, and you want to know whether
+it is the best one. Listing other plans cannot settle it. There are infinitely
+many, and a search that has stopped getting lucky looks exactly like a search
+that has finished. Every plan says the same kind of thing, <em>at least this much
+is possible</em>, and no stack of those will ever add up to <em>and no more</em>.</p>
+<p>Now suppose they hand you the buyer's price list as well. If it bills $350,
+four multiplications are enough to check that no plan anywhere beats $350, and
+not one other plan has to be examined.</p>
 <p>That price list is a <strong>receipt</strong>, and the rest of this guide is where it comes
 from, why one always exists, and the four or five other things it turns out to
 be good for. It is also why a solver can tell you what a bottleneck is costing
@@ -81,7 +80,7 @@ decomposition are made of underneath.</p>
 <p><strong>The plan.</strong> Chapters 1 and 2 set up the workshop and show why trying things
 can never finish the job. Chapter 3 invents the second problem, and chapters 4
 and 5 are the two halves of the theorem. Chapters 6 to 8 are what practitioners
-actually use it for. Chapters 9 and 10 fence off what it does not say.</p>
+use it for. Chapters 9 and 10 fence off what it does not say.</p>
 <p>Three shelves, two products, no equations anywhere.</p>
 <p>Every number below is produced by the code in this folder and asserted by a
 test. Exact rationals throughout, so when this page says two things are equal,
@@ -91,7 +90,7 @@ it means equal.</p>
 profit line climbing until it rests on a corner. On the right the buyer's
 possible prices, with a cost line falling until it rests on a corner. Both stop
 at three hundred and fifty dollars." loading="lazy"></figure>
-<p>Watch the two panels. They have nothing to do with each other.</p>
+<p>Watch the two panels.</p>
 <p><strong>On the left, the owner.</strong> Every combination of tables and chairs the stock
 will stretch to is a candidate, and the line sweeping across them is a line of
 constant profit, pushed outwards until the shelves will not allow any more. It
@@ -100,25 +99,23 @@ comes to rest at <strong>$350</strong>.</p>
 saw time needs a price on it. He would like the bill to be small, and what
 stops him pricing everything at nothing is that the owner has to agree. Offer
 $25 for a table's worth of ingredients when a table sells for $30, and the
-owner just keeps the materials and builds the table. So the bill gets pushed
+owner keeps the materials and builds the table. So the bill gets pushed
 <em>down</em> until some product is on the verge of being worth more built than sold,
 and stops. <strong>$350</strong> again.</p>
 <p>Nothing in the left panel ever mentions a price. Nothing in the right panel
 ever mentions a plan. One line moves up, the other moves down, and there is no
-step in either calculation that could possibly have known where the other was
+step in either calculation that could have known where the other was
 heading.</p>
 <p>They stop on the same number.</p>
-<p>Once you have both halves, something becomes possible that neither half could
-do alone. Take the plan worth $350 and the price list billing $350, put them
-side by side, and a few multiplications confirm that nothing beats $350,
-without looking at a single other plan. That is what the rest of this guide is
-for.</p>
+<p>Put the plan worth $350 beside the price list billing $350, and a few
+multiplications confirm that nothing beats $350, without looking at a single
+other plan. Neither panel could tell you that on its own.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> Two questions about the same workshop that share no
 ingredients have the same answer, and each one's answer certifies the other's.</p>
 </blockquote>
 <h2 id="ch1"><span class="num">1</span>The workshop</h2>
-<p>Here is the whole workshop, in five numbers and a bit.</p>
+<p>The whole workshop fits in one small table.</p>
 <div class="overflow-x"><table>
 <thead>
 <tr>
@@ -162,10 +159,9 @@ straight lines." loading="lazy"></figure>
 <p>Try one. Build 5 tables and 2 chairs: that uses 24 planks, 16 hours of work and
 17 of saw time. All three fit, so the plan sits somewhere inside the shaded
 region.</p>
-<p>Now push tables as far as they will go. You stop at 10⅔ of them, and it is
-worth asking which shelf stopped you. Not the planks — there is still a plank
-and a third to spare in the yard. It is the saw, which most people do not
-guess.</p>
+<p>Now push tables as far as they will go. You stop at 10⅔ of them. Which shelf
+stopped you? Not the planks: there is still a plank and a third to spare in the
+yard. It is the saw, which most people do not guess.</p>
 <p>The edges of that region come out straight for one reason: building twice as
 much uses twice as much. That proportionality is the only assumption in this
 guide, and it is what gives the picture flat sides and sharp corners rather
@@ -180,7 +176,7 @@ worth $350.</strong></p>
 a straight-sided shape and the last point it touches is a corner, unless the
 line happens to be parallel to an edge — in which case it leaves along that
 whole edge, and the edge has corners at both ends. Either way, some corner does
-as well as anything. Every method in this repository is built on that one
+as well as anything. A good deal of linear programming is built on that
 observation.</p>
 <p><strong><a href="https://bayzhan8.github.io/Illuminate/lp-duality/sandbox/01.html">Try it yourself
 →</a></strong> Change
@@ -195,14 +191,14 @@ is always at a corner.</p>
 <p>The obvious move is to try more plans. So try a lot of them.</p>
 <figure class="plate"><img src="chapters/02-no-way-to-check/guessing.png" alt="A curve showing the best profit found so far against the number of plans
 tried. It rises quickly, then flattens, and stays flat." loading="lazy"></figure>
-<p>The curve flattens. Now look at that flattening and ask what it is telling you,
-because the answer is nothing at all. A flat curve looks identical whether you
-have found the best plan or have merely stopped getting lucky, and nothing
-anywhere in the search can tell those two apart.</p>
+<p>The curve flattens, and the flattening tells you nothing. A flat curve looks
+the same whether you have found the best plan or have merely stopped getting
+lucky, and nothing in the search can tell those two apart.</p>
 <p>Being more thorough will not rescue it. The region is a continuum: seven tables
 and four and a half chairs sits inside it, and so does everything between that
-plan and its neighbours. Enumeration here is not slow. It is not defined.</p>
-<p>The real trouble is deeper, and it is about what a plan is <em>capable of saying</em>.
+plan and its neighbours, so there is no list of plans to work through, however
+slowly.</p>
+<p>The deeper trouble is in what a plan is <em>capable of saying</em>.
 A plan you can actually build is a statement of the form <em>at least this much is
 possible</em>. Pile up as many as you like and you still have a floor, and floors
 do not become ceilings by being stacked higher.</p>
@@ -222,9 +218,9 @@ paragraphs.</p>
 hours and 3 of saw time. Try $7 a plank, $3 an hour and nothing at all for the
 saw. Then a table's ingredients come to 4×7 + 2×3 = $34, and a chair's to 2×7 +
 3×3 = $23.</p>
-<p>Look at what just happened. A table sells for $30 and its ingredients are
-priced at $34. A chair sells for $20 and its ingredients are priced at $23. At
-these prices, both products are worth more as raw material than as furniture.</p>
+<p>A table sells for $30 and its ingredients are priced at $34; a chair sells for
+$20 and its ingredients are priced at $23. At these prices both products are
+worth more as raw material than as furniture.</p>
 <p>Now suppose that is true of every product, and follow any plan at all through
 two steps.</p>
 <p><strong>Step one.</strong> Whatever the plan builds, the ingredients it eats are worth at
@@ -237,25 +233,25 @@ price is negative.</p>
 worth, and what its ingredients are worth is at most the value of everything on
 the shelves. So the plan earns at most the value of everything on the shelves.</p>
 <p>Now read that argument back and ask which plan it was about.</p>
-<p>It never says. It holds for the best plan, the worst plan, and every plan in
-between, all at once. Which makes the value of the building at these prices a
-number that <em>no plan can beat</em>.</p>
+<p>It never names one. It holds for the best plan, the worst plan and everything
+in between, so the value of the building at these prices is a number that <em>no
+plan can beat</em>.</p>
 <p>There is the ceiling chapter 2 said could not come from plans. It came from
 prices.</p>
 <p>It needs one condition, the one we checked a moment ago:</p>
 <blockquote class="aside">
 <p><strong>every product is priced at least as high as it sells for</strong></p>
 </blockquote>
-<p>Both halves of that matter, and the animation is here to make the failure
-concrete.</p>
+<p>Both products have to clear that bar, and the animation shows what happens
+while one of them does not.</p>
 <figure class="plate"><img src="chapters/03-mixing-the-rules/mixing.gif" alt="Two panels. On the left, bars showing what the current prices charge for one
 table and one chair, each against a line showing what that product earns. On
 the right, the ceiling those prices prove, falling as the prices
 change." loading="lazy"></figure>
 <p>Watch the left panel first. Raising the plank price alone covers tables long
 before it covers chairs, and while either bar is short the prices prove nothing
-whatever. A price list that covers one product and not the other is worth
-exactly as much as no price list at all. Not a weaker claim. No claim.</p>
+at all. A price list that covers tables but not chairs gives no ceiling, not
+even a loose one.</p>
 <p>Then watch what happens once both bars clear their lines. There is room to
 trade a lower plank price for a higher hourly rate, stay legal the whole way,
 and bring the ceiling down.</p>
@@ -268,8 +264,8 @@ of the products slips under its price.</p>
 limit on what the workshop can earn, without reference to any plan.</p>
 </blockquote>
 <h2 id="ch4"><span class="num">4</span>Every honest price list is a ceiling</h2>
-<p>That claim carries the whole guide, so let us watch it happen on real numbers
-rather than take it on trust.</p>
+<p>The argument of chapter 3 carries the rest of the guide, so we will run it once
+on real numbers.</p>
 <p>Take any plan; it does not have to be a good one. Take any price list that
 covers both products. Line up three numbers.</p>
 <figure class="plate"><img src="chapters/04-every-mix-is-a-ceiling/chain.png" alt="Three bars. What the plan earns, three hundred and forty dollars. What those
@@ -286,12 +282,11 @@ the ingredients a plan eats are worth at least what the plan makes.</li>
 <p>So $340 ≤ $398.</p>
 <p>Neither step used the fact that this was a <em>good</em> plan, or that these were
 <em>cheap</em> prices. Both would have gone through identically for any plan and any
-covering price list, which means every honest price list is a ceiling over
-every plan at once, all of them, simultaneously.</p>
-<p>And here is the payoff. Find a plan worth $350 and a price list charging $350.
-The plan says the answer is at least $350. The price list says the answer is at
-most $350. There is nowhere left for the answer to be. You are finished, you
-know you are finished, and you never examined a second plan.</p>
+price list that covers both products. Call such a price list <em>honest</em>: every
+honest price list is a ceiling over every plan at once.</p>
+<p>Now find a plan worth $350 and a price list charging $350. The plan says the
+answer is at least $350. The price list says it is at most $350. There is
+nowhere left for the answer to be, and you never examined a second plan.</p>
 <p><em>(The standard name for this is <strong>weak duality</strong>. You can forget the name; the
 two bullets above are the whole content.)</em></p>
 <blockquote class="takeaway">
@@ -310,11 +305,10 @@ until it is a single point at three hundred and fifty
 dollars." loading="lazy"></figure>
 <p>They meet. The best plan earns $350, the cheapest honest price list charges
 $350, and the band between them closes to a point.</p>
-<p>You would be right to suspect this particular workshop of being rigged. So here
-are 320 more, invented at random, with different numbers of products, different
-numbers of shelves and different recipes. Each one solved twice from scratch:
-once for its best plan, and once, as a separate problem, for its cheapest
-prices.</p>
+<p>One workshop could be a fluke, so the code invents 320 more at random, with
+different numbers of products, different numbers of shelves and different
+recipes. Each is solved twice from scratch: once for its best plan, and once, as
+a separate problem, for its cheapest prices.</p>
 <figure class="plate"><img src="chapters/05-the-gap-closes/always.png" alt="A scatter plot of the best plan's profit against the cheapest price list's
 bill for three hundred and twenty random workshops. Every point lies on the
 diagonal." loading="lazy"></figure>
@@ -361,25 +355,23 @@ agree exactly, which is what makes the second problem worth solving.</p>
 <p>The second problem starts earning its keep here.</p>
 <p>The best plan is 9 tables and 4 chairs. Look at what it consumes: all 44
 planks, all 30 hours, and 31 of the 32 hours of saw time. One hour of saw time
-sits there, unused.</p>
+sits unused.</p>
 <p>Now look at the prices the second problem hands back: $6.25 a plank, $2.50 an
 hour, and nothing at all for saw time.</p>
 <figure class="plate"><img src="chapters/06-who-is-binding/binding.png" alt="The region of legal plans with the two limits the best plan is pressed against drawn
 solid and priced, and the limit it is clear of drawn dashed and priced at
 zero." loading="lazy"></figure>
-<p>Spare saw time, zero saw price. Planks all gone, planks priced. Put those side
-by side and the pattern is hard to miss.</p>
+<p>Spare saw time, zero saw price. Planks all gone, planks priced.</p>
 <p><strong>A resource with something left over is worth nothing; a resource that is all
-used up is worth something.</strong> Which, once you have said it out loud, is
-obvious. If saw time is not what is stopping you, nobody would pay you for
-another hour of it.</p>
+used up is worth something.</strong> If saw time is not what is stopping you, nobody
+would pay you for another hour of it.</p>
 <p>The same rule runs the other way, for products rather than resources. A product
 that gets built is priced at exactly what it earns. A product priced <em>above</em>
 what it earns is one you are better off not building, and sure enough, in the
 best plan its quantity is zero.</p>
 <p>The pairing is called <strong>complementary slackness</strong>, and in practice it is the
-first thing anyone looks at, because it answers the question people actually
-have. Not &quot;what should I do&quot; but &quot;what is in my way&quot;.</p>
+first thing anyone looks at, because it answers the question most people bring
+to a plan: what is in my way?</p>
 <p><strong><a href="https://bayzhan8.github.io/Illuminate/lp-duality/sandbox/06.html">Try it yourself
 →</a></strong> Change
 the stock levels and watch which rules become binding, and which prices switch
@@ -389,19 +381,20 @@ on and off in response.</p>
 exactly the constraints that have slack.</p>
 </blockquote>
 <h2 id="ch7"><span class="num">7</span>What one more plank is worth</h2>
-<p>The prices are more than a ranking of what matters. They are exact rates.</p>
-<p>The plank price is $6.25. That means one more plank in the yard is worth $6.25
-of extra profit — to the penny, and you can watch it happen.</p>
+<p>The prices from chapter 6 also say how much each resource is worth, and they
+say it as an exact rate.</p>
+<p>The plank price is $6.25, so one more plank in the yard is worth $6.25 of extra
+profit, to the penny.</p>
 <figure class="plate"><img src="chapters/07-what-one-more-is-worth/shadow.gif" alt="The plank limit sliding outward, the region growing, and the best corner
 sliding along with it while the profit climbs at a steady rate, until the rate
 suddenly stops." loading="lazy"></figure>
 <p>Add a plank. The plank line moves out, the best corner slides along the hours
 line, the profit goes up by $6.25. Add another. Same again.</p>
-<p>So where does $6.25 come from? Not from a plank being worth that much to
-anybody. It comes from what the extra plank lets the workshop <em>rearrange</em>. The
-best plan is pressed against two rules at once, planks and hours, and the hours
-are just as scarce as they were a moment ago, so the plan cannot simply grow.
-It has to trade one product for the other along the hours line.</p>
+<p>So where does $6.25 come from? From what the extra plank lets the workshop
+<em>rearrange</em>. The best plan is pressed against two rules at once, planks and
+hours, and the hours are as scarce as they were a moment ago, so the plan
+cannot build more of both. It has to trade one product for the other along the
+hours line.</p>
 <p>Every arriving plank buys the same trade in the same proportions, so the
 easiest way to see the rate is to scale the trade up until it comes out in
 whole furniture. At that size it reads: <strong>3 more tables, 2 fewer chairs, 8 more
@@ -414,16 +407,15 @@ hours are as full after the trade as before, and the plan is still legal.</li>
 <li><strong>Money.</strong> 3 tables at $30 is $90 in. 2 chairs at $20 is $40 out. The trade is
 worth $50.</li>
 </ul>
-<p>Fifty dollars for eight planks. That is $6.25 a plank, and it is where the
-number comes from. How long you can keep making that trade is a separate
-question, and chapter 8 answers it.</p>
+<p>Fifty dollars for eight planks is $6.25 a plank. How long you can keep making
+that trade is a separate question, and chapter 8 answers it.</p>
 <p>This is what a dual variable <em>is</em>, and why the name <strong>shadow price</strong> stuck.</p>
 <p>One warning about what kind of number it is. Planks might cost $3 at the yard.
 Here the forty-fifth one is worth $6.25, not because planks are valuable, but
 because of what else this particular workshop happens to be short of. Move the
 workshop and the number moves. It is a price <em>to this building, given
-everything else it has</em>, and that is exactly the number you want when deciding
-what to buy, what to negotiate for, and what a bottleneck is costing you.</p>
+everything else it has</em>, and that is the number you want when deciding what to
+buy or what a bottleneck is costing you.</p>
 <p>Watch the end of that animation, though. The rate stops.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> A dual variable is the exact rate at which the answer
@@ -476,20 +468,18 @@ ride ends.</p>
 planks have to buy their way in through the trade from chapter 7: eight planks
 in, three tables up, two chairs down. That trade leaves the hours alone. It
 does not leave the saw alone. Three more tables want 9 hours of saw time and
-two fewer chairs give back 2, so every swap of eight planks quietly eats 7
-hours of saw time.</p>
+two fewer chairs give back 2, so every swap of eight planks eats 7 hours
+of saw time.</p>
 <p>And how much saw time is there to spare? One hour, the one from chapter 6. One
 spare hour against 7 per swap buys you one seventh of a swap, and one seventh
 of eight planks is 1 ⅐ planks.</p>
-<p>That is the whole of the ⅐. One spare saw-hour divided by the seven a swap
-consumes.</p>
-<p>Which puts the workshop 1 ⅐ planks away from its plank price collapsing to
-nothing. That is a narrow shelf to be standing on, and standing on it
-unknowingly is the most common way this whole idea gets misused. A shadow price
-quoted without the range over which it holds is close to useless.</p>
-<p>One last thing the picture is telling you: the pieces get flatter, never
-steeper. Easy uses go first, so more of a resource is never worth more per unit
-than the last lot was, and the curve can only bend one way.</p>
+<p>So the ⅐ is one spare saw-hour divided by the seven a swap consumes.</p>
+<p>The workshop is therefore 1 ⅐ planks away from its plank price collapsing to
+nothing. That is a narrow shelf to be standing on, and standing on it without
+knowing is a common way for this idea to be misused.</p>
+<p>The pieces also get flatter, never steeper. Easy uses go first, so more of a
+resource is never worth more per unit than the last lot was, and the curve can
+only bend one way.</p>
 <p><strong><a href="https://bayzhan8.github.io/Illuminate/lp-duality/sandbox/08.html">Try it yourself
 →</a></strong> Slide
 the stock of any of the three resources and watch its own price step down.</p>
@@ -499,22 +489,22 @@ it always has to be quoted with the range over which it holds.</p>
 </blockquote>
 <h2 id="ch9"><span class="num">9</span>Profit that runs away</h2>
 <p>Two things can go wrong, and the price side has something to say about both.
-Here is the first.</p>
+The first is profit with no limit.</p>
 <figure class="plate"><img src="chapters/09-profit-runs-away/edges.png" alt="A region with no upper limit and profit lines marching off it
 forever." loading="lazy"></figure>
 <p>If the rules leave a direction the workshop can travel forever, there is no
-best plan. Nothing stops it, the profit is unbounded, and there is simply no
-number to report.</p>
+best plan. Nothing stops it, the profit is unbounded, and there is no number
+to report.</p>
 <p>Now ask what the price side makes of that. An honest price list has to be a
 ceiling over every plan at once, which is chapter 4. A ceiling here would have
 to be a number larger than every plan, and no such number exists. So there is
-no honest price list either — not a bad one, not a loose one, none at all.</p>
-<p>So one failure drags the other with it: <em>if the plan side runs away, the price
+no honest price list either, not even a loose one.</p>
+<p>One failure drags the other with it: <em>if the plan side runs away, the price
 side has nothing whatever to offer.</em></p>
 <p>Only that direction, mind. Both sides can be empty at once, which is what
 happens to the order for 12 tables in the next chapter, so an absent price list
 does not on its own mean the profit is running away.</p>
-<p>Which is also how a solver tells you. Hand it a model with a direction of
+<p>A solver reports it the same way. Hand it a model with a direction of
 escape and it does not search forever and give up. It finds the direction,
 reports unbounded, and the evidence it hands back is a fact about the prices.</p>
 <blockquote class="takeaway">
@@ -522,14 +512,13 @@ reports unbounded, and the evidence it hands back is a fact about the prices.</p
 as no honest price list existing on the other.</p>
 </blockquote>
 <h2 id="ch10"><span class="num">10</span>A plan that cannot exist</h2>
-<p>The second failure is the more interesting one, because of <em>how</em> it gets
-settled.</p>
+<p>The second failure is an order that no plan can fill.</p>
 <figure class="plate"><img src="chapters/10-no-such-plan/no-such-plan.png" alt="A scale of tables showing that the planks reach eleven and the order starts at
 twelve, with nothing in between." loading="lazy"></figure>
-<p>Suppose an order arrives for 12 tables. Forty-four planks make eleven tables,
-so the order cannot be met, and there is nothing surprising about that. What is
-worth watching is <em>how</em> it gets settled: by arithmetic you can do on the back
-of an envelope, rather than by a search that eventually gives up.</p>
+<p>Suppose an order arrives for 12 tables. Forty-four planks make eleven tables, so
+the order cannot be met, and there is nothing surprising about that. The
+interest is in <em>how</em> the question gets settled: by arithmetic you can do on the
+back of an envelope, rather than by a search that eventually gives up.</p>
 <p>Two rules do all the work. Written out flat, with no symbols:</p>
 <blockquote class="aside">
 <p><strong>The plank rule.</strong> Each table takes 4 planks and each chair takes 2, and
@@ -553,14 +542,14 @@ other is 11 minus 12:</p>
 </blockquote>
 <p>Chairs get counted, and counts do not go below zero. Even building no chairs at
 all gives 0, and 0 is bigger than −1. So the two rules describe no pair of
-numbers whatsoever. There is no plan to find, and the argument took a minute to
-check and settles the question for every plan at once, forever.</p>
+numbers whatsoever. There is no plan to find, and an argument that takes a
+minute to check has settled it for every plan at once.</p>
 <p>Now look again at what that proof was made of: a quarter of one rule, plus all
-of another, added together. A weighted mixture of the rules, exactly like the
-price lists of chapter 3, except that this mixture lands on something absurd
-instead of on a ceiling. It is called a <strong>Farkas certificate</strong>, and the fact
-that one always exists when a system is impossible is the fact strong duality
-is built on.</p>
+of another, added together. It is a weighted mixture of the rules, the same kind
+as the price lists of chapter 3, except that this mixture lands on something
+absurd instead of on a ceiling. It is called a <strong>Farkas certificate</strong>, and the
+fact that one always exists when a system is impossible is the fact strong
+duality is built on.</p>
 <p>One footnote to chapter 8 before we leave, because it is how this bites people
 in practice. At a bend in that curve the price is not unique. Standing exactly
 at 45 ⅐ planks, one more plank is worth nothing and one fewer costs $6.25, and
@@ -588,7 +577,8 @@ repeated structure, and <strong>branch and price</strong> is what you get when t
 have to come out whole.</li>
 <li><strong>Benders decomposition</strong> cuts the other way: fix the hard decisions, solve
 what is left, and take the <em>dual</em> of that leftover problem as a new rule to
-send back. Every Benders cut is a price list from chapter 3, doing the job it did there: proving a proposal cannot be as good as it claims.</li>
+send back. Every Benders cut is a price list from chapter 3, doing the job it
+did there: proving a proposal cannot be as good as it claims.</li>
 </ul>
 <p>The next guide, <a href="../corners-vs-centre/">along the edge, or through the middle</a>,
 takes the first of those apart: how the walk uses the dual row to choose, and

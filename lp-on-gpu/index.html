@@ -54,28 +54,26 @@ when no neighbouring corner is better. <a href="../corners-vs-centre/">The previ
 guide</a> builds it; all you need here is that shape: a
 walk, one step at a time.</p>
 <p>Two methods. Same small workshop, same starting point, same step sizes. Their
-inner loops cost exactly the same to run, and the code differs by <strong>one term in
+inner loops cost the same to run, and the code differs by <strong>one term in
 one line</strong>.</p>
 <p>One of them lands on $350, which is the right answer.</p>
 <p>The other never lands on anything at all. Four thousand iterations in, it is
 still swinging between $0 and $753, and it would still be swinging after four
 million.</p>
-<p>One term. That is the entire difference between a method and a thing that spins
-forever.</p>
 <p>Nobody puts up with something that delicate unless they are being forced to, so
 the first question is what is doing the forcing. It is the hardware. For thirty
 years the way to solve a linear program faster was to buy a quicker processor.
 That stopped working. What replaced it was not a quicker processor but a much
 <em>wider</em> one: thousands of arithmetic units, fed by a memory system that did not
 get thousands of times faster.</p>
-<p>And the simplex method cannot use a machine like that. Not for want of anyone
-trying — it is a chain of decisions where each one depends on the last, and a
-machine that can do ten thousand things at once is no help whatever when you
-have exactly one thing to do until it finishes.</p>
-<p>So the interesting question is not how to parallelise simplex. It is what a
-method would have to look like to use that hardware at all, and what you give
-up by using it. The delicate one is the answer, and the missing term is where
-the guide is going.</p>
+<p>The simplex method cannot use a machine like that, however hard people have
+tried. It is a chain of decisions where each one depends on the last, and a
+machine that can do ten thousand things at once is no help when there is one
+thing to do and nothing else can start until it finishes.</p>
+<p>So instead of asking how to parallelise simplex, this guide asks what a method
+would have to look like to use that hardware at all, and what you give up by
+using it. The delicate one is the answer, and the missing term is where the
+guide is going.</p>
 <p><strong>The plan.</strong> Chapters 1 and 2 are about the hardware and why it changes which
 algorithms are worth having. Chapter 3 is why simplex is the wrong shape.
 Chapters 4 to 10 build a method that is the right shape, starting from the
@@ -93,18 +91,15 @@ enough that the right answer is known exactly and is $350.</p>
 <p>The blue one climbs and stops on $350.</p>
 <p>The red one never settles. Four thousand rounds in it is still swinging between
 $0 and $753, and it will keep swinging forever.</p>
-<p>Now the part that makes this worth a guide. Neither curve is a bug, and neither
-method is badly tuned. They were given the same problem, the same starting
-point and the same step sizes, and their two update rules are identical except
-for a single extra term in one line. That one term is the difference between a
-method that works and a method that does not exist.</p>
-<p>Both of these methods are built the way they are for one reason: their inner
-loop is nothing but multiplying a table of numbers by a list of numbers, over
-and over. That is the one kind of work a graphics processor can do thousands of
-ways at once, and it is why anybody tolerates a method this fragile. The guide
-is the case for that trade: what the hardware demands, what a method shaped to
-satisfy it looks like, what the missing term is, and what you give up by taking
-the deal.</p>
+<p>Neither curve is a bug, and neither method is badly tuned. They were given the
+same problem, the same starting point and the same step sizes, and their two
+update rules are identical except for a single extra term in one line.</p>
+<p>Both methods are built this way for one reason. Their inner loop is nothing but
+multiplying a table of numbers by a list of numbers, over and over, which is
+the one kind of work a graphics processor can do thousands of ways at once, and
+that is why anybody tolerates a method this fragile. The rest of the guide is
+about that trade: what the hardware demands, what a method shaped to it looks
+like, which term it cannot do without, and what taking the deal costs.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> There is a method that can use parallel hardware, but
 only just, and what separates it from a method that never converges is one
@@ -134,7 +129,7 @@ calls this ratio <em>arithmetic intensity</em>.</p>
 about <strong>12 bytes per stored entry</strong>: eight for the value and four to record
 which column it sits in. Having fetched that entry, you do <strong>2 operations</strong>
 with it, one multiply and one add. Then you never look at it again. There is no
-reuse anywhere in the operation, which is exactly what &quot;sparse&quot; costs you.</p>
+reuse anywhere in the operation, which is what &quot;sparse&quot; costs you.</p>
 <p>Two operations per twelve bytes. <strong>0.17 operations per byte.</strong></p>
 <p>A vector add is poorer still, at 0.06, but nobody builds a solver out of vector
 adds. For the operation an LP solver actually spends its life in, 0.17 is as
@@ -145,7 +140,7 @@ operation per byte it fetches, and nothing about how it is written can change
 that.</p>
 </blockquote>
 <h2 id="ch2"><span class="num">2</span>The roofline</h2>
-<p>Put 0.17 against the machines and the picture resolves.</p>
+<p>Now put 0.17 against two machines.</p>
 <figure class="plate"><img src="chapters/02-the-roofline/roofline.png" alt="A log-log chart of achievable rate against arithmetic intensity, with a
 ceiling line for each of two machines. At the intensity of a sparse
 matrix-vector product, one machine reaches nine percent of its arithmetic and
@@ -165,17 +160,15 @@ reaches <strong>1.3%</strong> of what it could do, because 0.17 divided by 13 is
 hundredth. The server processor, which can perform 1.9 operations per byte,
 reaches <strong>9%</strong> of its own, by the same division. Our work sits far to the left
 of both roofs.</p>
-<p>Now the consequence. The accelerator is still the faster machine here, by
-<strong>14.5×</strong>, and 14.5 is precisely the ratio of their <em>bandwidths</em>, not the ratio
-of their arithmetic, which is about a hundred. Both machines are being starved.
-The one with the fatter pipe is starved less, and by exactly the ratio of the
-pipes.</p>
+<p>The accelerator is still the faster machine here, by <strong>14.5×</strong>, and 14.5 is the
+ratio of their <em>bandwidths</em>. The ratio of their arithmetic is about a hundred.
+Both machines are being starved, and the one with the fatter pipe is starved
+less, by the ratio of the pipes.</p>
 <p>So for this kind of work, buying a machine with more arithmetic buys you
-nothing. Buying one with more bandwidth buys you what it says on the label, no
-more and no less.</p>
-<p>Which tells you what a good algorithm looks like on hardware like this: one
-whose entire inner loop is streaming over the matrix, and which does no other
-kind of work at all.</p>
+nothing. Buying one with more bandwidth buys you what it says on the label.</p>
+<p>That tells us what a good algorithm looks like on hardware like this: its
+entire inner loop streams over the matrix, and it does no other kind of work
+at all.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> Sparse matrix work is limited by memory bandwidth, not
 arithmetic, so the only speedup a wider machine can offer is its bandwidth
@@ -191,17 +184,17 @@ corner of that region, and each step is a chain:</p>
 <li>Update the plan, and update the bookkeeping that made step 1 answerable.</li>
 </ol>
 <p>You cannot start step 1 of the next iteration until step 3 of this one has
-finished, because step 3 is what changes the answer to step 1. The dependency
-is not incidental to the implementation; it <em>is</em> the method. Each corner is
-chosen using the information produced at the previous corner.</p>
+finished, because step 3 is what changes the answer to step 1. No cleverer
+implementation removes that dependency, because it <em>is</em> the method: each corner
+is chosen using the information produced at the previous corner.</p>
 <p>There is a second problem underneath. The bookkeeping in step 3 is a
 factorisation of the current basis, maintained incrementally, and solving with
 it is a triangular solve: a sequence of substitutions where each one needs the
 previous result. Sparse triangular solves have very little parallelism in them
 by construction.</p>
-<p>None of this makes simplex a bad method. It is an extremely good method, and on
-most problems it is still the one to use. It is simply the wrong shape for a
-machine whose advantage is doing ten thousand independent things at once.</p>
+<p>None of this makes simplex a bad method, and on most problems it is still the
+one to use. It is the wrong shape for a machine whose advantage is doing ten
+thousand independent things at once.</p>
 <p><em>(Why interior point methods are a different shape again, and where each one
 wins, is <a href="../corners-vs-centre/">the guide before this one</a>.)</em></p>
 <blockquote class="takeaway">
@@ -274,13 +267,10 @@ product is made of: a table is 4 planks, 2 hours and 3 of saw time. Multiply a
 column by the prices and add up, and you have what one table's ingredients
 cost. Doing that for every column at once is what <code>A</code> transposed times <code>y</code>
 means, written <code>Aᵀy</code>.</p>
-<p>Transposing is not an operation performed on anything. It is a decision to read
-the same six numbers down instead of across. That is the whole content of the
-little mark, and it is the reason the method in this guide costs what it does:
-the two directions share one copy of the matrix, so streaming over it serves
-both.</p>
-<p><code>A</code> turns a plan into a bill for shelves. <code>Aᵀ</code> turns shelf prices into a price
-per product.</p>
+<p>Transposing moves no numbers. The little mark only records a decision to read
+the same six numbers down instead of across, and that is why the method in this
+guide costs what it does: the two directions share one copy of the matrix, so
+streaming over it serves both.</p>
 <p>One worked case you can check on the back of an envelope, using the prices that
 turn out to be right in chapter 11, namely $6.25 a plank, $2.50 an hour and
 nothing for the saw. A table's ingredients cost</p>
@@ -288,8 +278,7 @@ nothing for the saw. A table's ingredients cost</p>
 <p>4×6.25 + 2×2.50 + 3×0 = 25 + 5 + 0 = $30</p>
 </blockquote>
 <p>which is exactly what a table sells for. At those prices, building a table
-breaks even to the penny. That is no coincidence, and the duality guide is
-where it comes from.</p>
+breaks even to the penny, and the duality guide explains why it must.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> One table of six numbers, read across, turns a plan into
 a bill; read down, it turns prices into a cost per product.</p>
@@ -306,36 +295,34 @@ shelf.</p>
 so that a workshop trying to earn the most becomes a plan trying to cost the
 least. The second half is a fine. Overrun the plank shelf by three planks with
 planks priced at $6.25 and you are charged $18.75 for it. Leave planks spare
-and the term goes the other way, which is the prices admitting they would
-rather be zero on a shelf nobody is fighting over.</p>
+and the term goes the other way, so a positive plank price now lowers the
+score; that is how a shelf nobody is fighting over ends up priced at zero.</p>
 <p>Now watch the two sides want opposite things from that one number.</p>
 <p><strong>The plan wants it small.</strong> It will happily overrun a shelf if the profit
 exceeds the fine, so it leans on whichever shelf is currently cheap.</p>
 <p><strong>The prices want it large.</strong> If a shelf is overrun, raising its price punishes
-the plan for exactly that, so prices climb on whatever is being abused.</p>
+the plan for that, so prices climb on whatever is being abused.</p>
 <p>Neither side is trying to find the answer. Each is only trying to beat the
 other. And the place they come to rest, where neither the plan nor the prices
 can improve by moving any further, is the answer to both problems at once: the
 plan is the best one, and the prices are the shadow prices of the duality
 guide.</p>
-<p>That is the trick to carry out of this chapter. The optimum has been turned
-from something to search for into a standstill between two greedy parties.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> One score that the plan pushes down and the prices push
 up turns &quot;find the best plan&quot; into &quot;find where two opponents stop moving&quot;.</p>
 </blockquote>
 <h2 id="ch6"><span class="num">6</span>A method made of one operation</h2>
-<p>Now the payoff, and it is why the last two chapters were worth the trouble.
-Both questions the method needs to ask turn out to be the same table, read the
-two ways chapter 4 set up.</p>
+<p>A method has to ask two questions, one to improve the plan and one to improve
+the prices. Both turn out to be the same table, read the two ways chapter 4 set
+up.</p>
 <p>To improve the plan you need to know, at the current prices, whether a product
 earns more than its ingredients cost. That comparison is the profit against
 <code>Aᵀy</code>.</p>
 <p>To improve the prices you need to know which shelves are overdrawn. That is
 <code>Ax</code> against <code>b</code>.</p>
-<p>Two questions, two readings of the same table, one matrix-vector product each.
-Then you clamp anything that went negative back to zero, because there are no
-negative chairs and no negative prices.</p>
+<p>Each comparison is one matrix-vector product. After the update, anything that
+went negative is clamped back to zero, because there are no negative chairs and
+no negative prices.</p>
 <p>That is the entire vocabulary of the method. Two matrix-vector products, some
 vector addition, and a clamp. <strong>No factorisation, no basis, no pivoting, no
 ordering, nothing sequential.</strong></p>
@@ -354,7 +341,7 @@ the prices up a little, repeat. It is the first thing anyone would write, and
 it does not work at all.</p>
 <p>To see what happens, shrink the problem until the whole state fits on a page:
 one variable, one rule, <code>x = 3</code>. Nothing to maximise, one shelf, one product,
-and the plan simply has to hit 3. Then the state is a plan and a price, two
+and the plan has to hit 3. Then the state is a plan and a price, two
 numbers, and the path they trace is a curve in a plane.</p>
 <p>With one of each, both matrix-vector products of chapter 6 collapse to a single
 multiplication, and the whole method is two lines. Take the step size to be 0.2
@@ -363,9 +350,9 @@ on both sides. Each iteration does:</p>
 new price  =  price − 0.2 × (plan − 3)
 </code></pre>
 <p>The plan is pushed in whichever direction the price is pointing. The price
-rises whenever the plan is short of 3 and falls whenever it is over. The catch
-is in the second line: the <code>plan</code> it reads is the old one, from before the
-first line ran.</p>
+rises whenever the plan is short of 3 and falls whenever it is over. The trouble
+is in the second line, which reads the old <code>plan</code>, from before the first line
+ran.</p>
 <p>Follow it from a plan of 2 and a price of 2. The price is 2, so the plan moves
 up to 2.4. The plan was 2, a unit short, so the price climbs to 2.2. Next round
 the plan reaches 2.84 and the price 2.32. The plan crosses 3 on the third step
@@ -377,9 +364,9 @@ winding steadily outward in a widening spiral." loading="lazy"></figure>
 <p>It winds outward. It starts 2.2 away from the answer and after 90 steps it is
 13.1 away, and it keeps going.</p>
 <p>Every lap is that same overshoot, in both directions, and each one is wider
-than the last. The two sides are not fighting each other. They are each
-answering a question about where the other one <em>was</em>, one step too late, and a
-pair of players who are each a step behind the other will circle forever.
+than the last. Each side is answering a question about where the other one
+<em>was</em>, one step too late, and two players who are each a step behind the other
+will circle forever.
 Nothing in the update ever notices.</p>
 <p>On the real workshop the failure looks different and is no better. There the
 clamp at zero keeps the numbers from running away, and instead the method
@@ -387,14 +374,12 @@ settles into an exact <strong>repeating cycle of period 10</strong>: the plan cl
 about 17 tables, the prices spike, the plan is slammed to nothing, the prices
 decay, and it begins again. The value it reports swings between <strong>$0 and
 $753</strong>, and it never once sits at $350.</p>
-<p>So it neither runs away nor settles down, and it will carry on like that for as
-long as you care to let it run.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> Two players each reacting to the other's previous move
 circle forever instead of settling.</p>
 </blockquote>
 <h2 id="ch8"><span class="num">8</span>One term different</h2>
-<p>Now the fix. Brace yourself, because it is almost nothing.</p>
+<p>The fix is almost nothing.</p>
 <p>When the prices react, do not show them the plan's current position. Show them
 where the plan is <em>heading</em>: the new plan, plus the step it has just taken,
 again.</p>
@@ -407,21 +392,19 @@ going. On the toy problem the second line becomes</p>
 <p>and nothing else changes. First step from a plan of 2 and a price of 2: the
 plan still moves to 2.4, but the price is now shown 2×2.4 − 2 = 2.8 instead of
 2. Still short of 3, so the price still rises, but to 2.04 rather than 2.2. The
-correction is smaller because it arrives less late, and that is the entire
-repair.</p>
+correction is smaller because it arrives less late.</p>
 <figure class="plate"><img src="chapters/08-one-term-different/inward.png" alt="The same trajectory in the same plane, now winding inward toward the answer
 in a tightening spiral." loading="lazy"></figure>
-<p>Same problem, same step sizes, same starting point, one changed term. The
-spiral reverses. After 90 steps it is 0.36 away instead of 13.1.</p>
+<p>With that one change the spiral reverses. After 90 steps it is 0.36 away
+instead of 13.1.</p>
 <p>Side by side, from the same start:</p>
 <figure class="plate"><img src="chapters/08-one-term-different/spiral.gif" alt="Two planes side by side, each tracing a path from the same starting point.
 On the left the path winds outward and leaves the frame. On the right it winds
 inward and settles on the answer." loading="lazy"></figure>
 <p>This is the <strong>primal-dual hybrid gradient</strong> method, and it is the algorithm
 underneath the first-order LP solvers that run on GPUs.</p>
-<p>Its per-iteration cost is unchanged: still two matrix-vector products, still no
-factorisation. It has not become a more expensive method. It has become a
-convergent one.</p>
+<p>Its per-iteration cost is unchanged, still two matrix-vector products and no
+factorisation, and now it converges.</p>
 <p><strong><a href="https://bayzhan8.github.io/Illuminate/lp-on-gpu/sandbox/08.html">Try it yourself
 →</a></strong> Switch
 the anticipation off and watch the same code start cycling, then turn it back
@@ -431,16 +414,15 @@ on and raise the step size until even that stops working.</p>
 rather than react to its last one turns the spiral inward, at no extra cost.</p>
 </blockquote>
 <h2 id="ch9"><span class="num">9</span>It turns fast and shrinks slowly</h2>
-<p>The spiral converges. So we are done — except look at <em>how</em> it converges,
-because that is where the trouble is.</p>
-<p>Look at what one step of the inward spiral does. It carries the point some way
-<em>around</em> the answer, and it brings it a little way <em>in</em>. A turn and a shrink,
-over and over.</p>
-<p>That is not merely what the drawing looks like; on the toy problem it is
-precisely what the arithmetic does. There is nothing being clamped and no case
-analysis, so if you measure the state as an offset from the answer, one
-iteration is exactly <em>multiply that offset by a fixed two-by-two table of
-numbers</em>, and it is the same table, every step, forever.</p>
+<p>The spiral converges, so it can look as though we are done. Look at <em>how</em> it
+converges, though, because that is where the trouble is.</p>
+<p>Each step of the inward spiral carries the point some way <em>around</em> the answer
+and brings it a little way <em>in</em>. A turn and a shrink, over and over.</p>
+<p>On the toy problem that is what the arithmetic does, as well as what the
+drawing looks like. There is nothing being clamped and no case analysis, so if
+you measure the state as an offset from the answer, one iteration is <em>multiply
+that offset by a fixed two-by-two table of numbers</em>, and it is the same table,
+every step, forever.</p>
 <p>A step of that kind is summarised by two quantities: how far round it carries
 the point, and how much it closes in. Both can be computed in advance rather
 than measured off a picture. With a step size of 0.2:</p>
@@ -457,8 +439,7 @@ each individual step. Nothing below needs the machinery, only the two
 numbers.)</em></p>
 <p>Put them together and the difficulty is plain. Thirty-one steps of shaving 2%
 off a distance leave you about half as far away as you began, so one full
-revolution of that spiral buys you one halving. It is spinning quickly and
-closing in barely at all.</p>
+revolution of that spiral buys you one halving.</p>
 <p>The obvious reply is to take a bigger step, and on this toy the obvious reply
 is right.</p>
 <figure class="plate"><img src="chapters/09-fast-turn-slow-shrink/anatomy.png" alt="Two curves against step size on shared axes: degrees turned per iteration
@@ -470,14 +451,14 @@ Ninety steps then leave you at 10⁻³³ rather than 0.36. So on one variable an
 one rule there is no bind at all: turn the step up until just before it breaks,
 and go home.</p>
 <p>The bind arrives when <code>A</code> stops being a single number.</p>
-<p>Here is the thing a matrix has that a number does not. Stretch the plane by <code>A</code>
+<p>A matrix has something a number does not. Stretch the plane by <code>A</code>
 and some directions get stretched more than others; the largest of those
 factors and the smallest are what the method has to live between. For the
 workshop they are <strong>6.33</strong> and <strong>1.71</strong>.</p>
 <p>Now watch those two numbers fight over one step size.</p>
 <p><strong>The largest sets the speed limit.</strong> The iteration is only stable while the
 step stays under one over the biggest stretch. Exceed it and the spiral turns
-outward again, exactly as in chapter 7. So the step is capped at roughly
+outward again, as in chapter 7. So the step is capped at roughly
 1/6.33, and every direction has to use that same cap.</p>
 <p><strong>The smallest sets the pace.</strong> How fast a direction converges depends on its
 own stretch factor, not on the biggest one. At the largest safe step, the 6.33
@@ -487,10 +468,10 @@ contracts <strong>3.0%</strong>.</p>
 of the problem is settling if one direction is still shaving three percent off
 its error and turning <strong>14°</strong> as it goes, which is a full revolution every
 <strong>25.6</strong> steps and a little over half the distance gone per lap.</p>
-<p>So the crawl was never a property of the step size. It is the <em>spread</em> between
-the largest stretch and the smallest, and no single step size can suit both
-ends of it. That ratio has a name, the <strong>condition number</strong>, and it is the
-quantity first-order methods live and die by.</p>
+<p>So the crawl comes from the <em>spread</em> between the largest stretch and the
+smallest, and no single step size can suit both ends of it. That ratio has a
+name, the <strong>condition number</strong>, and how fast a first-order method converges
+depends on it.</p>
 <p>Which leaves the rotation as the thing to attack, and that is the next chapter.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> One step size has to serve every direction at once, so
@@ -502,8 +483,8 @@ and the gap between them is the whole difficulty.</p>
 <p>Averaging is the tool. Average the iterates over a full revolution and the
 turning cancels, because points on opposite sides of the circle pull in
 opposite directions, while the inward drift does not.</p>
-<p>That second half deserves a beat. Picture one revolution as a batch of points
-spaced around a ring centred on the answer. Every point in the batch has a
+<p>Why does the drift survive the averaging? Picture one revolution as a batch of
+points spaced around a ring centred on the answer. Every point in the batch has a
 partner roughly opposite it, and when you average a pair like that the two
 sideways offsets are pointing opposite ways, so they cancel and what survives
 is the centre. The shrinking behaves differently. It never reverses. Every step
@@ -532,16 +513,15 @@ revolution of the slow direction takes.</p>
 keeps the drift, which costs nothing and is worth orders of magnitude.</p>
 </blockquote>
 <h2 id="ch11"><span class="num">11</span>Does it get the right answer?</h2>
-<p>It should be checked against something that cannot be wrong.</p>
+<p>Check the method against an answer that cannot be wrong.</p>
 <p>The duality guide solved this workshop in exact rational arithmetic with a
 simplex method: <strong>9 tables and 4 chairs, worth $350</strong>, with shadow prices of
 <strong>$6.25</strong> a plank, <strong>$2.50</strong> an hour and <strong>nothing</strong> for saw time.</p>
 <figure class="plate"><img src="chapters/11-the-same-answer/agree.png" alt="A logarithmic convergence curve falling from tens to about ten to the minus eleventh over about a thousand iterations." loading="lazy"></figure>
 <p>The first-order method finds the same plan, to fifteen significant figures.</p>
-<p>It also finds the same prices, and that is more than a bonus. The prices are
-half of what the method is, so it produces the shadow prices without being
-asked. The duality guide's second problem is not something this method solves
-afterwards. It is the thing it was solving all along.</p>
+<p>It also finds the same prices, without being asked, because the prices are
+half of what the method is. The method has been solving the duality guide's
+second problem from its first iteration.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> It converges to the same plan and the same shadow prices
 as the exact method, because the prices were half the algorithm.</p>
@@ -557,9 +537,9 @@ midpoint." loading="lazy"></figure>
 standing on a corner of the feasible region, so it is a plan you could actually
 carry out at every step. A first-order iterate approaches feasibility from
 <em>outside</em>. Ten iterations in, this one proposes a plan overrunning a shelf by
-0.84 planks and claims to be worth <strong>$352.44</strong>, more than the true optimum,
-because it is cheating. It is worth more than any legal plan for the plain
-reason that it is not one: it is spending planks the workshop does not have.</p>
+0.84 planks and claims to be worth <strong>$352.44</strong>, more than the true optimum.
+It can beat every legal plan because it is not one: it is spending planks the
+workshop does not have.</p>
 <p>The difference between that and a rounding error is a difference in kind.
 Stopping simplex early gives you a legal plan that might not be the best.
 Stopping this early gives you a number that is not an answer to your question
@@ -569,8 +549,8 @@ optimal, every point on it equally good. The exact method returns one of the
 two corners. The first-order method returns the middle.</p>
 <p>Both are optimal, so for reporting a number it makes no difference. But branch
 and bound needs a corner: it needs a <em>basis</em> to warm-start the next node from,
-and a point in the middle of an edge does not give it one. Which is why
-first-order methods have transformed how very large linear programs get solved,
+and a point in the middle of an edge does not give it one. That is why
+first-order methods have changed how very large linear programs get solved,
 and have so far changed integer programming much less.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> You trade a legal answer at every step, and a corner at
@@ -580,9 +560,8 @@ the end, for an inner loop that a wide machine can actually feed.</p>
 <p>The honest summary is narrower than the enthusiasm around it.</p>
 <p>For linear programs large enough that forming and storing a factorisation is
 the binding constraint, a method whose entire inner loop is matrix-vector
-products is a different proposition altogether, and hardware built for
-bandwidth suits it. That is a real and important class of problem, and it was
-previously not solvable at all.</p>
+products is a different proposition, and hardware built for bandwidth suits it.
+That class of problem was previously not solvable at all.</p>
 <p>For everything else, the established methods remain established for good
 reasons: problems where a factorisation fits comfortably, problems needing high
 accuracy, problems that are really integer programs wanting a basis at every

@@ -62,17 +62,16 @@ hop count keeps coming out at a small multiple of the number of rules in the
 problem, which is a number you can comfortably afford.</p>
 <p>So the subject spent three decades holding two facts that refused to sit
 together: a proven catastrophe, and not one person who had ever met it. The
-explanation was announced in 2001 and published in 2004, and it is worth the
-wait.</p>
+explanation was announced in 2001 and published in 2004, and chapter 8 is
+where it arrives.</p>
 <p>That gap — between what the theory promised and what everybody could see — is
 also where a second method comes from. This one refuses corners altogether. It
 starts in the middle of the region of legal plans and creeps toward the answer
 along a curve, never touching a wall, never landing anywhere. The two methods
 were invented thirty-seven years apart, for different reasons, by people
 answering different questions, and they have been argued over ever since.</p>
-<p>Chapter 14 is where that argument ends up, and the ending is that they were
-never really rivals at all. A large solve today runs one of them and finishes
-with the other.</p>
+<p>In chapter 14 the argument ends in a truce. A large solve today runs one of
+the methods and finishes with the other.</p>
 <p>First, though, what the problem is. A workshop has some stock (planks, labour
 hours, saw time) and some things it can build out of that stock, each earning a
 known amount. It must decide how much of each thing to build. Every rule in
@@ -81,15 +80,14 @@ as much, and there is a fixed amount of everything. Find the plan that earns
 the most.</p>
 <p>That is a <strong>linear program</strong>. The name is from the 1940s and has nothing to do
 with computer programming; <em>programme</em> meant a schedule of activities. Problems
-of that shape are everywhere, and they have a property almost nothing else in
-optimisation has: they can be solved at enormous size, exactly, with a proof
-attached.</p>
+of that shape are everywhere, and unlike almost anything else in optimisation
+they can be solved at enormous size, exactly, with a proof attached.</p>
 <p><strong>The plan.</strong> Chapters 1 to 3 build the walk and then show why it should be
 hopeless. Chapter 4 is the shape that proves it, and chapters 5 to 8 take that
-proof apart: what it is really about, what it is not about, and why the
-disaster it describes never arrives. Chapter 9 is the method that was
-polynomial first and lost anyway. Chapters 10 to 13 are the one that won a
-share. Chapter 14 is the division of labour the two of them settled into.</p>
+proof apart: which part of the method it convicts, how far the conviction
+reaches, and why the disaster it describes never arrives. Chapter 9 is the
+method that was polynomial first and lost anyway. Chapters 10 to 13 are the one
+that won a share. Chapter 14 is the division of labour the two of them settled into.</p>
 <p>Every number below is computed by the code in this folder, in exact rational
 arithmetic wherever the arithmetic is exact, and asserted by a test. Historical
 claims are dated, and where the only source is somebody's own recollection the
@@ -108,29 +106,28 @@ guide</a>.</p>
 so many chairs up, and they fill the shaded region above. Each straight edge is
 one of the limits running out: along one edge there are no planks left, along
 another no labour. The <strong>corners</strong> are where two limits run out at the same
-moment, and the <strong>walls</strong> are the edges themselves. Nobody chose that shape. It
-is simply what is left once each limit has taken its cut.</p>
+moment, and the <strong>walls</strong> are the edges themselves.</p>
 <p>The best the workshop can do is <strong>9 tables and 4 chairs, worth $350</strong>, and both
 routes drawn above arrive at it. They have almost nothing else in common.</p>
 <p>The blue route only ever stands at corners. It hops from one to the next, three
 times, and stops. The red route never stands at a corner and never even touches
 a wall; it curves through the middle of the region and stops because it got
 close enough, not because it arrived anywhere.</p>
-<p>That difference runs deeper than implementation. The two methods disagree about
-where the answer to a linear program <em>lives</em>. One says at a corner, the other
-says at the end of a curve through open space, and nearly everything in this
-guide, including which method your solver runs on which problem, follows from
-that disagreement.</p>
+<p>The two methods disagree about where the answer to a linear program <em>lives</em>.
+One says at a corner; the other says at the end of a curve through open space.
+Nearly everything in this guide, including which method your solver runs on
+which problem, follows from that disagreement.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> Two methods, one answer, and no shared idea about where
 a solution lives.</p>
 </blockquote>
 <h2 id="ch1"><span class="num">1</span>A new kind of problem</h2>
 <figure class="plate"><img src="chapters/01-a-new-kind-of-problem/the-region.gif" alt="A plane carrying one constraint line, onto which four more are added one at a time. Each new line cuts away part of the shaded area, and after the fifth the survivor is a five-sided region with its corners marked." loading="lazy"></figure>
-<p>Nobody drew that region. It is what is left after each rule takes its cut, and
-its corners are simply the places where two rules run out at the same moment.
-Every method in this guide turns out to be, in some sense, an opinion about
-those corners: whether to visit them, avoid them, or ignore them entirely.</p>
+<p>Nobody drew that region. Each rule takes its cut, the region is whatever
+survives, and the corners come with it, wherever two cuts meet. Every method in
+this guide takes a position on those corners. Simplex visits them, the method
+of chapters 10 to 13 avoids them, and the ellipsoid method of chapter 9 ignores
+them.</p>
 <p>The problem itself is old in the way that arithmetic is old. What was new in
 the 1940s was treating it as a <em>computational</em> question with a general method
 attached, rather than as a modelling exercise to be hand-solved case by case.</p>
@@ -141,14 +138,12 @@ ideas, including the multipliers that we would now call dual prices. It was
 published in the Soviet Union and went essentially unread in the West for well
 over a decade.</p>
 <p><strong>1947, Washington.</strong> George Dantzig, working on planning problems for the US
-Air Force, devised the simplex method. The word <em>programming</em> here has nothing
-to do with computers: a <em>programme</em> was a schedule or plan of activities, and a
-linear programme was one whose rules and objective were all linear.</p>
+Air Force, devised the simplex method.</p>
 <p>Dantzig later wrote that he took the problem to John von Neumann, who on being
 shown it stood at a blackboard and lectured him for over an hour on what turned
-out to be duality theory, drawing on his work on games. It is a famous story
-and it may well be exactly right, but the account is Dantzig's own recollection
-and is not independently documented; treat it as such.</p>
+out to be duality theory, drawing on his work on games. The story is famous
+and may be true, but the account is Dantzig's own recollection and is not
+independently documented.</p>
 <p>The recognition landed unevenly. In 1975 the Sveriges Riksbank Prize in
 Economic Sciences went to Kantorovich and T. C. Koopmans for the theory of
 optimal allocation of resources. Dantzig, whose method was by then running on
@@ -169,9 +164,9 @@ corner along the way labelled by the dollar value of the plan there: zero, then
 320, then 340, then 350 at the final corner." loading="lazy"></figure>
 <p>Before the walk makes any sense, one fact has to be established: if a linear
 program has an optimum at all, then some corner achieves it.</p>
-<p>Here is why. The profit is linear, so walking along any straight line changes
-it at a constant rate: rising steadily, falling steadily, or staying flat, but
-never bending. (The quantity being maximised is called the <strong>objective</strong>, and
+<p>The reason is that the profit is linear, so walking along any straight line
+changes it at a constant rate: rising steadily, falling steadily, or staying
+flat, but never bending. (The quantity being maximised is called the <strong>objective</strong>, and
 here it is the profit.)</p>
 <p>That is what rules out getting stuck. Stand anywhere in the region that is not
 a corner. There is always a direction you can move in without leaving the
@@ -241,8 +236,8 @@ improves.</p>
 <p>Now for the arithmetic that should have killed the method in its first week.</p>
 <p>A corner is where enough rules run out at once: with <em>n</em> variables, pick <em>n</em> of
 the rules and solve them as simultaneous equations. Every corner arises that
-way, so counting corners is really counting the ways of choosing which rules
-run out.</p>
+way, so counting corners comes down to counting the ways of choosing which
+rules run out.</p>
 <p>Take a problem with 30 variables and twice as many rules. A corner is then a
 choice of 30 rules out of the 60 available, and the number of corners cannot
 exceed the number of such choices: how many different committees of 30 you can
@@ -297,8 +292,7 @@ pivots</strong>. Exactly 2ⁿ − 1, at every size tested.</p>
 <p>The squashing is what does it. The tilt makes the greedy rule prefer the
 direction of fastest immediate improvement over the direction that would
 actually get somewhere, at every corner, all the way around the cube. The rule
-is not being stupid; it is being exactly as greedy as it was designed to be,
-against a shape built to punish greed.</p>
+behaves as designed throughout; the shape was built to punish that design.</p>
 <p>You can check the claim off the chart rather than taking it on trust, and the
 easiest place is the left-hand end. At dimension 3 the cube has 2³ = 8 corners,
 which is where the dashed line sits. The red line sits at 7. Standing on 8
@@ -313,8 +307,8 @@ a pathological or degenerate input.</p>
 <figure class="plate"><img src="chapters/05-not-the-rule/by-rule.png" alt="A logarithmic chart of pivot counts against cube dimension. One straight line
 doubles with each dimension. A second straight line climbs more gently. A third
 is flat at one pivot for every size." loading="lazy"></figure>
-<p>Chapter 4 reads like an indictment of the simplex method. Look closely at what
-it actually convicts, though, because it is one line inside it.</p>
+<p>Chapter 4 reads like an indictment of the simplex method. Which part of the
+method did it convict?</p>
 <p>The three lines above come from the same simplex code on the same cubes. One
 function differs: the pivot rule, which picks the edge to walk along. That
 single substitution moves the count from doubling, to a gentler climb, to a
@@ -331,8 +325,8 @@ chapter 4 belonged to the walk, swapping a single function could not have moved
 it, and it moved it from 1023 to 1.</p>
 <p>So the honest reading of Klee and Minty is narrower than it first sounds. They
 did not show that walking corners is exponential. They showed that <em>walking
-corners while always taking the steepest immediate gain</em> is exponential, which
-is a statement about greed.</p>
+corners while always taking the fastest gain per unit of variable</em> is
+exponential, which is a statement about greed.</p>
 <p><strong><a href="https://bayzhan8.github.io/Illuminate/corners-vs-centre/sandbox/05.html">Try it yourself
 →</a></strong>
 Hold the dimension steady and change only the rule, then hold the rule steady
@@ -344,9 +338,9 @@ picked the edge, not to the method that did the walking.</p>
 <h2 id="ch6"><span class="num">6</span>Bland's rule finishes, slowly</h2>
 <p>Bland's rule is the one to be careful about, because it is easy to draw the
 wrong lesson from it.</p>
-<p>Its guarantee is that it cannot cycle, and it is worth being exact about what
-cycling is, because the obvious picture is wrong. The walk does not wander off
-and come back. It gets stuck standing still: at a corner where more rules run
+<p>Its guarantee is that it cannot cycle. The word suggests a walk that wanders
+off and comes back, and that picture is wrong. The walk gets stuck standing
+still: at a corner where more rules run
 out at once than the dimension requires, a step can be forced to have length
 zero, so the plan does not move at all while the bookkeeping underneath it
 changes. Repeat that and the bookkeeping can return to a state it has already
@@ -358,7 +352,8 @@ alone and the walk can still cycle. With both, it always terminates, which is
 why the other guides in this repository use it.</p>
 <p>Termination is a promise about the end of the walk and says nothing about its
 length. On the cube we can measure the difference exactly.</p>
-<p>Start with the formula, since it arrives out of nowhere. The Fibonacci numbers
+<p>Start with the formula from chapter 5, which arrived there unexplained. The
+Fibonacci numbers
 are what you get by starting with 1 and 1 and making every term the sum of the
 two before it: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, and on up. Bland's count
 on the cube of dimension <em>n</em> is the term at position <em>n</em> + 1, doubled, less
@@ -371,12 +366,9 @@ first. Then they settle: by 109 over 67 they have almost stopped moving, and
 <p>What they are closing in on is the golden ratio, about 1.618, which is what
 ratios of consecutive Fibonacci numbers always do. So each extra dimension
 multiplies Bland's pivot count by about 1.618, where Dantzig's rule multiplies
-by 2. Both are exponential; one simply has a smaller base, and a smaller base
-buys you a few dimensions rather than a different answer. Avis and Chvátal
+by 2. Both are exponential; one has a smaller base, and a smaller base buys
+you a few dimensions rather than a different answer. Avis and Chvátal
 established this in 1978.</p>
-<p>The cube is what lets that be shown rather than asserted, and it is the reason
-a guarantee should always be read for exactly what it promises and nothing
-more.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> Bland's rule promises that the walk will finish, not that
 it will finish soon, and on the cube its count still multiplies by about 1.618
@@ -385,12 +377,11 @@ for every dimension added.</p>
 <h2 id="ch7"><span class="num">7</span>Every rule has a cube</h2>
 <p>The obvious next move is to declare steepest edge the winner and go home. One
 pivot at every size is hard to argue with.</p>
-<p>That reading is wrong, and the number behind it says nothing about steepest
-edge and everything about this particular cube. Klee and Minty built their
-shape to punish a rule that chases the fastest immediate gain per unit of
-variable. Steepest edge measures gain per unit of <em>movement</em>, so it simply is
-not the rule the trap was set for, and a trap that one animal walks past tells
-you nothing about that animal.</p>
+<p>That reading is wrong, because the one pivot is a fact about this particular
+cube. Klee and Minty built their shape to punish a rule that chases the fastest
+immediate gain per unit of variable. Steepest edge measures gain per unit of
+<em>movement</em>, so the trap was set for a different rule, and walking past somebody
+else's trap proves nothing.</p>
 <p>The traps also generalise. Deformed constructions have since been produced
 against essentially every rule anyone has proposed, including randomised ones,
 where the construction has to defeat an average rather than a fixed sequence of
@@ -404,8 +395,8 @@ Hirsch conjecture. Klee and Walkup disposed of the unbounded case in 1967, and
 Francisco Santos disproved the bounded version in 2012. The weaker polynomial
 Hirsch conjecture, which asks only for a polynomial bound on the length of the
 shortest route, remains unsettled.</p>
-<p>So it is not merely that nobody has found a rule that is always fast. Nobody
-has shown there is always a fast route for a rule to find.</p>
+<p>Nobody has found a rule that is always fast, and nobody has even shown that a
+fast route always exists for a rule to find.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> Bad cases exist for every rule anyone has proposed, and
 whether a short route between corners always exists is itself unsettled.</p>
@@ -422,17 +413,16 @@ number of pivots? Smoothed analysis asks something the machine can actually be
 handed: take any input at all, including a Klee-Minty cube, jiggle every number
 in it by a tiny random amount, and now ask for the expected number of pivots.</p>
 <p>The answer is polynomial.</p>
-<p>Read that again, because it is doing something sneaky. Nothing about the cube
-changed. What changed is that we asked about inputs that have been <em>nudged</em>,
-and the cube did not survive being nudged.</p>
-<p>Read what that does to the cube. The cube is not merely rare; it is <em>unstable</em>.
-The exponential behaviour depends on its faces tilting at exactly the angles
+<p>Nothing about the cube changed. What changed is that we asked about inputs
+that have been <em>nudged</em>, and the cube did not survive the nudge.</p>
+<p>The cube is <em>unstable</em>, which is a stronger thing than rare. Its exponential
+behaviour depends on its faces tilting at exactly the angles
 Klee and Minty chose, and a perturbation too small to see destroys it. The bad
 cases are real, and they are knife-edges, and real data, whether measured
 quantities or prices or capacities or anything else that arrived carrying
 noise, is never sitting on a knife-edge.</p>
-<p>So the puzzle that had stood since 1947 was never that the theory was wrong.
-Worst-case analysis had been answering a question whose answer says very little
+<p>So neither was wrong, the theory or the world. Worst-case analysis had been
+answering a question whose answer says very little
 about the inputs anybody actually has.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> The bad cases survive every rule but not a random nudge,
@@ -444,9 +434,9 @@ tightening around a thin sliver of the workshop region near its best corner." lo
 <p>In 1979 Leonid Khachiyan showed that linear programming is solvable in
 polynomial time, using the ellipsoid method.</p>
 <p>This made the newspapers. Actual newspapers, outside mathematics, which is not
-a thing that happens to algorithms. And then essentially nobody used it, for
-reasons that are worth understanding, because they are the difference between a
-complexity class and a program that finishes.</p>
+a thing that happens to algorithms. And then essentially nobody used it, and
+the reasons are the difference between a complexity class and a program that
+finishes.</p>
 <p>The method ignores the region's shape completely. Wrap everything in an
 ellipsoid and ask whether its centre is a legal plan. If it is not, then some
 rule it breaks tells you the answer cannot be on that side, so throw that half
@@ -457,7 +447,7 @@ none.</p>
 <p>The bound is honest and the method is dreadful. In two dimensions the
 guaranteed shrink per step is exp(−1/4), about <strong>0.779</strong>: each cut is promised
 to remove a little over a fifth. This repository's implementation achieves
-<strong>0.7698</strong> every single step, which is the smallest ellipsoid that can contain
+<strong>0.7698</strong> every step, which is the smallest ellipsoid that can contain
 the surviving half, and it never does better, because there is no mechanism by
 which it could.</p>
 <p>Ask it to find a plan worth at least $349 in the workshop and it takes <strong>29
@@ -502,10 +492,10 @@ walls, which is what makes it the right thing to build a penalty out of.</p>
 <p><strong>profit</strong> + <strong>μ</strong> × (sum of the logs of the slack in each rule)</p>
 </blockquote>
 <p>and hunt for the best score. The letter is <strong>μ</strong>, Greek lowercase mu, and it is
-simply a dial: a number you choose that says how hard the walls push. Read it
+a dial: a number you choose that says how hard the walls push. Read it
 as &quot;how strongly the walls repel&quot; every time it appears.</p>
-<p>The second term is the whole idea, and the logarithm in it is doing something
-specific that no ordinary penalty would.</p>
+<p>The second term carries the idea. Why a logarithm, though, and not some other
+penalty?</p>
 <p>A logarithm of a number smaller than one is negative, and it has no floor at
 all. Halve the slack and the log drops by a fixed amount. Halve it again and it
 drops by that same amount again. Slack of a thousandth, a millionth, a
@@ -515,16 +505,16 @@ profit is worth minus infinity.</p>
 <p>Plenty of penalties would do that much. Charge one over the slack and it blows
 up faster than the log does: at a slack of a billionth the log has reached 21
 while one over the slack has reached a billion. Unboundedness is cheap.</p>
-<p>What the logarithm buys that its rivals do not is what happens at the bottom.
+<p>What the logarithm has that its rivals lack is a push of one particular size.
 Push the slack in a rule and the log pushes back with strength exactly μ
 divided by that slack, so the push times the slack comes to μ, the same μ, in
-every rule at once. That single tidy fact is the whole of the guarantee in
-chapter 13, and it is why this particular penalty and not a more violent one.</p>
+every rule at once. Chapter 13's guarantee is built from that one fact, and it
+is the reason for this penalty over a more violent one.</p>
 <p>So whatever plan wins this score is strictly inside, with room left in every
 rule at once, and it got there without anybody writing down a rule that says
-<em>stay inside</em>. The boundary has stopped being a constraint and become a force.</p>
-<p>That is the trade the rest of this guide turns on. μ is the strength of the
-force, and it is yours to set.</p>
+<em>stay inside</em>.</p>
+<p>μ sets how hard the walls push, and you choose it. The next three chapters are
+about what happens as you turn it down.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> Replacing each wall with a penalty that has no floor
 turns &quot;stay legal&quot; from a rule to be enforced into a force to be balanced.</p>
@@ -547,21 +537,20 @@ profitable territory.</li>
 the true optimum, which is on the boundary, without ever getting there.</li>
 </ul>
 <p>The curve traced out is the <strong>central path</strong>.</p>
-<p>Now the thing that separates this from every other method producing a sequence
-of approximations, and it is easy to read past. Every point on that curve is
-<em>exact</em>. It is the precise, perfectly-attained optimum of a different and
-perfectly well-posed problem: the one where the walls repel with strength μ.</p>
-<p>So the method never approximates anything. It solves an easy nearby problem
-exactly, then changes the problem to a less nearby one and solves that exactly
-too. What shrinks between rounds is not error. It is the distance between the
-question you can answer and the question you were asked.</p>
+<p>Every point on that curve is <em>exact</em>. It is the attained optimum of a
+different, perfectly well-posed problem: the one where the walls repel with
+strength μ.</p>
+<p>So the method never approximates anything. It solves an easy problem exactly,
+then swaps in one closer to the real problem and solves that exactly too. What
+shrinks between rounds is the distance between the question you can answer and
+the question you were asked.</p>
 <p>Two things about where this came from. The barrier idea was not new in 1984.
 Ragnar Frisch proposed the logarithmic barrier in 1955, and Fiacco and
 McCormick had built a general nonlinear framework on it by 1968. What was new
 was the complexity analysis and the demonstration that this could beat simplex
-on real problems. And the resemblance to Karmarkar's method was not a
-coincidence anyone had to guess at: within two years it had been shown that his
-method is equivalent to a projected Newton barrier method.</p>
+on real problems. And nobody had to guess at the resemblance to Karmarkar's
+method: within two years it had been shown that his method is equivalent to a
+projected Newton barrier method.</p>
 <p><strong><a href="https://bayzhan8.github.io/Illuminate/corners-vs-centre/sandbox/11.html">Try it yourself
 →</a></strong>
 Drag μ from one end to the other and watch the point leave the centre of the
@@ -575,19 +564,19 @@ exact answer to a slightly wrong question.</p>
 mu. In the first the contours form a broad bowl with its lowest point near the
 middle. In the second the bowl has tilted and its minimum has slid towards the
 best corner. In the third the contours are compressed against that corner." loading="lazy"></figure>
-<p>The path is the trail of minima. But a trail of minima is a shadow of
-something, and the something is a surface. Look at the surface and the whole
-method stops being a trick. (Solvers flip every sign and hunt for the smallest
-score rather than the largest, which is why these are pictures of bowls with a
-bottom rather than hills with a peak. Same problem, drawn upside down.)</p>
+<p>The path is a trail of minima, and each minimum is the lowest point of a
+surface. Look at the surface and the method stops looking like a trick.
+(Solvers flip every sign and hunt for the smallest score rather than the
+largest, which is why these are pictures of bowls with a bottom rather than
+hills with a peak. Same problem, drawn upside down.)</p>
 <p>At μ = 100 the penalty dominates and the surface is a broad bowl sitting in the
 middle of the region. Its minimum is worth <strong>$194</strong>, which is nowhere near
 optimal and is not trying to be. At μ = 10 the bowl has tilted towards profit
 and its bottom has slid to a point worth <strong>$325</strong>. At μ = 1 the contours are
 crushed into the corner and the minimum is worth <strong>$348</strong>.</p>
 <p>At every stage there is exactly one minimum and the surface around it is smooth
-and curved. That is what the whole construction was for, because a smooth bowl
-with one bottom is precisely what Newton's method is for.</p>
+and curved. The construction was aiming at this, because a smooth bowl with
+one bottom is what Newton's method was made for.</p>
 <p>Newton's method goes like this. Stand anywhere on the surface and measure two
 things about the ground under your feet: which way it slopes, and how fast that
 slope is changing. Those two measurements are enough to fit a parabola through
@@ -600,10 +589,9 @@ doubles the number of correct digits. A handful of steps is usually the whole
 story.</p>
 <p>The number of steps does not depend on how many corners the region has, because
 nothing in the computation ever mentions a corner.</p>
-<p>The one safeguard that matters is damping. A full Newton step will cheerfully
-walk through a wall, where the objective is not merely worse but undefined, so
-each step is halved until it lands somewhere legal. That is the entire
-defensive apparatus.</p>
+<p>The only safeguard needed is damping. A full Newton step will cheerfully walk
+through a wall, where the objective is not merely worse but undefined, so each
+step is halved until it lands somewhere legal.</p>
 <p>Compare what the two methods are counting. Simplex counts <em>corners visited</em>,
 and how many that will be is a combinatorial question about the shape. The
 barrier counts <em>Newton solves</em>, and how many that will be is a question about
@@ -673,7 +661,7 @@ guide can show you and one of which it is going to quote.</p>
 <p>The first is a fact about the path. Each wall pushes the plan away from itself,
 and at a point on the central path the strength of that push is μ divided by
 the slack in that rule: get twice as close and the wall shoves twice as hard.
-That push is a price in exactly the sense of <a href="../lp-duality/">the duality
+That push is a price in the sense of <a href="../lp-duality/">the duality
 guide</a>: what one more unit of that resource would be worth. Now
 multiply a wall's price by the slack left in that rule. The slack cancels, and
 what remains is μ. Every wall, the same μ.</p>
@@ -724,8 +712,7 @@ are solved in sequence, still run on simplex.</li>
 </ul>
 <p>So a modern barrier solve usually ends with <strong>crossover</strong>: hand the interior
 point to a simplex-style routine and let it walk the short distance to a real
-corner. The two methods are stages of one program rather than competitors in
-it.</p>
+corner.</p>
 <p>The rough division of labour today:</p>
 <div class="overflow-x"><table>
 <thead>
@@ -755,7 +742,8 @@ a <em>strongly</em> polynomial algorithm for linear programming exists at all: o
 whose step count depends only on the number of rules and variables, not on how
 many digits the numbers have. That is the ninth of Smale's problems for the
 21st century, and it is unsolved.</p>
-<p>Two methods, seventy-odd years, and the argument is not finished.</p>
+<p>Two methods, seventy-odd years since the first of them, and the argument is
+not finished.</p>
 <blockquote class="takeaway">
 <p><strong>In one sentence.</strong> The walk and the path solve different halves of the same
 job, which is why every serious solver contains both and finishes with the
@@ -803,7 +791,7 @@ first one.</p>
 <td>the <strong>central path</strong></td>
 </tr>
 <tr>
-<td>the point furthest from every wall</td>
+<td>the point the penalty alone picks</td>
 <td>the <strong>analytic centre</strong></td>
 </tr>
 <tr>

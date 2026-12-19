@@ -48,7 +48,7 @@ real size, which is the point: they only run on instances small enough that the
 slow honest way still finishes.
 
 That check earned its keep. The first version of the search disagreed with
-brute force on **476 of 1230** instances, for two reasons that are now written
+brute force on **456 of 1230** instances, for two reasons that are now written
 up in chapter 10 because neither of them announces itself.
 
 ```bash
